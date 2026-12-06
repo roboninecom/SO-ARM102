@@ -10,19 +10,13 @@
 | `stl/` | Print-ready meshes, binary STL, millimetres |
 | `step/` | CAD parts and assemblies |
 
-The `stl/` and `step/` folders use the same split:
-
-- `common/` — Shared parts, including controller cases.
-- `follower/` — Parallel gripper and camera mount.
-- `leader/` — Handle, trigger and wrist roll.
-
 ## [3MF slicer projects](3mf)
 
 | Project | Contents | Saved filament profile |
 |---|---|---|
 | Follower table 1 | Follower arm links and base holder | Fiberon PET-CF17 |
 | Follower table 2 | Follower gripper and base parts | Bambu PETG-CF |
-| Leader table | Full leader arm | Bambu PLA+ |
+| Leader table 1 and 2 | Full leader arm | Bambu PLA+ |
 | Aruco cube | Aruco cube parts | Bambu PLA |
 | Colored figures | Figures of 3 colors and 4 types  | Bambu PLA |
 

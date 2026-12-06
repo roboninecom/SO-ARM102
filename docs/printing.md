@@ -7,9 +7,8 @@
 Every printed part of the SO-ARM 102 kit is in [`../models/stl/`](../models/stl/).
 The editable CAD sources with the same names are in [`../models/step/`](../models/step/).
 
-- `common/` — Shared parts, including controller cases.
-- `follower/` — Parallel gripper and camera mount.
-- `leader/` — Handle, trigger and wrist roll.
+- `follower/` — All parts for Follower arm.
+- `leader/` — All parts for Leader arm.
 
 All parts fit a 180 × 180 mm bed. The largest part, the base, is 160 × 112.5 mm.
 
@@ -36,8 +35,8 @@ printer and filament, then slice and review the support preview.
 
 | Project | Saved filament profile | Layer height | Walls | Top / bottom layers | Infill | Weight | Time |
 |---|---|---|:-:|:-:|---|:-:|:-:|
-| [Follower arm links](../models/3mf/SO102.1.01_Follower_table_arm_links_PET-CF.3mf.3mf) | Fiberon PET-CF17 | 0.20 mm | 6 | 6 / 6 | 30 % cubic | 394 gr | 15,5 h |
-| [Follower gripper and base](../models/3mf/SO102.2.01_Follower_table_base_PETG-CF.3mf) | Bambu PETG-CF | 0.20 mm | 6 | 6 / 6 | 30 % cubic | 287 gr | 14 h |
+| [Follower arm links](../models/3mf/SO102.1.01_Follower_table_arm_links_PET-CF.3mf) | Fiberon PET-CF17 | 0.20 mm | 6 | 6 / 6 | 30 % cubic | 394 gr | 15,5 h |
+| [Follower gripper and base](../models/3mf/SO102.2.01_Follower_table_base_PETG-CF_(D6.1).3mf) | Bambu PETG-CF | 0.20 mm | 6 | 6 / 6 | 30 % cubic | 287 gr | 14 h |
 | [Leader](../models/3mf/SO102.3.01_Leader_table_PLA+.3mf) | Bambu PLA+ | 0.20 mm | 3 | 5 / 4 | 15 % gyroid | 457 gr | 23 h |
 
 All three save a **Bambu Lab A1, 0.4 mm nozzle** profile on a **256 × 256 mm** bed.
@@ -64,28 +63,24 @@ along the length of the part.
 
 Quantities are for one complete kit: one follower and one leader.
 
-### Common parts, both arms
+### Follower arm
 
 | Part number | Name | Qty |
 |---|---|:-:|
-| SO102.02.010 | Base | 2 |
-| SO102.02.020 | Base ring | 2 |
-| SO102.02.030 | Base washer | 2 |
-| SO102.02.040 | Bottom top plate | 2 |
-| SO102.02.050 | Bottom ring | 2 |
-| SO102.02.060 | Bottom servo holder | 2 |
-| SO102.02.070 | Bottom arm | 4 |
-| SO102.02.080 | Upper arm left | 2 |
-| SO102.02.080-01 | Upper arm right | 2 |
-| SO102.02.090 | Wrist holder | 2 |
-| SO102.02.101 | Board holder | 2 |
-| SO102.02.101-01 | Board cap | 2 |
-| SO102.02.130 | Cable snap | 2 |
-
-### Follower only
-
-| Part number | Name | Qty |
-|---|---|:-:|
+| SO102.02.010 | Base | 1 |
+| SO102.02.020 | Base ring | 1 |
+| SO102.02.030 | Base washer | 1 |
+| SO102.02.040 | Bottom top plate | 1 |
+| SO102.02.050 | Bottom ring | 1 |
+| SO102.02.060 | Bottom servo holder | 1 |
+| SO102.02.070 | Bottom arm left | 1 |
+| SO102.02.070-01 | Bottom arm right | 1 |
+| SO102.02.080 | Upper arm left | 1 |
+| SO102.02.080-01 | Upper arm right | 1 |
+| SO102.02.090 | Wrist holder | 1 |
+| SO102.02.101 | Board holder | 1 |
+| SO102.02.101-01 | Board cap | 1 |
+| SO102.02.130 | Cable snap | 1 |
 | RB9.01.062.012 | Main frame (D6.1) | 1 |
 | RB9.01.062.025 | Clamp (D6.1) | 2 |
 | RB9.01.062.030 | Gear rack | 2 |
@@ -97,7 +92,7 @@ Quantities are for one complete kit: one follower and one leader.
 
 `(D6.1)` means the rod bores are sized for 6.1 mm. See the known issues in the main README if the gripper runs tight.
 
-### Leader only
+### Leader arm
 
 | Part number | Name | Qty |
 |---|---|:-:|
@@ -105,6 +100,20 @@ Quantities are for one complete kit: one follower and one leader.
 | — | SO102 Trigger | 1 |
 | — | SO102 Washer | 1 |
 | — | SO102 Wrist roll | 1 |
+| SO102.02.010 | Base | 1 |
+| SO102.02.020 | Base ring | 1 |
+| SO102.02.030 | Base washer | 1 |
+| SO102.02.040 | Bottom top plate | 1 |
+| SO102.02.050 | Bottom ring | 1 |
+| SO102.02.060 | Bottom servo holder | 1 |
+| SO102.02.070 | Bottom arm left | 1 |
+| SO102.02.070-01 | Bottom arm right | 1 |
+| SO102.02.080 | Upper arm left | 1 |
+| SO102.02.080-01 | Upper arm right | 1 |
+| SO102.02.090 | Wrist holder | 1 |
+| SO102.02.101 | Board holder | 1 |
+| SO102.02.101-01 | Board cap | 1 |
+| SO102.02.130 | Cable snap | 1 |
 
 ## About the STL files
 
