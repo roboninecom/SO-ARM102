@@ -53,7 +53,7 @@ COLORS = {
 PRINTED = "0.22 0.22 0.24 1"
 
 # Servo models. Stall torque is the URDF joint effort (STS3235 30 kg.cm, STS3250
-# 50 kg.cm, ST-3215-C049 estimated in PR #32). kp and kv scale the SO-101 STS3215
+# 50 kg.cm, ST-3215-C049 about 20 kg.cm). kp and kv scale the SO-101 STS3215
 # model (kp 998.22, kv 2.731 at 2.94 N.m; TheRobotStudio SO-ARM100, Apache-2.0)
 # with stall torque: the servo firmware uses the same P gain, so the error at which
 # the torque saturates is the same. Damping, friction and armature are the SO-101
