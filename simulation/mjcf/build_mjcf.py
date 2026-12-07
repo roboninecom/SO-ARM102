@@ -58,16 +58,9 @@ PRINTED = "0.22 0.22 0.24 1"
 # with stall torque: the servo firmware uses the same P gain, so the error at which
 # the torque saturates is the same. Damping, friction and armature are the SO-101
 # STS3215 identification; armature scales with the gear ratio squared for C049.
-SERVOS = {
-    "sts3235": dict(torque=2.942, armature=0.028),
-    "sts3250": dict(torque=4.903, armature=0.028),
-    "sts3215_c049": dict(torque=1.629, armature=0.028 * (191 / 345) ** 2),
-}
+ARMATURE = {"sts3235": 0.028, "sts3250": 0.028, "sts3215_c049": 0.028 * (191 / 345) ** 2}
 SO101_KP, SO101_KV, SO101_TORQUE = 998.22, 2.731, 2.94
 
-# Gripper: one pinion (7.2 mm pitch radius, PR #21) drives both racks. The
-# actuator acts on the jaw span, so each jaw gets torque / (2 * radius).
-PINION_RADIUS = 0.0072
 GRIPPER_KP = 2000.0  # N per metre of span error: a 40 mm object squeezed at 80 N.
 
 
@@ -199,14 +192,16 @@ def build():
     jaw_col = sub(default, "default", class_="jaw_collision")
     sub(jaw_col, "geom", type="box", group="3", rgba="0.8 0.3 0.3 0.4", condim="4", friction="1.5 0.02 0.001",
         solref="0.004 1", priority="1")
-    for name, s in SERVOS.items():
+    for name, armature in ARMATURE.items():
         d = sub(default, "default", class_=name)
-        sub(d, "joint", armature=f(s["armature"]))
-        scale = s["torque"] / SO101_TORQUE
-        sub(d, "position", kp=f(SO101_KP * scale), kv=f(SO101_KV * scale),
-            forcerange=vec([-s["torque"], s["torque"]]))
+        sub(d, "joint", armature=f(armature))
+    limits = {j.get("name"): j.find("limit") for j in joints.values()}
+    # The drive effort is shared by two mirrored racks. For each jaw, linear
+    # drag balances its share of the stall force at the URDF no-load speed.
+    jaw_force = float(limits["clamp1"].get("effort")) / 2
+    jaw_speed = min(float(limits[j].get("velocity")) for j in ("clamp1", "clamp2"))
     jaw = sub(default, "default", class_="jaw")
-    sub(jaw, "joint", damping="5", frictionloss="0.5", armature="0.05")
+    sub(jaw, "joint", damping=f(jaw_force / jaw_speed), frictionloss="0.5", armature="0.05")
 
     asset = sub(m, "asset")
     for urdf_name, name in BODIES.items():
@@ -233,12 +228,13 @@ def build():
     sub(eq, "joint", joint1="jaw_left", joint2="jaw_right", polycoef="0 -1 0 0 0", solref="0.005 1")
 
     act = sub(m, "actuator")
-    for label, servo, _, _ in JOINTS.values():
-        sub(act, "position", name=label, joint=label, class_=servo)
-    torque = SERVOS["sts3215_c049"]["torque"]
-    force = torque / (2 * PINION_RADIUS)
-    sub(act, "position", name="gripper", tendon="gripper", kp=f(GRIPPER_KP), kv="40",
-        forcerange=vec([-force, force]), ctrlrange=vec([0, 2 * jaw_max]))
+    for joint_name, (label, servo, _, _) in JOINTS.items():
+        effort = float(limits[joint_name].get("effort"))
+        scale = effort / SO101_TORQUE
+        sub(act, "position", name=label, joint=label, class_=servo,
+            kp=f(SO101_KP * scale), kv=f(SO101_KV * scale), forcerange=vec([-effort, effort]))
+    sub(act, "position", name="gripper", tendon="gripper", kp=f(GRIPPER_KP),
+        forcerange=vec([-jaw_force, jaw_force]), ctrlrange=vec([0, 2 * jaw_max]))
 
     keys = sub(m, "keyframe")
     sub(keys, "key", name="home", qpos=vec([0] * 7), ctrl=vec([0] * 6))

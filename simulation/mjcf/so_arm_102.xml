@@ -17,18 +17,15 @@
       </default>
       <default class="sts3235">
         <joint armature="0.028" />
-        <position kp="998.899" kv="2.73286" forcerange="-2.942 2.942" />
       </default>
       <default class="sts3250">
         <joint armature="0.028" />
-        <position kp="1664.72" kv="4.55445" forcerange="-4.903 4.903" />
       </default>
       <default class="sts3215_c049">
         <joint armature="0.00858196" />
-        <position kp="553.095" kv="1.5132" forcerange="-1.629 1.629" />
       </default>
       <default class="jaw">
-        <joint damping="5" frictionloss="0.5" armature="0.05" />
+        <joint damping="2012.46" frictionloss="0.5" armature="0.05" />
       </default>
     </default>
   </default>
@@ -954,12 +951,12 @@
     <joint joint1="jaw_left" joint2="jaw_right" polycoef="0 -1 0 0 0" solref="0.005 1" />
   </equality>
   <actuator>
-    <position name="shoulder_pan" joint="shoulder_pan" class="sts3235" />
-    <position name="shoulder_lift" joint="shoulder_lift" class="sts3250" />
-    <position name="elbow_flex" joint="elbow_flex" class="sts3250" />
-    <position name="wrist_flex" joint="wrist_flex" class="sts3235" />
-    <position name="wrist_roll" joint="wrist_roll" class="sts3215_c049" />
-    <position name="gripper" tendon="gripper" kp="2000" kv="40" forcerange="-113.125 113.125" ctrlrange="0 0.083" />
+    <position name="shoulder_pan" joint="shoulder_pan" class="sts3235" kp="998.899" kv="2.73286" forcerange="-2.942 2.942" />
+    <position name="shoulder_lift" joint="shoulder_lift" class="sts3250" kp="1664.72" kv="4.55445" forcerange="-4.903 4.903" />
+    <position name="elbow_flex" joint="elbow_flex" class="sts3250" kp="1664.72" kv="4.55445" forcerange="-4.903 4.903" />
+    <position name="wrist_flex" joint="wrist_flex" class="sts3235" kp="998.899" kv="2.73286" forcerange="-2.942 2.942" />
+    <position name="wrist_roll" joint="wrist_roll" class="sts3215_c049" kp="553.095" kv="1.5132" forcerange="-1.629 1.629" />
+    <position name="gripper" tendon="gripper" kp="2000" forcerange="-113.1 113.1" ctrlrange="0 0.083" />
   </actuator>
   <keyframe>
     <key name="home" qpos="0 0 0 0 0 0 0" ctrl="0 0 0 0 0 0" />
