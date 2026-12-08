@@ -12,7 +12,8 @@
 <a id="assembly-guide"></a>
 # Montageanleitung
 
-Diese Anleitung folgt der gedruckten Broschüre [SO-ARM102_assembly_A5_v0.8.pdf](../../../SO-ARM102_assembly_A5_v0.8.pdf) Seite für Seite und druckt die Broschüre auf A5 Querformat aus, wenn Sie Papier bevorzugen.
+Diese Anleitung folgt der gedruckten Broschüre [SO-ARM102_assembly_A5_v0.9.pdf](../../../SO-ARM102_assembly_A5_v0.9.pdf) Seite für Seite und druckt die Broschüre auf A5 Querformat aus, wenn Sie Papier bevorzugen.
+Der Folgearm hat ein eigenes Heft, [SO-ARM102_Follower_assembly_A5_v0.1.pdf](../../../SO-ARM102_Follower_assembly_A5_v0.1.pdf).
 
 Vor dem Beginn:
 
