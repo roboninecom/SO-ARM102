@@ -5207,53 +5207,40 @@
     <parent link="base_link" />
     <child link="link1_1" />
     <axis xyz="-3.48927236311e-15 -1.38855301773e-17 -1" />
-    <limit effort="2.942" velocity="4.717" lower="-3.07177948351" upper="3.07177948351" />
+    <limit effort="2.942" velocity="4.712" lower="-3.07177948351" upper="3.07177948351" />
   </joint>
   <joint name="link1_to_link2" type="revolute">
     <origin xyz="0.04 -0.018 0.073356707952" rpy="0 0 0" />
     <parent link="link1_1" />
     <child link="link2_1" />
     <axis xyz="3.7576779295e-14 -1 3.11848821907e-14" />
-    <limit effort="4.903" velocity="7.874" lower="-2.32128790515" upper="1.58824961931" />
+    <limit effort="4.903" velocity="7.854" lower="-2.32128790515" upper="1.58824961931" />
   </joint>
   <joint name="link2_to_link3" type="revolute">
     <origin xyz="3.39589458789e-05 0.035999879491 0.113000833762" rpy="0 0 0" />
     <parent link="link2_1" />
     <child link="link3_1" />
     <axis xyz="5.4643524895e-08 -1 3.71447673953e-08" />
-    <limit effort="4.903" velocity="7.874" lower="-1.57079632679" upper="2.67035375555" />
+    <limit effort="4.903" velocity="7.854" lower="-1.57079632679" upper="2.67035375555" />
   </joint>
   <joint name="link3_to_link4" type="revolute">
     <origin xyz="0.135059233654 -2.61233757511e-07 0.0336375809223" rpy="0 0 0" />
     <parent link="link3_1" />
     <child link="link4_1" />
     <axis xyz="-5.21611917629e-08 1 -3.41984371354e-08" />
-    <limit effort="2.942" velocity="4.717" lower="-1.72787595947" upper="1.69296937443" />
+    <limit effort="2.942" velocity="4.712" lower="-1.72787595947" upper="1.69296937443" />
   </joint>
-  <!-- C049 simulation estimates, NOT manufacturer specifications or hardware settings.
-       Hardware: ST-3215-C049, 12 V, 1:191 (docs/bom.md).
-       C018 reference at 12 V from PR #21: 30 kg.cm stall, 0.222 s/60 deg.
-       Speed estimate using the 7.4 V C001/C044 comparison:
-         0.222 * (0.116 / 0.192) = 0.134125 s/60 deg = 7.807624 rad/s.
-       Torque estimate assumes the C018 motor/current limit and gearbox efficiency:
-         30 * (191 / 345) = 16.608696 kg.cm stall = 1.628757 N.m.
-       The two estimates use different approximations; they are not a measured curve.
-       The 7.4 V variants differ in motor/current characteristics, so do not scale
-       their torque ratings onto C049. Continuous torque is not established here.
-       Jaw limits retain PR #21's convention: torque / 0.0072 m and speed * 0.0072 m.
-       The mimic jaw is not a second independent motor or an extra torque budget.
-       Replace these estimates after obtaining a C049 datasheet or bench measurements.
-       Sources:
-       https://github.com/roboninecom/SO-ARM102/pull/21
-       https://files.seeedstudio.com/products/Feetech/108090023_STS3215-C001_Datasheet.pdf
-       https://files.seeedstudio.com/products/Feetech/101090141_Feetech_ST-3215-C044_Datasheet.pdf
-  -->
+  <!-- Follower simulation inputs at 12 V: STS3235 30 kgf.cm / 45 rpm,
+       STS3250 50 kgf.cm / 75 rpm, STS3215 C049 (1:191) about 20 kgf.cm / 90 rpm.
+       Effort is peak torque; velocity is no-load speed. The C049 values are
+       project estimates. With a 7.2 mm pitch radius, the shared rack force is
+       torque / radius and each jaw's speed is angular speed * radius. -->
   <joint name="link4_to_link5" type="revolute">
     <origin xyz="0.0591945817497 -0.0180002669618 -4.03637807994e-05" rpy="0 0 0" />
     <parent link="link4_1" />
     <child link="link5_1" />
     <axis xyz="-1 -4.90398764451e-08 1.40482066922e-10" />
-    <limit effort="1.629" velocity="7.808" lower="-2.87979326579" upper="2.84488668075" />
+    <limit effort="1.961" velocity="9.425" lower="-2.87979326579" upper="2.84488668075" />
   </joint>
   <!-- Estimated C049 limits; see the calculation above link4_to_link5. -->
   <joint name="clamp1" type="prismatic">
@@ -5261,7 +5248,7 @@
     <parent link="link5_1" />
     <child link="clamp1_1" />
     <axis xyz="-5.21612507542e-08 1 4.50838078172e-08" />
-    <limit effort="226.2" velocity="0.0562" lower="0" upper="0.0415" />
+    <limit effort="272.4" velocity="0.06786" lower="0" upper="0.0415" />
   </joint>
   <!-- Estimated C049 limits; see the calculation above link4_to_link5. -->
   <joint name="clamp2" type="prismatic">
@@ -5269,7 +5256,7 @@
     <parent link="link5_1" />
     <child link="clamp2_1" />
     <axis xyz="-4.9039873492e-08 1 4.73420869362e-08" />
-    <limit effort="226.2" velocity="0.0562" lower="-0.0415" upper="3.46944695195e-17" />
+    <limit effort="272.4" velocity="0.06786" lower="-0.0415" upper="3.46944695195e-17" />
     <mimic joint="clamp1" multiplier="-1" offset="0" />
   </joint>
 </robot>
