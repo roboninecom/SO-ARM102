@@ -1,0 +1,53 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Global Options:
+    Fixed Frame: base_link
+    Frame Rate: 45
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: true
+      Cell Size: 0.1
+    - Class: rviz_default_plugins/RobotModel
+      Name: Live arm (TF)
+      Enabled: true
+      Visual Enabled: true
+      Collision Enabled: false
+      Description Source: Topic
+      Description Topic:
+        Value: /robot_description
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+    - Class: moveit_rviz_plugin/MotionPlanning
+      Name: MotionPlanning
+      Enabled: true
+      Planning Request:
+        Planning Group: arm
+        Query Start State: false
+        Query Goal State: false
+      Planned Path:
+        Robot Visual Enabled: false
+        Robot Collision Enabled: false
+      Scene Robot:
+        Show Robot Visual: false
+        Show Robot Collision: false
+      Scene Geometry:
+        Show Scene Geometry: true
+        Scene Alpha: 1
+      Planning Scene Topic: /monitored_planning_scene
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 0.9
+      Focal Point: {X: 0.15, Y: 0, Z: 0.18}
+      Pitch: 0.4
+      Yaw: -1.2
+Window Geometry:
+  Width: 1150
+  Height: 710
+  X: 40
+  Y: 35
+  Hide Left Dock: true
+  Hide Right Dock: true
