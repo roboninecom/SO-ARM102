@@ -14,7 +14,8 @@
 <a id="assembly-guide"></a>
 # دليل التجميع
 
-يتبع هذا الدليل الكتيب المطبوع [SO-ARM102_assembly_A5_v0.8.pdf](../../../SO-ARM102_assembly_A5_v0.8.pdf) صفحة بصفحة. طبع الكتيب على ورق A5 مسطح إذا كنت تفضل الورقة.
+يتبع هذا الدليل الكتيب المطبوع [SO-ARM102_assembly_A5_v0.9.pdf](../../../SO-ARM102_assembly_A5_v0.9.pdf) صفحة بصفحة. طبع الكتيب على ورق A5 مسطح إذا كنت تفضل الورقة.
+للذراع التابعة كتيب مستقل: [SO-ARM102_Follower_assembly_A5_v0.1.pdf](../../../SO-ARM102_Follower_assembly_A5_v0.1.pdf).
 
 قبل البدء:
 
