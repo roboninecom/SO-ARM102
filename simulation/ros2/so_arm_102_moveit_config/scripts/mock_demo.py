@@ -22,14 +22,14 @@ from shape_msgs.msg import SolidPrimitive
 from std_msgs.msg import ColorRGBA, Header
 
 
-def arm_poses():
+def named_poses():
     package = get_package_share_directory('so_arm_102_moveit_config')
     model = ElementTree.parse(Path(package) / 'config' / 'so_arm_102.srdf')
     return {
-        state.attrib['name']: {
+        (state.attrib['group'], state.attrib['name']): {
             joint.attrib['name']: float(joint.attrib['value']) for joint in state.findall('joint')
         }
-        for state in model.findall("./group_state[@group='arm']")
+        for state in model.findall('group_state')
     }
 
 
@@ -135,8 +135,8 @@ class MockDemo(Node):
     def run(self):
         if not self.move_group.wait_for_server(timeout_sec=15.0):
             raise RuntimeError('MoveIt action server is unavailable')
-        poses = arm_poses()
-        home, ready = poses['home'], poses['ready']
+        poses = named_poses()
+        home, ready = poses['arm', 'home'], poses['arm', 'ready']
         middle = {name: (value + ready[name]) / 2 for name, value in home.items()}
         self.add_post(middle)
         if not self.valid(home) or not self.valid(ready) or self.valid(middle):
@@ -146,7 +146,7 @@ class MockDemo(Node):
         self.move('arm', ready, 0.001)
         self.verify_feedback(ready, 0.01)
         self.get_logger().info('Arm reached ready around the obstacle')
-        for opening in (0.020, 0.0415, 0.0):
+        for opening in (0.020, poses['gripper', 'open']['clamp1'], poses['gripper', 'closed']['clamp1']):
             self.move('gripper', {'clamp1': opening}, 0.0001)
             self.verify_feedback({'clamp1': opening, 'clamp2': -opening}, 0.0003)
             self.get_logger().info(f'Verified jaw feedback at {opening:.4f} m per jaw')
