@@ -38,6 +38,11 @@ path = [
     "simulation/ros2/so_arm_102_description/package.xml",
     "simulation/ros2/so_arm_102_description/launch/**",
     "simulation/ros2/so_arm_102_description/rviz/**",
+    "simulation/ros2/so_arm_102_moveit_config/CMakeLists.txt",
+    "simulation/ros2/so_arm_102_moveit_config/package.xml",
+    "simulation/ros2/so_arm_102_moveit_config/config/**",
+    "simulation/ros2/so_arm_102_moveit_config/launch/**",
+    "simulation/ros2/so_arm_102_moveit_config/scripts/**",
 ]
 SPDX-FileCopyrightText = "Copyright (c) 2026 Robonine"
 SPDX-License-Identifier = "Apache-2.0"

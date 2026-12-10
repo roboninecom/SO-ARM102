@@ -1,0 +1,12 @@
+# Conservative demo accelerations (rad/s² for hinges, m/s² for jaws).
+# Position and velocity limits come from the shared URDF.
+default_velocity_scaling_factor: 0.2
+default_acceleration_scaling_factor: 0.2
+joint_limits:
+  base_to_link1: {has_acceleration_limits: true, max_acceleration: 2.0}
+  link1_to_link2: {has_acceleration_limits: true, max_acceleration: 2.0}
+  link2_to_link3: {has_acceleration_limits: true, max_acceleration: 2.0}
+  link3_to_link4: {has_acceleration_limits: true, max_acceleration: 2.0}
+  link4_to_link5: {has_acceleration_limits: true, max_acceleration: 2.0}
+  clamp1: {has_acceleration_limits: true, max_acceleration: 0.2}
+  clamp2: {has_acceleration_limits: true, max_acceleration: 0.2}
