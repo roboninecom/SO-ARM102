@@ -2,7 +2,6 @@
 
 import json
 import subprocess
-from copy import deepcopy
 from math import tau
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -19,17 +18,6 @@ from moveit_configs_utils import MoveItConfigsBuilder
 
 HARDWARE = get_package_share_path("so_arm_102_hardware")
 XACRO = str(HARDWARE / "config/follower.urdf.xacro")
-
-
-def use_fold_meshes(robot):
-    # The fitted boxes overlap before the forearm touches the shoulder.
-    for name in ("link1_1", "link3_1"):
-        link = robot.find(f"link[@name='{name}']")
-        for box in link.findall("collision"):
-            link.remove(box)
-        collision = ET.SubElement(link, "collision")
-        for tag in ("origin", "geometry"):
-            collision.append(deepcopy(link.find(f"visual/{tag}")))
 
 
 def apply_limits(robot, axes, limits, powered):
@@ -80,12 +68,11 @@ def follower_description(args, limits):
     else:
         xml = xacro.process_file(XACRO, mappings=mappings).toxml()
 
-    robot = ET.fromstring(xml)
-    use_fold_meshes(robot)
     if limits is not None:
+        robot = ET.fromstring(xml)
         axes = yaml.safe_load(Path(args["calibration"]).read_text())["joints"]
         apply_limits(robot, axes, limits, powered)
-    xml = ET.tostring(robot, encoding="unicode")
+        xml = ET.tostring(robot, encoding="unicode")
     if moveit:
         moveit.robot_description["robot_description"] = xml
     return xml, moveit

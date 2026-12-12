@@ -360,7 +360,7 @@ def check_active_endstops(bus, positions, node, log):
 def check_moveit(node, bus, positions):
     from moveit_msgs.action import MoveGroup
     from moveit_msgs.msg import Constraints, JointConstraint, PlanningSceneComponents
-    from moveit_msgs.srv import GetPlanningScene
+    from moveit_msgs.srv import GetPlanningScene, GetStateValidity
 
     client = ActionClient(node, MoveGroup, "/move_action")
     assert client.wait_for_server(timeout_sec=12)
@@ -376,6 +376,21 @@ def check_moveit(node, bus, positions):
         return all(math.isclose(actual.get(k, math.inf), positions[k], abs_tol=1e-6) for k in NAMES)
 
     wait_for(scene_ready, "MoveIt state differs from feedback", timeout=5)
+
+    # Check hypothetical poses only. The folded rest must be clear, but the
+    # same two links must still be checked for self-collision elsewhere.
+    validity = node.create_client(GetStateValidity, "/check_state_validity")
+    assert validity.wait_for_service(timeout_sec=5)
+    for lift, elbow, clear in ((90.53, -89.65, True), (91, -90, True), (-110, -90, False)):
+        query_pose = GetStateValidity.Request()
+        state = query_pose.robot_state.joint_state
+        state.name = NAMES
+        state.position = [0.0, math.radians(lift), math.radians(elbow), math.radians(-98.96), 0.0, 0.02075]
+        reply = result(node, validity.call_async(query_pose))
+        assert reply.valid == clear, (lift, elbow, reply.contacts)
+        if not clear:
+            assert any({c.contact_body_1, c.contact_body_2} == {"link1_1", "link3_1"} for c in reply.contacts)
+
     for group, names, change in (("arm", NAMES[:5], 0.045), ("gripper", NAMES[5:], 0.0005)):
         assert all(regs[40] for regs in bus.table.values())
         goal = MoveGroup.Goal()

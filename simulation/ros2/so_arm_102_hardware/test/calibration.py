@@ -66,11 +66,8 @@ def check_limits(target, settings):
                 limit = robot.find(f"./joint[@name='{name}']/limit")
                 assert math.isclose(float(limit.get("velocity")), 100 * step)
         for name in ("link1_1", "link3_1"):
-            link = robot.find(f"./link[@name='{name}']")
-            assert len(link.findall("collision")) == 1
-            for tag in ("origin", "geometry/mesh"):
-                assert link.find(f"collision/{tag}").attrib == link.find(f"visual/{tag}").attrib
-        assert robot.find("./link[@name='link2_1']/collision/geometry/box") is not None
+            collisions = robot.findall(f"./link[@name='{name}']/collision")
+            assert collisions and all(c.find("geometry/box") is not None for c in collisions)
         return {
             joint.get("name"): tuple(float(joint.find("limit").get(k)) for k in ("lower", "upper"))
             for joint in robot.findall("./joint")
