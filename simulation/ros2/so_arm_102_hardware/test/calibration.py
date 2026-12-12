@@ -30,14 +30,7 @@ def lerobot_fixture():
 
 
 def import_command(source, target):
-    return [
-        "ros2",
-        "run",
-        "so_arm_102_hardware",
-        "import_lerobot_calibration",
-        str(source),
-        str(target),
-    ]
+    return ["ros2", "run", "so_arm_102_hardware", "import_calibration", str(source), str(target)]
 
 
 def main():
@@ -67,6 +60,7 @@ def main():
         )
         assert subprocess.run(command, capture_output=True).returncode != 0
         assert target.read_bytes() == original
+        assert all("min_count" not in a and "max_count" not in a for a in joints.values())
         target.unlink()
         for key, value in (
             ("id", 5),

@@ -25,7 +25,7 @@ install(DIRECTORY scripts/ "${node_modules}"
 # ros2 run discovers executables in lib/<package>.
 set(entrypoints "${CMAKE_CURRENT_BINARY_DIR}/cli")
 file(MAKE_DIRECTORY "${entrypoints}")
-foreach(cli inspect import_lerobot_calibration import_lerobot_calibration.py)
+foreach(cli inspect import_calibration)
   file(CREATE_LINK "../../share/${PROJECT_NAME}/node/${cli}" "${entrypoints}/${cli}" SYMBOLIC)
 endforeach()
 install(DIRECTORY "${entrypoints}/" DESTINATION lib/${PROJECT_NAME} USE_SOURCE_PERMISSIONS)
@@ -39,20 +39,26 @@ if(BUILD_TESTING)
       ENV ROS_DOMAIN_ID=${domain} ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
       TIMEOUT 65 GENERATE_RESULT_FOR_RETURN_CODE_ZERO)
   endfunction()
+  ament_add_test(firmware_calibration
+    COMMAND node --test ${CMAKE_CURRENT_SOURCE_DIR}/test/firmware_calibration.cjs
+    ENV NODE_PATH=${node_modules}
+    TIMEOUT 60 GENERATE_RESULT_FOR_RETURN_CODE_ZERO)
   ament_add_test(calibration
     COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/calibration.py
     TIMEOUT 60 GENERATE_RESULT_FOR_RETURN_CODE_ZERO)
-  follower_test(legacy_read_only 91 legacy read_only)
-  follower_test(extended_read_only 92 extended read_only)
-  follower_test(legacy_trajectory 93 legacy trajectory)
-  follower_test(extended_trajectory 94 extended trajectory)
-  follower_test(legacy_disconnect 95 legacy disconnect)
-  follower_test(extended_disconnect 96 extended disconnect)
+  # Paired tests use adjacent, isolated ROS domains.
+  function(follower_pair scenario domain)
+    math(EXPR extended_domain "${domain} + 1")
+    follower_test(legacy_${scenario} ${domain} legacy ${scenario})
+    follower_test(extended_${scenario} ${extended_domain} extended ${scenario})
+  endfunction()
+  follower_pair(read_only 91)
+  follower_pair(trajectory 93)
+  follower_pair(disconnect 95)
+  follower_pair(parent_loss 101)
   follower_test(extended_rejection 97 extended rejection)
-  follower_test(stale_calibration 100 legacy calibration)
   follower_test(wrong_model 98 legacy model)
-  follower_test(legacy_parent_loss 101 legacy parent_loss)
-  follower_test(extended_parent_loss 102 extended parent_loss)
   follower_test(wrong_version 99 extended version)
+  follower_test(stale_calibration 100 legacy calibration)
 endif()
 ament_package()

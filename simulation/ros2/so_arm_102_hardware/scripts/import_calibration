@@ -1,0 +1,84 @@
+#!/usr/bin/env node
+'use strict';
+
+const { execFileSync } = require('node:child_process');
+const { readFileSync, writeFileSync } = require('node:fs');
+const { join } = require('node:path');
+const { parseStringPromise } = require('xml2js');
+const { stringify } = require('yaml');
+const { requireValue, motors } = require('./servos.cjs');
+
+function whole(value, low, high) {
+  return Number.isInteger(value) && value >= low && value <= high;
+}
+
+function fromLeRobot(record, id, name) {
+  const jaw = id === 6;
+  requireValue(record?.id === id && record.drive_mode === Number(jaw),
+               `Unexpected ID or drive_mode for ${name}`);
+  return { min: record.range_min, max: record.range_max, offset: record.homing_offset };
+}
+
+function fromFirmware(record, name) {
+  const { settings, encoderCalibration, measuredRange, clearanceCounts } = record;
+  requireValue(settings && encoderCalibration?.resolution === 1 &&
+               typeof encoderCalibration.reverse === 'boolean' &&
+               encoderCalibration.positionCorrection === settings.positionCorrection &&
+               whole(measuredRange?.min, 0, 4094) && whole(measuredRange?.max, measuredRange.min + 1, 4095) &&
+               whole(clearanceCounts, 0, 4095) &&
+               settings.minAngleLimit === measuredRange.min + clearanceCounts &&
+               settings.maxAngleLimit === measuredRange.max - clearanceCounts,
+               `Inconsistent firmware calibration for ${name}`);
+  return { min: settings.minAngleLimit, max: settings.maxAngleLimit, offset: settings.positionCorrection,
+           reverse: encoderCalibration.reverse, clearance: clearanceCounts };
+}
+
+async function main() {
+  const [source, output] = process.argv.slice(2);
+  requireValue(process.argv.length === 4, 'Usage: import_calibration INPUT.json OUTPUT.yaml');
+  const data = JSON.parse(readFileSync(source, 'utf8'));
+  const firmware = data?.format === 'sts-arm-calibration';
+  if (firmware) {
+    requireValue(data.version === 1 && data.status === 'verified' && data.stage === 'complete',
+                 'Expected a verified, complete v1 firmware calibration');
+    requireValue(Array.isArray(data.ids) && data.ids.length === motors.length &&
+                 motors.every((_, i) => data.ids.includes(i + 1)), 'Expected motor IDs 1–6');
+  }
+  const records = firmware ? data.joints : data;
+  requireValue(records && Object.keys(records).length === motors.length, 'Expected six SO-ARM102 motors');
+  const share = execFileSync('ros2', ['pkg', 'prefix', '--share', 'so_arm_102_description'], { encoding: 'utf8' }).trim();
+  const { robot } = await parseStringPromise(readFileSync(join(share, 'urdf/so_arm_102.urdf')));
+  const joints = {};
+  for (const [index, [name, joint, model, sign]] of motors.entries()) {
+    const id = index + 1;
+    const record = records[firmware ? id : name];
+    requireValue(record, `Missing calibration for ${name}`);
+    const c = firmware ? fromFirmware(record, name) : fromLeRobot(record, id, name);
+    requireValue(whole(c.min, 0, 32766) && whole(c.max, c.min + 1, 32767) && whole(c.offset, -2047, 2047),
+                 `Invalid range or homing offset for ${name}`);
+    const axis = { model_number: model, homing_offset: c.offset, speed_counts_s: null };
+    const direction = c.reverse ? -sign : sign;
+    if (firmware) {
+      axis.encoder_reverse = c.reverse;
+      axis.clearance_counts = c.clearance;
+    }
+    if (name === 'gripper') {
+      const low = c.min - (c.clearance ?? 0), high = c.max + (c.clearance ?? 0);
+      axis.closed_count = direction < 0 ? high : low;
+      axis.open_count = direction < 0 ? low : high;
+    } else {
+      const limit = robot.joint.find(entry => entry.$.name === joint)?.limit?.[0].$;
+      const midAngle = name === 'wrist_roll' ? 0 : (Number(limit?.lower) + Number(limit?.upper)) / 2;
+      const zero = (c.min + c.max) / 2 - direction * midAngle * 4096 / (2 * Math.PI);
+      // Match the original importer's round-to-even at an exact half count.
+      axis.zero_count = zero % 1 === 0.5 ? 2 * Math.round(zero / 2) : Math.round(zero);
+      requireValue(whole(axis.zero_count, c.min, c.max), `Recorded travel does not cover URDF zero for ${name}`);
+      axis.direction = direction;
+    }
+    joints[joint] = axis;
+  }
+  writeFileSync(output, stringify({ mode: 'legacy', joints }), { flag: 'wx' });
+  console.log(`Saved ${output}. Check the reported joint poses in read-only mode.`);
+}
+
+main().catch(error => { console.error(error.message); process.exitCode = 1; });

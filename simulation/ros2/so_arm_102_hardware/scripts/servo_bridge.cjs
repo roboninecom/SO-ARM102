@@ -5,29 +5,29 @@ const { readFileSync } = require('node:fs');
 const { createInterface } = require('node:readline');
 const { setTimeout: delay } = require('node:timers/promises');
 const { parse } = require('yaml');
-const { ArmCodec } = require('sts32xx-servo-driver');
-const { connect, ids, identity, readOptions } = require('./servos.cjs');
+const { ArmCodec, RegisterLayout, RequestTimeoutError } = require('sts32xx-servo-driver');
+const { requireValue, connect, ids, motors, identity, readLimits, readOptions } = require('./servos.cjs');
 
-const names = ['base_to_link1', 'link1_to_link2', 'link2_to_link3', 'link3_to_link4', 'link4_to_link5', 'clamp1'];
-
-function requireValue(ok, message) {
-  if (!ok) throw Error(message);
-}
+const feedbackToleranceCounts = 10;
+const feedbackLayout = RegisterLayout.compileRead(['presentPosition', 'servoStatus'], readOptions);
+const poweredFeedbackLayout = RegisterLayout.compileRead(
+  ['torqueEnable', 'targetPosition', 'presentPosition', 'servoStatus'], readOptions);
 
 function integer(value, low, high, label) {
   requireValue(Number.isInteger(value) && value >= low && value <= high, 'Invalid ' + label);
   return value;
 }
 
-function loadAxes(joints, writable, extended) {
-  return names.map((name, index) => {
+function loadAxes(joints, limits, writable, extended) {
+  return motors.map(([, name], index) => {
     const cfg = joints[name];
     requireValue(cfg, 'Missing calibration for ' + name);
-    const min = integer(cfg.min_count, 0, 32766, 'min_count');
-    const max = integer(cfg.max_count, min + 1, 32767, 'max_count');
+    const [min, max] = limits[name];
+    requireValue(min < max && min >= 0 && max <= 32767, 'Invalid servo limits on ' + name);
     const jaw = name === 'clamp1';
-    const zero = integer(jaw ? cfg.closed_count : cfg.zero_count, min, max, 'zero count');
-    const direction = jaw ? integer(cfg.open_count, min, max, 'open_count') - zero
+    const clearance = integer(cfg.clearance_counts ?? 0, 0, Math.min(min, 32767 - max), 'clearance_counts');
+    const zero = integer(jaw ? cfg.closed_count : cfg.zero_count, min - clearance, max + clearance, 'zero count');
+    const direction = jaw ? integer(cfg.open_count, min - clearance, max + clearance, 'open_count') - zero
                           : integer(cfg.direction, -1, 1, 'direction');
     requireValue(direction !== 0, 'Invalid calibration direction on ' + name);
     const model = integer(cfg.model_number, 0, 65535, 'model_number');
@@ -39,7 +39,12 @@ function loadAxes(joints, writable, extended) {
         requireValue(cfg.speed_counts_s <= cfg.extension.velocityLimit, 'Speed exceeds extension profile');
       }
     }
-    return { id: index + 1, name, min, max, zero, model, cfg,
+    // Jaw contact can occur before the servo's saved travel limit.
+    const stopLow = jaw ? Math.min(zero, cfg.open_count) : min - clearance;
+    const stopHigh = jaw ? Math.max(zero, cfg.open_count) : max + clearance;
+    const low = writable ? Math.max(min, stopLow) : stopLow;
+    const high = writable ? Math.min(max, stopHigh) : stopHigh;
+    return { id: index + 1, name, min, max, zero, model, cfg, low, high,
              scale: jaw ? 0.0415 / direction : direction * 2 * Math.PI / 4096 };
   });
 }
@@ -63,17 +68,19 @@ class Follower {
                       'positionCorrection', 'operationMode', 'torqueEnable'];
       const s = await this.servo.bus.read(id, fields, readOptions);
       requireValue(s.operationMode === 0 && s.positionScalingDivisor <= 1, 'Expected absolute position mode and unit resolution');
+      if (cfg.encoder_reverse !== undefined)
+        requireValue(cfg.encoder_reverse === Boolean(s.configurationFlags & 0x80) && s.positionScalingDivisor === 1,
+                     'Encoder direction or resolution differs from calibration on ' + a.name);
+      requireValue(s.minAngleLimit === a.min && s.maxAngleLimit === a.max,
+                   'Servo limits changed during startup on ' + a.name);
       if (cfg.homing_offset !== undefined)
-        requireValue(s.positionCorrection === cfg.homing_offset && s.minAngleLimit === a.min && s.maxAngleLimit === a.max,
-                     'LeRobot calibration differs from servo on ' + a.name);
+        requireValue(s.positionCorrection === cfg.homing_offset, 'Saved calibration differs from servo on ' + a.name);
       if (this.extended) {
         const caps = await this.servo.arm.capabilities(id, readOptions);
         requireValue(caps?.major === 9 && caps.minor === 0 && caps.tickMs === 1, 'Expected STS extension v9.0 on ' + a.name);
       }
       if (!this.writable) continue;
       requireValue(s.torqueEnable === 0, 'Disable existing torque before activation');
-      requireValue(s.minAngleLimit === s.maxAngleLimit || (a.min >= s.minAngleLimit && a.max <= s.maxAngleLimit),
-                   'Calibration exceeds servo limits on ' + a.name);
       const h = await this.servo.bus.read(id, ['lock', 'asyncWritePending', 'servoStatus'], readOptions);
       requireValue(h.lock === 1 && !h.asyncWritePending && !h.servoStatus, 'Expected locked EEPROM, no pending writes or alarms');
       if (!this.extended) {
@@ -84,6 +91,17 @@ class Follower {
                      cfg.speed_counts_s <= m.maximumVelocity * 50, 'Speed outside saved legacy limits on ' + a.name);
         a.goalVelocity = Math.floor(cfg.speed_counts_s / divisor);
       }
+    }
+  }
+
+  async readFeedback() {
+    try {
+      return await this.sample();
+    } catch (error) {
+      if (this.writable || !(error instanceof RequestTimeoutError)) throw error;
+      this.ensureConnected();
+      // Retry the entire read-only scan so every joint has a fresh sample.
+      return this.sample();
     }
   }
 
@@ -100,19 +118,28 @@ class Follower {
         count = f.measuredPositionQ8 / 256;
         velocity = f.measuredVelocityQ8PerS / 256 * a.scale;
       } else {
-        const fields = this.ownsTorque ? ['torqueEnable', 'targetPosition', 'presentPosition', 'servoStatus']
-                                       : ['presentPosition', 'servoStatus'];
-        const s = await this.servo.bus.read(a.id, fields, readOptions);
+        const s = await this.servo.bus.read(a.id, this.ownsTorque ? poweredFeedbackLayout : feedbackLayout, readOptions);
         requireValue(!s.servoStatus, 'Servo alarm on ' + a.name);
         requireValue(!this.ownsTorque || (s.torqueEnable === 1 && s.targetPosition === a.lastTarget),
                      'Legacy torque or goal readback mismatch on ' + a.name);
         count = s.presentPosition;
+      }
+
+      // A startup sample seeds the hold target. Never use endstop play to authorize it.
+      const { low, high } = a;
+      const starting = this.writable && !this.ownsTorque;
+      const margin = starting ? 0.5 : feedbackToleranceCounts;
+      requireValue(Number.isFinite(count) && count >= low - margin && count <= high + margin,
+                   `Feedback outside calibrated travel on ${a.name}: ${count} counts, expected ${low}..${high}`);
+      if (!starting && (count < low || count > high)) {
+        count = Math.min(high, Math.max(low, count));
+        velocity = 0;
+      }
+      if (!this.extended) {
         const now = performance.now();
         velocity = a.sampleTime === undefined ? 0 : (count - a.count) * a.scale * 1000 / (now - a.sampleTime);
         a.sampleTime = now;
       }
-      requireValue(Number.isFinite(count) && count >= a.min - 0.5 && count <= a.max + 0.5,
-                   'Feedback outside calibrated travel on ' + a.name);
       a.count = count;
       states.push([(count - a.zero) * a.scale, velocity]);
     }
@@ -143,22 +170,38 @@ class Follower {
       const [lower, upper] = limits[i];
       requireValue(Number.isFinite(lower) && Number.isFinite(upper) &&
                    states[i][0] >= lower - 1e-8 && states[i][0] <= upper + 1e-8, 'Startup position outside URDF limits on ' + a.name);
-      Object.assign(a, { lower, upper, lastTarget: Math.round(a.count) });
+      Object.assign(a, { lower, upper, lastTarget: integer(Math.round(a.count), a.min, a.max, a.name + " hold position") });
+    }
+    if (process.env.SO102_VERIFIED_COUNTS) {
+      const pose = JSON.parse(process.env.SO102_VERIFIED_COUNTS);
+      for (const a of this.axes) {
+        requireValue(Number.isInteger(pose[a.name]) && Math.abs(a.count - pose[a.name]) <= 4,
+                     'Pose changed after preflight on ' + a.name);
+      }
     }
     this.sequence = 0;
     this.session = randomInt(1, 65536);
     this.ownsTorque = true; // Legacy goal writes may enable torque on some servo configurations.
-    for (const a of this.axes) {
-      this.ensureConnected();
-      if (this.extended) {
+    if (this.extended) {
+      for (const a of this.axes) {
+        this.ensureConnected();
         await this.servo.arm.configure(a.id, a.cfg.extension, readOptions);
         this.ensureConnected();
         await this.servo.arm.select(a.id, true, this.session, readOptions);
-      } else {
-        const hold = { targetPosition: a.lastTarget, goalPWM: 0, goalVelocity: a.goalVelocity };
-        await this.servo.bus.syncWrite([{ id: a.id, values: hold }]);
-        const actual = await this.servo.bus.read(a.id, Object.keys(hold), readOptions);
-        requireValue(Object.keys(hold).every(k => hold[k] === actual[k]), 'Legacy hold readback mismatch');
+      }
+    } else {
+      // A goal can engage torque immediately. Send every measured hold in one frame.
+      const holds = this.axes.map(a => ({ id: a.id, values: {
+        targetPosition: a.lastTarget, goalPWM: 0, goalVelocity: a.goalVelocity,
+      } }));
+      this.ensureConnected();
+      await this.servo.bus.syncWrite(holds);
+      await delay(5);
+      for (const { id, values } of holds) {
+        this.ensureConnected();
+        const fields = Object.keys(values);
+        const actual = await this.servo.bus.read(id, fields, readOptions);
+        requireValue(fields.every(k => values[k] === actual[k]), 'Legacy hold readback mismatch on ID ' + id);
       }
     }
     this.ensureConnected();
@@ -193,8 +236,16 @@ async function main() {
   const [port, access, file] = process.argv.slice(2);
   const { mode = 'legacy', joints } = parse(readFileSync(file, 'utf8'));
   requireValue(['legacy', 'extended'].includes(mode) && ['read-only', 'command'].includes(access), 'Expected legacy or extended mode and read-only or command access');
-  const axes = loadAxes(joints, access === 'command', mode === 'extended');
   const servo = await connect(port);
+  let axes;
+  try {
+    const snapshot = JSON.parse(process.env.SO102_PREVIEW_LIMITS || 'null');
+    const limits = snapshot || await readLimits(servo); // check() re-reads each pair before activation.
+    axes = loadAxes(joints, limits, access === 'command', mode === 'extended');
+  } catch (error) {
+    await servo.close();
+    throw error;
+  }
   const arm = new Follower(servo, axes, access === 'command', mode === 'extended');
   const input = createInterface({ input: process.stdin, terminal: false });
   const stop = () => {
@@ -216,7 +267,7 @@ async function main() {
       switch (verb) {
         case 'check': await arm.check(); response = await arm.sample(); break;
         case 'activate': response = await arm.activate(JSON.parse(line.slice(verb.length))); break;
-        case 'sample': response = await arm.sample(); break;
+        case 'sample': response = await arm.readFeedback(); break;
         case 'targets': await arm.targets(JSON.parse(line.slice(verb.length))); break;
         case 'release': await arm.release(); break;
         default: throw Error('Unknown bridge request');

@@ -19,13 +19,15 @@ Use your adapter's device path, preferably its stable by-ID link. The user needs
 
 ## Calibrate the follower
 
-Use the [SO-ARM 102 LeRobot plugin](../../../docs/lerobot.md) to calibrate the follower. If this arm already has a calibration, use its saved JSON. Import it from a sourced ROS workspace.
+Import the JSON from either the [STS32XX calibration CLI](https://github.com/roboninecom/STS32XX-Firmware/tree/fbd7b3d/tools/settings#calibrate-joint-offsets-and-limits) or the [SO-ARM102 LeRobot plugin](../../../docs/lerobot.md). If the arm is already calibrated, use its saved file. The importer runs offline.
 
 ```bash
-ros2 run so_arm_102_hardware import_lerobot_calibration /path/to/so102_follower.json follower.yaml
+ros2 run so_arm_102_hardware import_calibration /path/to/calibration.json follower.yaml
 ```
 
-The importer uses the five arm joints’ calibrated midpoints and URDF axes. Wrist roll is homed at the CAD pose. The gripper’s high count is closed and its low count is open (0.0415 m per jaw). At startup the driver checks the motor models, saved limits and homing offsets. Import a fresh file after recalibrating.
+The firmware report must be verified and cover IDs 1–6 on this follower. The importer assumes a full mechanical sweep: it aligns arm mid-travel with the URDF travel midpoint, centers wrist roll, and maps the measured jaw endpoints to 0–0.0415 m. Firmware reports preserve the saved encoder direction and the clearance inside each mechanical stop. Check the mapping by hand after calibration.
+
+Startup reads each servo's saved minimum and maximum. Older YAML `min_count` and `max_count` entries are ignored. Keep the joint zeros, directions, homing offsets and measured jaw endpoints in the calibration. The encoder reference is not necessarily the model zero. Run `ros2 run so_arm_102_hardware inspect /dev/ttyACM0 --limits` with the driver stopped to see the limits in counts.
 
 The top-level `mode` in `follower.yaml` defaults to `legacy`. Set `mode: extended` for v9 feedback and control.
 
@@ -37,6 +39,8 @@ ros2 topic echo /joint_states --once
 ```
 
 Run the second command in another sourced terminal. Support the arm and move it by hand to verify zero positions, joint signs and jaw travel.
+
+Feedback up to 10 encoder counts beyond a calibrated stop is reported at the endpoint in read-only mode and after activation. Startup and command limits remain strict.
 
 For motion, set `speed_counts_s` per joint and restart the launch with `command:=true` and torque off. Activation holds the measured pose. Both controllers accept `FollowJointTrajectory`: `arm_controller` uses five angles in radians and `gripper_controller` uses one jaw position in metres.
 

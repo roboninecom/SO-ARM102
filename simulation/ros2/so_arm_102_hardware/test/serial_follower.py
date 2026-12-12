@@ -13,10 +13,12 @@ import tempfile
 import threading
 import time
 import tty
+from contextlib import closing, contextmanager
 from pathlib import Path
 
 import rclpy
 import yaml
+from ament_index_python.packages import get_package_share_path
 from calibration import import_command, lerobot_fixture
 from action_msgs.msg import GoalStatus
 from control_msgs.action import FollowJointTrajectory
@@ -51,6 +53,7 @@ class ServoBus:
         self.frames = []
         self.writes = []
         self.disconnected = False
+        self.drop_next_reply = False
         self.reject_next = False
         self.failure = None
         self.stop = threading.Event()
@@ -91,6 +94,8 @@ class ServoBus:
             self.writes.append(op)
         if op == 0x83:
             start, width = data[:2]
+            if start == 42 and not any(r[40] for r in self.table.values()):
+                assert set(data[2::width + 1]) == set(self.table)
             for offset in range(2, len(data), width + 1):
                 i = data[offset]
                 regs = self.table[i]
@@ -166,6 +171,9 @@ class ServoBus:
                     assert packet[:2] == b"\xff\xff" and sum(packet[2:]) % 256 == 255
                     if self.disconnected:
                         continue
+                    if self.drop_next_reply:
+                        self.drop_next_reply = False
+                        continue
                     motor = packet[2]
                     op, params = packet[4], packet[5:-1]
                     if motor == 254 and op == 1:
@@ -175,7 +183,7 @@ class ServoBus:
                         responses = [(motor, result)] if motor != 254 else []
                         if motor == 6 and (
                             (op == 0x90 and params[0] == 0xC1)
-                            or (op == 2 and params[0] == 56)
+                            or (op == 2 and params[0] <= 56 < sum(params[:2]))
                         ):
                             self.frames.append(time.monotonic())
                     for motor, result in responses:
@@ -211,6 +219,24 @@ def config(path, mode):
     if mode == "extended":
         settings["mode"] = mode
     path.write_text(yaml.safe_dump(settings))
+
+
+STARTUP_ERRORS = {
+    "model": "Unexpected servo model",
+    "version": "Expected STS extension v9.0",
+    "calibration": "Saved calibration differs from servo",
+}
+
+
+def wait_for(condition, message, timeout=3, node=None):
+    deadline = time.monotonic() + timeout
+    while not condition():
+        if time.monotonic() >= deadline:
+            raise AssertionError(message)
+        if node is None:
+            time.sleep(0.02)
+        else:
+            rclpy.spin_once(node, timeout_sec=0.1)
 
 
 def result(node, future, timeout=12):
@@ -262,195 +288,216 @@ def check_node_feedback(node, bus, proc, log, arrivals):
         )
         assert 28.5 <= hz <= 31.5
     kill_process_in_group(proc, "node")
-    deadline = time.monotonic() + 3
-    while time.monotonic() < deadline:
-        text = Path(log.name).read_text()
-        if "Node servo bridge disconnected" in text and "Deactivating" in text:
-            break
-        time.sleep(0.05)
-    else:
-        raise AssertionError("Missing ROS hardware error or controller deactivation")
+    wait_for(
+        lambda: "Node servo bridge disconnected" in log.read_text() and "Deactivating" in log.read_text(),
+        "Missing ROS hardware error or controller deactivation",
+    )
     assert not bus.writes
     print("Bridge loss reported and controllers deactivated", flush=True)
 
 
-def run(mode, scenario):
-    command = scenario != "read_only"
-    startup_fault = (
-        scenario if scenario in ("model", "version", "calibration") else None
-    )
-    bus = ServoBus(mode, startup_fault)
+def check_live_limits(bus, cfg):
+    share = get_package_share_path("so_arm_102_hardware")
+    cmd = ["node", str(share / "node/inspect"), bus.port, "--limits"]
+    limits = json.loads(subprocess.check_output(cmd, timeout=5))
+    assert limits["clamp1"] == [200, 4100]
+    assert limits["link2_to_link3"] == [0, 4095]
+    struct.pack_into("<HH", bus.table[3], 9, 526, 3140)
     try:
-        with tempfile.TemporaryDirectory() as tmp:
-            cfg = Path(tmp) / "calibration.yaml"
-            config(cfg, mode)
-            inspected = subprocess.check_output(
-                ["ros2", "run", "so_arm_102_hardware", "inspect", bus.port], text=True
-            )
-            assert len(inspected.splitlines()) == 7 and not bus.writes
-            with (Path(tmp) / "launch.log").open("w+") as log:
-                proc = subprocess.Popen(
-                    [
-                        "ros2",
-                        "launch",
-                        "so_arm_102_hardware",
-                        "follower.launch.py",
-                        f"port:={bus.port}",
-                        f"calibration:={cfg}",
-                        f"command:={str(command).lower()}",
-                    ],
-                    stdout=log,
-                    stderr=subprocess.STDOUT,
-                    start_new_session=True,
-                )
-                node = rclpy.create_node("serial_follower_test")
-                positions = {}
-                arrivals = []
-
-                def receive(msg):
-                    positions.update(zip(msg.name, msg.position))
-                    if not command:
-                        arrivals.append(time.monotonic())
-
-                sub = node.create_subscription(
-                    JointState,
-                    "joint_states",
-                    receive,
-                    10,
-                )
-                try:
-                    if startup_fault:
-                        error = {
-                            "model": "Unexpected servo model",
-                            "version": "Expected STS extension v9.0",
-                            "calibration": "LeRobot calibration differs from servo",
-                        }[startup_fault]
-                        deadline = time.monotonic() + 15
-                        while (
-                            error not in Path(log.name).read_text()
-                            and time.monotonic() < deadline
-                        ):
-                            time.sleep(0.1)
-                        assert error in Path(log.name).read_text()
-                        assert not bus.writes
-                        return
-                    deadline = time.monotonic() + 18
-                    while "clamp2" not in positions and time.monotonic() < deadline:
-                        rclpy.spin_once(node, timeout_sec=0.2)
-                    assert "clamp2" in positions
-                    if not command:
-                        struct.pack_into("<H", bus.table[2], 56, 2112)
-                        struct.pack_into("<H", bus.table[6], 56, 2150)
-                        deadline = time.monotonic() + 3
-                        while time.monotonic() < deadline:
-                            rclpy.spin_once(node, timeout_sec=0.1)
-                            if abs(positions["clamp1"] - 0.02075) < 0.00001:
-                                break
-                        assert abs(positions["clamp2"] + 0.02075) < 0.00001
-                        assert (
-                            abs(positions[NAMES[1]] + (2112 - 1809) * math.tau / 4096)
-                            < 0.00001
-                        )
-                        assert not bus.writes
-                        assert not any(regs[40] for regs in bus.table.values())
-                        check_node_feedback(node, bus, proc, log, arrivals)
-                    else:
-                        service = node.create_client(
-                            ListControllers, "controller_manager/list_controllers"
-                        )
-                        assert service.wait_for_service(timeout_sec=10)
-                        deadline = time.monotonic() + 12
-                        while time.monotonic() < deadline:
-                            controllers = result(
-                                node, service.call_async(ListControllers.Request())
-                            ).controller
-                            if {"arm_controller", "gripper_controller"} <= {
-                                c.name for c in controllers if c.state == "active"
-                            }:
-                                break
-                            time.sleep(0.1)
-                        else:
-                            raise AssertionError(
-                                "Trajectory controllers did not activate"
-                            )
-                        target = [0.08, -0.04, 0.06, -0.03, 0.05]
-                        trajectory(node, "arm_controller", NAMES[:5], target)
-                        for opening in (0.012, 0.0):
-                            trajectory(
-                                node, "gripper_controller", ["clamp1"], [opening]
-                            )
-                            expected_count = 4100 - opening * 3900 / 0.0415
-                            deadline = time.monotonic() + 3
-                            while time.monotonic() < deadline:
-                                rclpy.spin_once(node, timeout_sec=0.15)
-                                count = struct.unpack_from("<H", bus.table[6], 56)[0]
-                                if (
-                                    abs(count - expected_count) < 1
-                                    and abs(positions["clamp1"] - opening) < 0.0003
-                                    and abs(positions["clamp2"] + opening) < 0.0003
-                                ):
-                                    break
-                            else:
-                                raise AssertionError(
-                                    f"Gripper missed {opening} m: encoder {count}, "
-                                    f"jaw positions {positions['clamp1']}, {positions['clamp2']}"
-                                )
-                        assert all(
-                            abs(positions[n] - v) < 0.003 for n, v in zip(NAMES, target)
-                        )
-                        if scenario == "parent_loss":
-                            assert all(r[40] for r in bus.table.values())
-                            kill_process_in_group(proc, "ros2_control_no")
-                            deadline = time.monotonic() + 3
-                            while (
-                                any(r[40] for r in bus.table.values())
-                                and time.monotonic() < deadline
-                            ):
-                                time.sleep(0.02)
-                            assert not any(r[40] for r in bus.table.values())
-                        if scenario == "disconnect":
-                            bus.disconnected = True
-                        elif scenario == "rejection":
-                            bus.reject_next = True
-                            try:
-                                trajectory(node, "arm_controller", NAMES[:5], [0.0] * 5)
-                            except AssertionError:
-                                pass
-                            else:
-                                raise AssertionError("Rejected target reported success")
-                        if scenario in ("disconnect", "rejection"):
-                            deadline = time.monotonic() + 6
-                            while time.monotonic() < deadline:
-                                if (
-                                    "Deactivating" in Path(log.name).read_text()
-                                    or "return type: ERROR"
-                                    in Path(log.name).read_text()
-                                ):
-                                    break
-                                time.sleep(0.1)
-                            assert (
-                                "STS request timed out"
-                                if scenario == "disconnect"
-                                else "rejected extension target"
-                            ) in Path(log.name).read_text()
-                            if scenario != "disconnect":
-                                assert not any(r[40] for r in bus.table.values())
-                except BaseException:
-                    print(Path(log.name).read_text()[-5500:], flush=True)
-                    raise
-                finally:
-                    node.destroy_node()
-                    if proc.poll() is None:
-                        proc.send_signal(signal.SIGINT)
-                    try:
-                        proc.wait(timeout=8)
-                    except subprocess.TimeoutExpired:
-                        os.killpg(proc.pid, signal.SIGTERM)
-                        proc.wait(timeout=6)
-                if scenario != "disconnect":
-                    assert not any(r[40] for r in bus.table.values())
+        assert json.loads(subprocess.check_output(cmd, timeout=5))["link2_to_link3"] == [526, 3140]
+        result = subprocess.run(
+            ["node", str(share / "node/servo_bridge.cjs"), bus.port, "read-only", str(cfg)],
+            input="check\n", capture_output=True, text=True, timeout=5,
+            env=dict(os.environ, SO102_PREVIEW_LIMITS=json.dumps(limits)),
+        )
+        assert result.returncode and "limits changed during startup" in result.stderr
+        struct.pack_into("<HH", bus.table[3], 9, 0, 0)
+        result = subprocess.run(cmd, capture_output=True, text=True, timeout=5)
+        assert result.returncode and "disabled travel limits" in result.stderr
+        assert not bus.writes
     finally:
-        bus.close()
+        struct.pack_into("<HH", bus.table[3], 9, 0, 4095)
+
+    # Old files may contain stale copies. The device must supply the active limits.
+    data = yaml.safe_load(cfg.read_text())
+    data["joints"]["link1_to_link2"].update(min_count=100, max_count=3900)
+    cfg.write_text(yaml.safe_dump(data))
+
+
+def check_feedback_cutoff(bus, cfg):
+    share = get_package_share_path("so_arm_102_hardware")
+    bridge = share / "node/servo_bridge.cjs"
+    for access, excess in (("read-only", 11), ("command", 1)):
+        struct.pack_into("<H", bus.table[6], 56, 200 - excess)
+        result = subprocess.run(
+            ["node", str(bridge), bus.port, access, str(cfg)],
+            input="check\n", capture_output=True, text=True, timeout=5,
+        )
+        assert result.returncode != 0 and "outside calibrated travel on clamp1" in result.stderr, result.stderr
+        assert not bus.writes
+    struct.pack_into("<H", bus.table[6], 56, 4100)
+
+
+def check_active_endstops(bus, positions, node, log):
+    # The gripper is holding closed. Inject encoder noise without moving the goal.
+    for count, opening in ((4102, 0.0), (4110, 0.0), (198, 0.0415),
+                           (190, 0.0415), (2150, 0.02075)):
+        struct.pack_into("<H", bus.table[6], 56, count)
+        arrivals = len(bus.frames)
+        wait_for(
+            lambda: len(bus.frames) >= arrivals + 5 and math.isclose(positions["clamp1"], opening, abs_tol=1e-8),
+            f"Feedback lost at {count}", timeout=2, node=node,
+        )
+        assert all(regs[40] for regs in bus.table.values())
+    struct.pack_into("<H", bus.table[6], 56, 4111)
+    wait_for(
+        lambda: "outside calibrated travel on clamp1" in log.read_text()
+        and not any(regs[40] for regs in bus.table.values()),
+        "11 excess counts did not fault and release torque",
+    )
+
+
+def check_read_only(node, bus, positions, arrivals, proc, log):
+    bus.drop_next_reply = True
+    wait_for(lambda: not bus.drop_next_reply, "Missing read retry", timeout=2)
+    struct.pack_into("<H", bus.table[2], 56, 2112)
+    struct.pack_into("<H", bus.table[6], 56, 2150)
+    wait_for(
+        lambda: abs(positions["clamp1"] - 0.02075) < 0.00001,
+        "Missing gripper feedback", node=node,
+    )
+    assert abs(positions["clamp2"] + 0.02075) < 0.00001
+    assert abs(positions[NAMES[1]] + (2112 - 1809) * math.tau / 4096) < 0.00001
+
+    # Ten counts of hand play must not leak into planning.
+    struct.pack_into("<H", bus.table[2], 56, 4095 + 10)
+    struct.pack_into("<H", bus.table[6], 56, 200 - 10)
+    wait_for(
+        lambda: math.isclose(positions["clamp1"], 0.0415)
+        and math.isclose(positions[NAMES[1]], -(4095 - 1809) * math.tau / 4096),
+        "Expected clamped endpoints", node=node,
+    )
+    assert not bus.writes and not any(r[40] for r in bus.table.values())
+    check_node_feedback(node, bus, proc, log, arrivals)
+
+
+def check_trajectories(node, bus, positions):
+    service = node.create_client(ListControllers, "controller_manager/list_controllers")
+    assert service.wait_for_service(timeout_sec=10)
+
+    def controllers_ready():
+        controllers = result(node, service.call_async(ListControllers.Request())).controller
+        active = {c.name for c in controllers if c.state == "active"}
+        return {"arm_controller", "gripper_controller"} <= active
+
+    wait_for(controllers_ready, "Trajectory controllers did not activate", timeout=12)
+    target = [0.08, -0.04, 0.06, -0.03, 0.05]
+    trajectory(node, "arm_controller", NAMES[:5], target)
+    for opening in (0.012, 0.0):
+        trajectory(node, "gripper_controller", ["clamp1"], [opening])
+        expected = 4100 - opening * 3900 / 0.0415
+        wait_for(
+            lambda: abs(struct.unpack_from("<H", bus.table[6], 56)[0] - expected) < 1
+            and abs(positions["clamp1"] - opening) < 0.0003
+            and abs(positions["clamp2"] + opening) < 0.0003,
+            f"Gripper missed {opening} m", node=node,
+        )
+    assert all(abs(positions[n] - v) < 0.003 for n, v in zip(NAMES, target))
+
+
+def check_fault(scenario, node, bus, proc, log):
+    if scenario == "parent_loss":
+        assert all(r[40] for r in bus.table.values())
+        kill_process_in_group(proc, "ros2_control_no")
+        wait_for(lambda: not any(r[40] for r in bus.table.values()), "Torque still enabled")
+        return
+
+    if scenario == "disconnect":
+        bus.disconnected = True
+        error = "STS request timed out"
+    else:
+        assert scenario == "rejection"
+        bus.reject_next = True
+        error = "rejected extension target"
+        try:
+            trajectory(node, "arm_controller", NAMES[:5], [0.0] * 5)
+        except AssertionError:
+            pass
+        else:
+            raise AssertionError("Rejected target reported success")
+
+    def deactivated():
+        text = log.read_text()
+        return error in text and ("Deactivating" in text or "return type: ERROR" in text)
+
+    wait_for(deactivated, f"Missing controller deactivation after {error}", timeout=6)
+    if not bus.disconnected:
+        assert not any(r[40] for r in bus.table.values())
+
+
+@contextmanager
+def launch_follower(bus, cfg, scenario):
+    access = str(scenario != "read_only").lower()
+    cmd = [
+        "ros2", "launch", "so_arm_102_hardware", "follower.launch.py",
+        f"port:={bus.port}", f"calibration:={cfg}", f"command:={access}",
+    ]
+    log = cfg.with_name("launch.log")
+    with log.open("w") as output:
+        proc = subprocess.Popen(cmd, stdout=output, stderr=subprocess.STDOUT, start_new_session=True)
+        try:
+            yield proc, log
+        except BaseException:
+            print(log.read_text()[-5500:], flush=True)
+            raise
+        finally:
+            if proc.poll() is None:
+                proc.send_signal(signal.SIGINT)
+            try:
+                proc.wait(timeout=8)
+            except subprocess.TimeoutExpired:
+                os.killpg(proc.pid, signal.SIGTERM)
+                proc.wait(timeout=6)
+        if not bus.disconnected:
+            assert not any(r[40] for r in bus.table.values())
+
+
+def run(node, mode, scenario):
+    fault = scenario if scenario in STARTUP_ERRORS else None
+    with closing(ServoBus(mode, fault)) as bus, tempfile.TemporaryDirectory() as tmp:
+        cfg = Path(tmp) / "calibration.yaml"
+        config(cfg, mode)
+        if scenario == "read_only":
+            check_live_limits(bus, cfg)
+            check_feedback_cutoff(bus, cfg)
+        inspected = subprocess.check_output(
+            ["ros2", "run", "so_arm_102_hardware", "inspect", bus.port], text=True
+        )
+        assert len(inspected.splitlines()) == 7 and not bus.writes
+        with launch_follower(bus, cfg, scenario) as (proc, log):
+            if fault:
+                error = STARTUP_ERRORS[fault]
+                wait_for(lambda: error in log.read_text(), error, timeout=15)
+                assert not bus.writes
+                return
+
+            positions, arrivals = {}, []
+
+            def receive(msg):
+                positions.update(zip(msg.name, msg.position))
+                if scenario == "read_only":
+                    arrivals.append(time.monotonic())
+
+            node.create_subscription(JointState, "joint_states", receive, 10)
+            wait_for(lambda: "clamp2" in positions, "Missing joint feedback", timeout=18, node=node)
+            if scenario == "read_only":
+                check_read_only(node, bus, positions, arrivals, proc, log)
+            else:
+                check_trajectories(node, bus, positions)
+                if scenario == "trajectory":
+                    check_active_endstops(bus, positions, node, log)
+                else:
+                    check_fault(scenario, node, bus, proc, log)
 
 
 if __name__ == "__main__":
@@ -463,9 +510,7 @@ if __name__ == "__main__":
             "trajectory",
             "disconnect",
             "rejection",
-            "model",
-            "version",
-            "calibration",
+            *STARTUP_ERRORS,
             "parent_loss",
         ],
     )
@@ -479,17 +524,13 @@ if __name__ == "__main__":
             "Use a dedicated nonzero ROS_DOMAIN_ID and ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST"
         )
     rclpy.init()
+    node = rclpy.create_node("serial_follower_test")
     try:
-        probe = rclpy.create_node("serial_follower_domain_check")
-        try:
-            cm = probe.create_client(
-                ListControllers, "/controller_manager/list_controllers"
-            )
-            if cm.wait_for_service(timeout_sec=1.5):
-                raise RuntimeError("Test ROS domain already has a controller manager")
-        finally:
-            probe.destroy_node()
-        run(args.mode, args.scenario)
+        cm = node.create_client(ListControllers, "/controller_manager/list_controllers")
+        if cm.wait_for_service(timeout_sec=1.5):
+            raise RuntimeError("Test ROS domain already has a controller manager")
+        run(node, args.mode, args.scenario)
     finally:
+        node.destroy_node()
         rclpy.shutdown()
     print(f"PASS {args.mode} {args.scenario}")

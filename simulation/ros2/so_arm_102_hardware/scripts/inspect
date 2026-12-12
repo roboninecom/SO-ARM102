@@ -1,12 +1,17 @@
 #!/usr/bin/env node
 'use strict';
 
-const { connect, ids, identity, readOptions } = require('./servos.cjs');
+const { connect, ids, identity, readLimits, readOptions } = require('./servos.cjs');
 
-async function main(port) {
-  if (!port || process.argv.length !== 3) throw Error('usage: inspect PORT');
+async function main(port, option) {
+  if (!port || process.argv.length > 4 || (option && option !== '--limits'))
+    throw Error('usage: inspect PORT [--limits]');
   const servo = await connect(port);
   try {
+    if (option === '--limits') {
+      console.log(JSON.stringify(await readLimits(servo)));
+      return;
+    }
     console.log('id model_number present_count saved_min saved_max torque');
     for (const id of ids) {
       const model = await identity(servo, id);
@@ -17,4 +22,4 @@ async function main(port) {
     await servo.close();
   }
 }
-main(process.argv[2]).catch(error => { console.error(error.message); process.exitCode = 1; });
+main(...process.argv.slice(2)).catch(error => { console.error(error.message); process.exitCode = 1; });

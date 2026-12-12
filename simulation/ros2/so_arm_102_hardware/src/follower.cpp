@@ -105,7 +105,7 @@ class Follower : public hardware_interface::SystemInterface {
   Result read(const rclcpp::Time&, const rclcpp::Duration&) override {
     if (!active_) return fault_ ? Result::ERROR : Result::OK;
     try {
-      update(bridge_.request("sample", 100));
+      update(bridge_.request("sample", writable_ ? 100 : 200));
       return Result::OK;
     } catch (const std::exception& e) {
       fault(e);
