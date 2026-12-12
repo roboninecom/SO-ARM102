@@ -1,0 +1,20 @@
+#!/usr/bin/env node
+'use strict';
+
+const { connect, ids, identity, readOptions } = require('./servos.cjs');
+
+async function main(port) {
+  if (!port || process.argv.length !== 3) throw Error('usage: inspect PORT');
+  const servo = await connect(port);
+  try {
+    console.log('id model_number present_count saved_min saved_max torque');
+    for (const id of ids) {
+      const model = await identity(servo, id);
+      const state = await servo.bus.read(id, ['presentPosition', 'minAngleLimit', 'maxAngleLimit', 'torqueEnable'], readOptions);
+      console.log(id, model, state.presentPosition, state.minAngleLimit, state.maxAngleLimit, state.torqueEnable);
+    }
+  } finally {
+    await servo.close();
+  }
+}
+main(process.argv[2]).catch(error => { console.error(error.message); process.exitCode = 1; });
