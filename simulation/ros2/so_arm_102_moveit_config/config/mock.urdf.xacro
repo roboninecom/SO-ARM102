@@ -1,21 +1,9 @@
 <?xml version="1.0"?>
 <robot name="so_arm_102_pre_for_urdf_v5" xmlns:xacro="http://www.ros.org/wiki/xacro">
   <xacro:include filename="$(find so_arm_102_description)/urdf/so_arm_102.xacro"/>
+  <xacro:include filename="$(find so_arm_102_description)/config/control_joints.xacro"/>
   <ros2_control name="SO102Mock" type="system">
     <hardware><plugin>mock_components/GenericSystem</plugin></hardware>
-    <xacro:macro name="controlled_joint" params="name">
-      <joint name="${name}">
-        <command_interface name="position"/>
-        <state_interface name="position"><param name="initial_value">0.0</param></state_interface>
-        <state_interface name="velocity"/>
-      </joint>
-    </xacro:macro>
-    <xacro:controlled_joint name="base_to_link1"/>
-    <xacro:controlled_joint name="link1_to_link2"/>
-    <xacro:controlled_joint name="link2_to_link3"/>
-    <xacro:controlled_joint name="link3_to_link4"/>
-    <xacro:controlled_joint name="link4_to_link5"/>
-    <xacro:controlled_joint name="clamp1"/>
-    <joint name="clamp2"><state_interface name="position"/><state_interface name="velocity"/></joint>
+    <xacro:control_joints command="true" mock="true"/>
   </ros2_control>
 </robot>

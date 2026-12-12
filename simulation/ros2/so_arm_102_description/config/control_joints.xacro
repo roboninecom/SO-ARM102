@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:macro name="so102_actuator" params="name command mock">
+    <joint name="${name}">
+      <xacro:if value="${command}"><command_interface name="position"/></xacro:if>
+      <state_interface name="position">
+        <xacro:if value="${mock}"><param name="initial_value">0.0</param></xacro:if>
+      </state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+  </xacro:macro>
+
+  <xacro:macro name="control_joints" params="command mock:=false">
+    <xacro:so102_actuator name="base_to_link1" command="${command}" mock="${mock}"/>
+    <xacro:so102_actuator name="link1_to_link2" command="${command}" mock="${mock}"/>
+    <xacro:so102_actuator name="link2_to_link3" command="${command}" mock="${mock}"/>
+    <xacro:so102_actuator name="link3_to_link4" command="${command}" mock="${mock}"/>
+    <xacro:so102_actuator name="link4_to_link5" command="${command}" mock="${mock}"/>
+    <xacro:so102_actuator name="clamp1" command="${command}" mock="${mock}"/>
+    <joint name="clamp2">
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+  </xacro:macro>
+</robot>
