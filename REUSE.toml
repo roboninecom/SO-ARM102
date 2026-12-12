@@ -43,6 +43,14 @@ path = [
     "simulation/ros2/so_arm_102_moveit_config/config/**",
     "simulation/ros2/so_arm_102_moveit_config/launch/**",
     "simulation/ros2/so_arm_102_moveit_config/scripts/**",
+    "simulation/ros2/so_arm_102_hardware/CMakeLists.txt",
+    "simulation/ros2/so_arm_102_hardware/package.xml",
+    "simulation/ros2/so_arm_102_hardware/plugin.xml",
+    "simulation/ros2/so_arm_102_hardware/config/**",
+    "simulation/ros2/so_arm_102_hardware/launch/**",
+    "simulation/ros2/so_arm_102_hardware/scripts/**",
+    "simulation/ros2/so_arm_102_hardware/src/**",
+    "simulation/ros2/so_arm_102_hardware/test/**",
 ]
 SPDX-FileCopyrightText = "Copyright (c) 2026 Robonine"
 SPDX-License-Identifier = "Apache-2.0"

@@ -1,0 +1,45 @@
+# Replace nulls with measurements for this follower; count values are corrected encoder counts.
+# The joint ordering sets IDs 1 through 6. Speed is in counts/s.
+joints:
+  base_to_link1:
+    model_number: null
+    min_count: null
+    max_count: null
+    zero_count: null
+    direction: null
+    speed_counts_s: null
+  link1_to_link2:
+    model_number: null
+    min_count: null
+    max_count: null
+    zero_count: null
+    direction: null
+    speed_counts_s: null
+  link2_to_link3:
+    model_number: null
+    min_count: null
+    max_count: null
+    zero_count: null
+    direction: null
+    speed_counts_s: null
+  link3_to_link4:
+    model_number: null
+    min_count: null
+    max_count: null
+    zero_count: null
+    direction: null
+    speed_counts_s: null
+  link4_to_link5:
+    model_number: null
+    min_count: null
+    max_count: null
+    zero_count: null
+    direction: null
+    speed_counts_s: null
+  clamp1:
+    model_number: null
+    min_count: null
+    max_count: null
+    closed_count: null
+    open_count: null
+    speed_counts_s: null
