@@ -65,12 +65,12 @@
   "mesh_references_resolve": true,
   "manual_clamp_mimic_preserved": true,
   "mimic_travel_limits_compatible": true,
-  "collision_boxes": 848,
+  "collision_boxes": 844,
   "collision_box_links": {
     "base_link": 104,
-    "link1_1": 129,
+    "link1_1": 138,
     "link2_1": 258,
-    "link3_1": 129,
+    "link3_1": 116,
     "link4_1": 65,
     "link5_1": 99,
     "clamp1_1": 32,
@@ -99,36 +99,6 @@
       "link": "base_link",
       "body": "Body4",
       "sample_count": 11498,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link1_1",
-      "body": "Body1",
-      "sample_count": 4578,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link1_1",
-      "body": "Body2",
-      "sample_count": 4140,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link1_1",
-      "body": "Body3",
-      "sample_count": 11446,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link1_1",
-      "body": "Body4",
-      "sample_count": 26642,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link1_1",
-      "body": "Body5",
-      "sample_count": 6018,
       "uncovered_samples": 0
     },
     {
@@ -204,48 +174,6 @@
       "uncovered_samples": 0
     },
     {
-      "link": "link3_1",
-      "body": "Body1",
-      "sample_count": 19860,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link3_1",
-      "body": "Body2",
-      "sample_count": 18803,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link3_1",
-      "body": "Body3",
-      "sample_count": 608,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link3_1",
-      "body": "Body4",
-      "sample_count": 2620,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link3_1",
-      "body": "Body5",
-      "sample_count": 4658,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link3_1",
-      "body": "Body6",
-      "sample_count": 4578,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link3_1",
-      "body": "Body7",
-      "sample_count": 2628,
-      "uncovered_samples": 0
-    },
-    {
       "link": "link4_1",
       "body": "Body1",
       "sample_count": 4544,
@@ -314,7 +242,35 @@
   ],
   "source_body_partitions_checked": true,
   "adaptive_box_padding_mm": 0.05,
-  "serialized_boxes_match_fusion": true,
+  "serialized_boxes_match_fusion": false,
   "export_descriptions_synchronized": true,
-  "independently_oriented_fragments": true
+  "independently_oriented_fragments": true,
+  "refitted_links": {
+    "method": "Clip each STL triangle against the union of collision boxes. See collision_refit in export_metadata.json.",
+    "link1_1": {
+      "triangles": 10578,
+      "incompletely_covered": 0
+    },
+    "link3_1": {
+      "triangles": 10592,
+      "incompletely_covered": 0
+    }
+  },
+  "shoulder_forearm_collision_check": {
+    "method": "FCL 0.7.0, link1_1 against link3_1 only. Compare fitted boxes with STL triangle contacts.",
+    "grid_degrees": "Shoulder -133 to 91, elbow -90 to 153, inclusive at 1 degree intervals.",
+    "extra_pose_degrees": [
+      90.52734375,
+      -89.6484375
+    ],
+    "poses": 54901,
+    "mesh_contacts": 2432,
+    "missed_mesh_contacts": 0,
+    "extra_box_contacts_before": 486,
+    "extra_box_contacts_after": 121,
+    "folded_region_degrees": "Shoulder 75 to 91, elbow -90 to -80, including the extra pose.",
+    "folded_region_poses": 188,
+    "folded_region_contacts_before": 34,
+    "folded_region_contacts_after": 0
+  }
 }

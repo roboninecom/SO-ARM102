@@ -226,8 +226,7 @@
     "Printed parts use an affine shell/core approximation, not slicer toolpaths.",
     "Base bearing uses user-supplied 105 g mass; its CAD COM is retained and inertia uniformly scaled.",
     "All remaining bodies use PLA, 30% infill, 6 perimeters, and 6 top/bottom layers.",
-    "Adaptive boxes enclose all cut fragments, reducing concave overfill. A 32-box budget per selected body prevents reaching the 85% fill target; circular boundaries and small cavities remain approximate. Other bodies in link3_1 use one oriented box each.",
-    "All bodies use adaptive box collisions. Native fragments are enclosed conservatively; a 32-box budget and minimum split size can stop fitting before the 65% fill target. Curves and small cavities remain approximate. Visual geometry stays as meshes."
+    "Box collisions are conservative approximations. Reapply the shoulder and forearm refits after a fresh Fusion export."
   ],
   "output_layout": "standalone",
   "urdf_file": "so_arm_102.urdf",
@@ -444,56 +443,15 @@
         "limitation": "Fill is a volume criterion, not a bound on maximum surface protrusion."
       },
       {
-        "box_count": 32,
-        "split_count": 31,
-        "solid_volume_cm3": 209.8334490100863,
-        "initial_box_volume_cm3": 554.2694412921134,
-        "fitted_box_volume_cm3": 369.5476182150302,
-        "excess_volume_reduction_fraction": 0.5363023238460846,
-        "minimum_fill_fraction": 0.3435077862065987,
-        "target_fill_reached": false,
-        "box_budget_reached": true,
-        "solid_volume_conserved_within_tolerance": true,
-        "volume_check_relative_tolerance": 0.01,
-        "partition_volume_relative_difference": 1.0010706925135423e-05,
-        "partition_bounds_volume_cm3": 369.5100615802942,
-        "source_body_volume_cm3": 209.83384714760908,
-        "volume_measurement": "Approximate BRepBody.volume on temporary fragments; 1% sanity-check tolerance",
-        "bounds_check_tolerance_mm": 0.001,
         "body": "Body4",
-        "method": "temporary_brep_partition",
-        "orientation": "minimum_oriented_box_per_fragment",
-        "max_boxes_per_body": 32,
-        "target_fill": 0.65,
-        "min_size_mm": 1.0,
-        "padding_mm": 0.05,
-        "limitation": "Fill is a volume criterion, not a bound on maximum surface protrusion."
+        "box_count": 41,
+        "method": "29 original boxes and 12 fitted to the upper shoulder STL",
+        "padding_mm": 0.05
       },
       {
-        "box_count": 32,
-        "split_count": 31,
-        "solid_volume_cm3": 15.80364124507141,
-        "initial_box_volume_cm3": 80.99999999929535,
-        "fitted_box_volume_cm3": 26.621462310898995,
-        "excess_volume_reduction_fraction": 0.834073232423786,
-        "minimum_fill_fraction": 0.39396253032120676,
-        "target_fill_reached": false,
-        "box_budget_reached": true,
-        "solid_volume_conserved_within_tolerance": true,
-        "volume_check_relative_tolerance": 0.01,
-        "partition_volume_relative_difference": 1.3138864673730186e-11,
-        "partition_bounds_volume_cm3": 26.77073501741892,
-        "source_body_volume_cm3": 15.803641245068187,
-        "volume_measurement": "Approximate BRepBody.volume on temporary fragments; 1% sanity-check tolerance",
-        "bounds_check_tolerance_mm": 0.001,
         "body": "Body5",
-        "method": "temporary_brep_partition",
-        "orientation": "minimum_oriented_box_per_fragment",
-        "max_boxes_per_body": 32,
-        "target_fill": 0.65,
-        "min_size_mm": 1.0,
-        "padding_mm": 0.05,
-        "limitation": "Fill is a volume criterion, not a bound on maximum surface protrusion."
+        "box_count": 32,
+        "method": "Original boxes with two local Y sizes adjusted for STL coverage"
       }
     ],
     "link2_1": [
@@ -812,82 +770,14 @@
     ],
     "link3_1": [
       {
-        "box_count": 32,
-        "split_count": 31,
-        "solid_volume_cm3": 45.71794794774567,
-        "initial_box_volume_cm3": 304.43147551439046,
-        "fitted_box_volume_cm3": 107.15725303437532,
-        "excess_volume_reduction_fraction": 0.7625199359905801,
-        "minimum_fill_fraction": 0.21854610409105654,
-        "target_fill_reached": false,
-        "box_budget_reached": true,
-        "solid_volume_conserved_within_tolerance": true,
-        "volume_check_relative_tolerance": 0.01,
-        "partition_volume_relative_difference": -0.00010158039382257881,
-        "partition_bounds_volume_cm3": 112.33820916056838,
-        "source_body_volume_cm3": 45.71438294670249,
-        "volume_measurement": "Approximate BRepBody.volume on temporary fragments; 1% sanity-check tolerance",
-        "bounds_check_tolerance_mm": 0.001,
-        "body": "Body1",
-        "method": "temporary_brep_partition",
-        "orientation": "minimum_oriented_box_per_fragment",
-        "max_boxes_per_body": 32,
-        "target_fill": 0.65,
-        "min_size_mm": 1.0,
-        "padding_mm": 0.05,
-        "limitation": "Fill is a volume criterion, not a bound on maximum surface protrusion."
-      },
-      {
-        "box_count": 32,
-        "split_count": 31,
-        "solid_volume_cm3": 45.40911574054496,
-        "initial_box_volume_cm3": 275.1087867081249,
-        "fitted_box_volume_cm3": 95.73200700583985,
-        "excess_volume_reduction_fraction": 0.7809187490198995,
-        "minimum_fill_fraction": 0.15909846022136404,
-        "target_fill_reached": false,
-        "box_budget_reached": true,
-        "solid_volume_conserved_within_tolerance": true,
-        "volume_check_relative_tolerance": 0.01,
-        "partition_volume_relative_difference": -0.00011749322836990984,
-        "partition_bounds_volume_cm3": 97.7734439548912,
-        "source_body_volume_cm3": 45.40445242887984,
-        "volume_measurement": "Approximate BRepBody.volume on temporary fragments; 1% sanity-check tolerance",
-        "bounds_check_tolerance_mm": 0.001,
-        "body": "Body2",
-        "method": "temporary_brep_partition",
-        "orientation": "minimum_oriented_box_per_fragment",
-        "max_boxes_per_body": 32,
-        "target_fill": 0.65,
-        "min_size_mm": 1.0,
-        "padding_mm": 0.05,
-        "limitation": "Fill is a volume criterion, not a bound on maximum surface protrusion."
-      },
-      {
-        "box_count": 5,
-        "split_count": 4,
-        "solid_volume_cm3": 0.3646666666657702,
-        "initial_box_volume_cm3": 1.0999999999935919,
-        "fitted_box_volume_cm3": 0.5046249999894068,
-        "excess_volume_reduction_fraction": 0.8096668177814792,
-        "minimum_fill_fraction": 0.6508417508498247,
-        "target_fill_reached": true,
-        "box_budget_reached": false,
-        "solid_volume_conserved_within_tolerance": true,
-        "volume_check_relative_tolerance": 0.01,
-        "partition_volume_relative_difference": 1.4319136979156313e-11,
-        "partition_bounds_volume_cm3": 0.5218161695726469,
-        "source_body_volume_cm3": 0.36466666666666503,
-        "volume_measurement": "Approximate BRepBody.volume on temporary fragments; 1% sanity-check tolerance",
-        "bounds_check_tolerance_mm": 0.001,
-        "body": "Body3",
-        "method": "temporary_brep_partition",
-        "orientation": "minimum_oriented_box_per_fragment",
-        "max_boxes_per_body": 32,
-        "target_fill": 0.65,
-        "min_size_mm": 1.0,
-        "padding_mm": 0.05,
-        "limitation": "Fill is a volume criterion, not a bound on maximum surface protrusion."
+        "bodies": [
+          "Body1",
+          "Body2",
+          "Body3"
+        ],
+        "box_count": 56,
+        "method": "Oriented STL sections along the forearm",
+        "padding_mm": 0.05
       },
       {
         "box_count": 1,
@@ -1315,36 +1205,6 @@
       "uncovered_samples": 0
     },
     {
-      "link": "link1_1",
-      "body": "Body1",
-      "sample_count": 4578,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link1_1",
-      "body": "Body2",
-      "sample_count": 4140,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link1_1",
-      "body": "Body3",
-      "sample_count": 11446,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link1_1",
-      "body": "Body4",
-      "sample_count": 26642,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link1_1",
-      "body": "Body5",
-      "sample_count": 6018,
-      "uncovered_samples": 0
-    },
-    {
       "link": "link2_1",
       "body": "Body1",
       "sample_count": 27737,
@@ -1417,48 +1277,6 @@
       "uncovered_samples": 0
     },
     {
-      "link": "link3_1",
-      "body": "Body1",
-      "sample_count": 19860,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link3_1",
-      "body": "Body2",
-      "sample_count": 18803,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link3_1",
-      "body": "Body3",
-      "sample_count": 608,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link3_1",
-      "body": "Body4",
-      "sample_count": 2620,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link3_1",
-      "body": "Body5",
-      "sample_count": 4658,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link3_1",
-      "body": "Body6",
-      "sample_count": 4578,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link3_1",
-      "body": "Body7",
-      "sample_count": 2628,
-      "uncovered_samples": 0
-    },
-    {
       "link": "link4_1",
       "body": "Body1",
       "sample_count": 4544,
@@ -1524,5 +1342,53 @@
       "sample_count": 7134,
       "uncovered_samples": 0
     }
-  ]
+  ],
+  "collision_refit": {
+    "source": "Post-export fit to the original STL surfaces in link-local coordinates. Lengths in mm. Clip triangles at each cut, then pad the bounds of every nonempty cell by 0.05 on each face.",
+    "link1_1": {
+      "region": "Upper shoulder on Body4 above z = 67.106708. Split at y = 0.",
+      "z_cuts_mm": [
+        73,
+        78,
+        82,
+        85,
+        87
+      ],
+      "base_seam": "Increase the local Y size of the two Body5 boxes at (x, y) = ±(26.7203, -30.9457) by 0.1 mm."
+    },
+    "link3_1": {
+      "region": "Connected printed forearm (Body1–Body3), excluding the motor and horn. Use axes rotated about Y by -0.6 degrees.",
+      "x_cuts_mm": [
+        -11,
+        -7,
+        -3,
+        1,
+        5,
+        9,
+        13,
+        17,
+        21,
+        25,
+        29,
+        33,
+        34,
+        38,
+        42,
+        46,
+        50,
+        52,
+        60,
+        68,
+        76,
+        84,
+        92,
+        100,
+        108
+      ],
+      "y_cuts_mm": [
+        -24,
+        -12
+      ]
+    }
+  }
 }
