@@ -357,6 +357,56 @@ def check_active_endstops(bus, positions, node, log):
     )
 
 
+def check_moveit(node, bus, positions):
+    from moveit_msgs.action import MoveGroup
+    from moveit_msgs.msg import Constraints, JointConstraint, PlanningSceneComponents
+    from moveit_msgs.srv import GetPlanningScene
+
+    client = ActionClient(node, MoveGroup, "/move_action")
+    assert client.wait_for_server(timeout_sec=12)
+    # move_action is advertised before the planning scene has seen its first feedback.
+    scene = node.create_client(GetPlanningScene, "/get_planning_scene")
+    assert scene.wait_for_service(timeout_sec=5)
+    query = GetPlanningScene.Request()
+    query.components.components = PlanningSceneComponents.ROBOT_STATE
+
+    def scene_ready():
+        js = result(node, scene.call_async(query)).scene.robot_state.joint_state
+        actual = dict(zip(js.name, js.position))
+        return all(math.isclose(actual.get(k, math.inf), positions[k], abs_tol=1e-6) for k in NAMES)
+
+    wait_for(scene_ready, "MoveIt state differs from feedback", timeout=5)
+    for group, names, change in (("arm", NAMES[:5], 0.045), ("gripper", NAMES[5:], 0.0005)):
+        assert all(regs[40] for regs in bus.table.values())
+        goal = MoveGroup.Goal()
+        goal.planning_options.plan_only = False
+        request = goal.request
+        request.group_name = group
+        request.start_state.is_diff = True
+        request.allowed_planning_time = 4.0
+        request.num_planning_attempts = 2
+        request.max_velocity_scaling_factor = 0.5
+        request.max_acceleration_scaling_factor = 0.5
+        constraints = Constraints()
+        for name in names:
+            constraints.joint_constraints.append(JointConstraint(
+                joint_name=name, position=positions[name] + (change if name == names[0] else 0),
+                tolerance_above=0.000005, tolerance_below=0.000005, weight=1.0,
+            ))
+        request.goal_constraints = [constraints]
+        regs = bus.table[1 if group == "arm" else 6]
+        before = struct.unpack_from("<H", regs, 56)[0]
+        handle = result(node, client.send_goal_async(goal))
+        assert handle.accepted
+        reply = result(node, handle.get_result_async())
+        assert reply.result.error_code.val == 1, reply.result.error_code
+        after = struct.unpack_from("<H", regs, 56)[0]
+        # A single-point plan may report success without changing the motor target.
+        steps = change * (4096 / math.tau if group == "arm" else 3900 / 0.0415)
+        assert abs(abs(after - before) - steps) <= 2, (group, before, after)
+    assert all(regs[40] for regs in bus.table.values())
+
+
 def check_read_only(node, bus, positions, arrivals, proc, log):
     bus.drop_next_reply = True
     wait_for(lambda: not bus.drop_next_reply, "Missing read retry", timeout=2)
@@ -437,10 +487,10 @@ def check_fault(scenario, node, bus, proc, log):
 
 @contextmanager
 def launch_follower(bus, cfg, scenario):
-    access = str(scenario != "read_only").lower()
+    access = {"read_only": "false", "interactive": "interactive"}.get(scenario, "true")
     cmd = [
         "ros2", "launch", "so_arm_102_hardware", "follower.launch.py",
-        f"port:={bus.port}", f"calibration:={cfg}", f"command:={access}",
+        f"port:={bus.port}", f"calibration:={cfg}", f"command:={access}", "rviz:=false",
     ]
     log = cfg.with_name("launch.log")
     with log.open("w") as output:
@@ -490,7 +540,9 @@ def run(node, mode, scenario):
 
             node.create_subscription(JointState, "joint_states", receive, 10)
             wait_for(lambda: "clamp2" in positions, "Missing joint feedback", timeout=18, node=node)
-            if scenario == "read_only":
+            if scenario == "interactive":
+                check_moveit(node, bus, positions)
+            elif scenario == "read_only":
                 check_read_only(node, bus, positions, arrivals, proc, log)
             else:
                 check_trajectories(node, bus, positions)
@@ -508,6 +560,7 @@ if __name__ == "__main__":
         choices=[
             "read_only",
             "trajectory",
+            "interactive",
             "disconnect",
             "rejection",
             *STARTUP_ERRORS,

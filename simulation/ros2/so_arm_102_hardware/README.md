@@ -40,9 +40,17 @@ ros2 topic echo /joint_states --once
 
 Run the second command in another sourced terminal. Support the arm and move it by hand to verify zero positions, joint signs and jaw travel.
 
-Feedback up to 10 encoder counts beyond a calibrated stop is reported at the endpoint in read-only mode and after activation. Startup and command limits remain strict.
+For read-only planning, use the follower's `/robot_description` in MoveIt and RViz. Its arm limits follow the calibrated mechanical travel, including any recorded clearance. After activation and in read-only mode, feedback up to 10 encoder counts beyond a calibrated stop is reported at the endpoint. Larger deviations or servo alarms cause a fault. The tolerance does not extend startup or command limits.
 
-For motion, set `speed_counts_s` per joint and restart the launch with `command:=true` and torque off. Activation holds the measured pose. Both controllers accept `FollowJointTrajectory`: `arm_controller` uses five angles in radians and `gripper_controller` uses one jaw position in metres.
+For interactive motion, set each joint's `speed_counts_s` and stop the preview. Start with torque off, the arm supported and everyone clear.
+
+```bash
+ros2 launch so_arm_102_hardware follower.launch.py command:=interactive port:=/dev/ttyACM0 calibration:=/absolute/path/follower.yaml
+```
+
+Startup enables torque at the measured pose. In RViz, select `arm` or `gripper`, set a goal, then **Plan** and **Execute**. Close RViz or press Ctrl+C to request torque release. Keep the arm supported when releasing.
+
+Use `command:=true` for the trajectory controllers alone. Both accept `FollowJointTrajectory`. The arm uses five angles in radians and the gripper uses one jaw position in metres.
 
 For v9 commands, add a validated `extension` RAM profile to each joint, including `accelerationLimit` and `rampTimeMs`. The driver verifies profiles at activation and checks target acceptance during motion. [Firmware profiles and units](https://github.com/roboninecom/STS32XX-Firmware/blob/c079717/host/arm-control/README.md)
 
@@ -57,4 +65,4 @@ colcon test --packages-select so_arm_102_hardware --return-code-on-test-failure
 colcon test-result --verbose
 ```
 
-The suite uses localhost ROS domains 91–102 and a new pseudo-terminal per test. It exercises six emulated servos, bidirectional calibration, both trajectory actions, read-only startup, rejected hardware, missing replies and partial target acceptance. The emulator reports ideal positions. On a supported physical follower, verify joint signs and travel by hand first, then measure tracking for a bounded arm trajectory and a partial gripper opening in each mode.
+The suite uses localhost ROS domains 91–104 and a new pseudo-terminal per test. It exercises six emulated servos, bidirectional calibration, MoveIt execution for both groups, both trajectory actions, read-only startup, rejected hardware, missing replies and partial target acceptance. The emulator reports ideal positions. On a supported physical follower, verify joint signs and travel by hand first, then measure tracking for a bounded arm trajectory and a partial gripper opening in each mode.
