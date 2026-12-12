@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.16)
+cmake_minimum_required(VERSION 3.18)
 project(so_arm_102_hardware)
 
 find_package(ament_cmake REQUIRED)
@@ -13,9 +13,22 @@ ament_target_dependencies(${PROJECT_NAME} hardware_interface pluginlib rclcpp)
 target_link_libraries(${PROJECT_NAME} nlohmann_json::nlohmann_json)
 pluginlib_export_plugin_description_file(hardware_interface plugin.xml)
 install(TARGETS ${PROJECT_NAME} LIBRARY DESTINATION lib)
-install(PROGRAMS scripts/inspect scripts/import_lerobot_calibration.py scripts/import_lerobot_calibration DESTINATION lib/${PROJECT_NAME})
-install(FILES scripts/servos.cjs DESTINATION lib/${PROJECT_NAME})
-install(FILES scripts/servo_bridge.cjs scripts/servos.cjs DESTINATION share/${PROJECT_NAME}/scripts)
+# Keep the native modules and JS entry points together for Node's local lookup.
+set(bundle "${CMAKE_CURRENT_SOURCE_DIR}/vendor/so-arm-102-node-runtime-0.1.0.tgz")
+set(node_modules "${CMAKE_CURRENT_BINARY_DIR}/node/package/node_modules")
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${bundle}")
+file(REMOVE_RECURSE "${node_modules}")
+file(ARCHIVE_EXTRACT INPUT "${bundle}" DESTINATION "${CMAKE_CURRENT_BINARY_DIR}/node")
+install(DIRECTORY scripts/ "${node_modules}"
+  DESTINATION share/${PROJECT_NAME}/node USE_SOURCE_PERMISSIONS)
+
+# ros2 run discovers executables in lib/<package>.
+set(entrypoints "${CMAKE_CURRENT_BINARY_DIR}/cli")
+file(MAKE_DIRECTORY "${entrypoints}")
+foreach(cli inspect import_lerobot_calibration import_lerobot_calibration.py)
+  file(CREATE_LINK "../../share/${PROJECT_NAME}/node/${cli}" "${entrypoints}/${cli}" SYMBOLIC)
+endforeach()
+install(DIRECTORY "${entrypoints}/" DESTINATION lib/${PROJECT_NAME} USE_SOURCE_PERMISSIONS)
 install(DIRECTORY config launch DESTINATION share/${PROJECT_NAME})
 if(BUILD_TESTING)
   find_package(ament_cmake_test REQUIRED)

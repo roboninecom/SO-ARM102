@@ -9,7 +9,7 @@
   <ros2_control name="SO102Follower" type="system">
     <hardware>
       <plugin>so_arm_102_hardware/Follower</plugin>
-      <param name="bridge_script">$(find so_arm_102_hardware)/scripts/servo_bridge.cjs</param>
+      <param name="bridge_script">$(find so_arm_102_hardware)/node/servo_bridge.cjs</param>
       <param name="port">$(arg port)</param>
       <param name="calibration">$(arg calibration)</param>
     </hardware>

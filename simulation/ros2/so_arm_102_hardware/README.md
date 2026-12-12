@@ -4,15 +4,7 @@ One USB adapter at 1 Mbaud serves all six motors. The hardware plugin supports s
 
 ## Build and inspect
 
-Install Node.js 20+ and the [STS32XX servo driver](https://github.com/roboninecom/STS32XX-Firmware/tree/fbd7b3d/host/servo-driver). From the STS32XX-Firmware checkout, package the driver and install its archive with the YAML parser.
-
-```bash
-npm pack --workspace sts32xx-servo-driver --pack-destination /tmp
-npm install --prefix "$HOME/.local/share/so102-node" /tmp/sts32xx-servo-driver-0.1.0.tgz yaml@2
-export NODE_PATH="$HOME/.local/share/so102-node/node_modules"
-```
-
-Keep this environment for inspection, launch and tests. Build from the SO-ARM102 repository root.
+Use ROS 2 Jazzy and Node.js 20 or newer. The ROS package includes the STS32XX driver, serial bindings, and calibration readers. Build from the SO-ARM102 repository root.
 
 ```bash
 source /opt/ros/jazzy/setup.bash
