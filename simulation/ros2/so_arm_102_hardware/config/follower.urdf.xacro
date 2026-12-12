@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<robot name="so_arm_102_pre_for_urdf_v5" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:arg name="port" default=""/>
+  <xacro:arg name="command" default="false"/>
+  <xacro:arg name="calibration" default=""/>
+  <xacro:arg name="mesh_prefix" default="package://so_arm_102_description/urdf/meshes"/>
+  <xacro:include filename="$(find so_arm_102_description)/urdf/so_arm_102.xacro"/>
+  <xacro:include filename="$(find so_arm_102_description)/config/control_joints.xacro"/>
+  <ros2_control name="SO102Follower" type="system">
+    <hardware>
+      <plugin>so_arm_102_hardware/Follower</plugin>
+      <param name="bridge_script">$(find so_arm_102_hardware)/scripts/servo_bridge.cjs</param>
+      <param name="port">$(arg port)</param>
+      <param name="calibration">$(arg calibration)</param>
+    </hardware>
+    <xacro:control_joints command="$(arg command)"/>
+  </ros2_control>
+</robot>
