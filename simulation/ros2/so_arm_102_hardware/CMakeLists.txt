@@ -17,4 +17,29 @@ install(PROGRAMS scripts/inspect scripts/import_lerobot_calibration.py scripts/i
 install(FILES scripts/servos.cjs DESTINATION lib/${PROJECT_NAME})
 install(FILES scripts/servo_bridge.cjs scripts/servos.cjs DESTINATION share/${PROJECT_NAME}/scripts)
 install(DIRECTORY config launch DESTINATION share/${PROJECT_NAME})
+if(BUILD_TESTING)
+  find_package(ament_cmake_test REQUIRED)
+  find_package(Python3 REQUIRED COMPONENTS Interpreter)
+  function(follower_test name domain)
+    ament_add_test(${name}
+      COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/serial_follower.py ${ARGN}
+      ENV ROS_DOMAIN_ID=${domain} ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST
+      TIMEOUT 65 GENERATE_RESULT_FOR_RETURN_CODE_ZERO)
+  endfunction()
+  ament_add_test(calibration
+    COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/test/calibration.py
+    TIMEOUT 60 GENERATE_RESULT_FOR_RETURN_CODE_ZERO)
+  follower_test(legacy_read_only 91 legacy read_only)
+  follower_test(extended_read_only 92 extended read_only)
+  follower_test(legacy_trajectory 93 legacy trajectory)
+  follower_test(extended_trajectory 94 extended trajectory)
+  follower_test(legacy_disconnect 95 legacy disconnect)
+  follower_test(extended_disconnect 96 extended disconnect)
+  follower_test(extended_rejection 97 extended rejection)
+  follower_test(stale_calibration 100 legacy calibration)
+  follower_test(wrong_model 98 legacy model)
+  follower_test(legacy_parent_loss 101 legacy parent_loss)
+  follower_test(extended_parent_loss 102 extended parent_loss)
+  follower_test(wrong_version 99 extended version)
+endif()
 ament_package()

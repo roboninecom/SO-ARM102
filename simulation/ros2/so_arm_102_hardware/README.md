@@ -51,3 +51,14 @@ For motion, set `speed_counts_s` per joint and restart the launch with `command:
 For v9 commands, add a validated `extension` RAM profile to each joint, including `accelerationLimit` and `rampTimeMs`. The driver verifies profiles at activation and checks target acceptance during motion. [Firmware profiles and units](https://github.com/roboninecom/STS32XX-Firmware/blob/c079717/host/arm-control/README.md)
 
 Deactivation or a fault requests torque-off when the driver owns motor power. A lost cable or terminated Node process can leave servos powered and holding their last target. Support the arm and verify torque locally before restarting. [Firmware behavior on host loss](https://github.com/roboninecom/STS32XX-Firmware/blob/c079717/DETAILED_DOCUMENTATION.md#if-host-commands-stop-arriving)
+
+## Integration tests
+
+From the workspace root after building and sourcing the package:
+
+```bash
+colcon test --packages-select so_arm_102_hardware --return-code-on-test-failure
+colcon test-result --verbose
+```
+
+The suite uses localhost ROS domains 91–102 and a new pseudo-terminal per test. It exercises six emulated servos, bidirectional calibration, both trajectory actions, read-only startup, rejected hardware, missing replies and partial target acceptance. The emulator reports ideal positions. On a supported physical follower, verify joint signs and travel by hand first, then measure tracking for a bounded arm trajectory and a partial gripper opening in each mode.
