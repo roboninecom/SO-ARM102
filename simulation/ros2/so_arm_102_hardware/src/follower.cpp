@@ -28,9 +28,17 @@ class Follower : public hardware_interface::SystemInterface {
     bridge_.disconnect();
   }
 
-  void fault(const std::exception& error) {
-    RCLCPP_ERROR(get_logger(), "%s", error.what());
-    stop_control();
+  // Both lifecycle callbacks and the control loop report faults without releasing torque.
+  template <typename Status, typename Operation>
+  Status guarded(Status success, Operation operation) {
+    try {
+      operation();
+      return success;
+    } catch (const std::exception& e) {
+      RCLCPP_ERROR(get_logger(), "%s", e.what());
+      stop_control();
+      return Status::ERROR;
+    }
   }
 
   void update(const nlohmann::json& rows, bool seed = false) {
@@ -56,7 +64,7 @@ class Follower : public hardware_interface::SystemInterface {
 
  public:
   Callback on_configure(const State&) override {
-    try {
+    return guarded(Callback::SUCCESS, [this] {
       const auto& p = info_.hardware_parameters;
       writable_ = !info_.joints.at(0).command_interfaces.empty();
       bridge_.start(p.at("bridge_script"), p.at("port"), writable_);
@@ -69,15 +77,11 @@ class Follower : public hardware_interface::SystemInterface {
       }
       update(check.at("states"), true);
       control_ = Control::inactive;
-      return Callback::SUCCESS;
-    } catch (const std::exception& e) {
-      fault(e);
-      return Callback::ERROR;
-    }
+    });
   }
 
   Callback on_activate(const State&) override {
-    try {
+    return guarded(Callback::SUCCESS, [this] {
       if (control_ == Control::faulted)
         throw std::runtime_error("Reconfigure the follower after a fault");
       auto limits = nlohmann::json::array();
@@ -91,23 +95,15 @@ class Follower : public hardware_interface::SystemInterface {
       update(bridge_.request("activate " + limits.dump(), 3000), true);
       last_targets_.reset();
       control_ = Control::active;
-      return Callback::SUCCESS;
-    } catch (const std::exception& e) {
-      fault(e);
-      return Callback::ERROR;
-    }
+    });
   }
 
   Callback on_deactivate(const State&) override {
-    try {
-      if (control_ != Control::active) return Callback::SUCCESS;
+    if (control_ != Control::active) return Callback::SUCCESS;
+    return guarded(Callback::SUCCESS, [this] {
       if (writable_) bridge_.request("release", 1000);
       control_ = Control::inactive;
-      return Callback::SUCCESS;
-    } catch (const std::exception& e) {
-      fault(e);
-      return Callback::ERROR;
-    }
+    });
   }
 
   Callback on_cleanup(const State& s) override {
@@ -126,19 +122,15 @@ class Follower : public hardware_interface::SystemInterface {
   Result read(const rclcpp::Time&, const rclcpp::Duration&) override {
     if (control_ == Control::faulted) return Result::ERROR;
     if (control_ != Control::active) return Result::OK;
-    try {
+    return guarded(Result::OK, [this] {
       update(bridge_.request("sample", writable_ ? 100 : 200));
-      return Result::OK;
-    } catch (const std::exception& e) {
-      fault(e);
-      return Result::ERROR;
-    }
+    });
   }
 
   Result write(const rclcpp::Time&, const rclcpp::Duration&) override {
     if (control_ == Control::faulted) return Result::ERROR;
     if (control_ != Control::active || !writable_) return Result::OK;
-    try {
+    return guarded(Result::OK, [this] {
       std::array<double, axes> targets;
       for (size_t i = 0; i < axes; ++i) {
         targets[i] = get_command(names_[i] + "/position");
@@ -149,11 +141,7 @@ class Follower : public hardware_interface::SystemInterface {
           throw std::runtime_error("Node servo bridge did not acknowledge targets");
         last_targets_ = targets;
       }
-      return Result::OK;
-    } catch (const std::exception& e) {
-      fault(e);
-      return Result::ERROR;
-    }
+    });
   }
 };
 }  // namespace so102
