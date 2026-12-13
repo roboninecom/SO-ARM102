@@ -7,6 +7,7 @@ from xml.etree import ElementTree
 
 import rclpy
 from ament_index_python.packages import get_package_share_directory
+from controller_manager_msgs.srv import ListHardwareComponents
 from geometry_msgs.msg import Pose
 from moveit_msgs.action import MoveGroup
 from moveit_msgs.msg import (
@@ -63,6 +64,17 @@ class MockDemo(Node):
         if not client.wait_for_service(timeout_sec=10.0):
             raise RuntimeError(f'Missing service {client.srv_name}')
         return self.wait_result(client.call_async(request), client.srv_name)
+
+    def require_mock_hardware(self):
+        service = 'controller_manager/list_hardware_components'
+        client = self.create_client(ListHardwareComponents, service)
+        hardware = self.call(client, ListHardwareComponents.Request()).component
+        if self.count_services(service) != 1 or self.count_services('move_action/_action/send_goal') != 1:
+            raise RuntimeError('Run the mock demo in its own ROS domain')
+        if (len(hardware) != 1 or hardware[0].name != 'SO102Mock'
+                or hardware[0].plugin_name != 'mock_components/GenericSystem'
+                or hardware[0].state.label != 'active'):
+            raise RuntimeError('The demo requires active SO102Mock hardware')
 
     def add_post(self, middle):
         header = Header(frame_id='base_link')
@@ -135,6 +147,7 @@ class MockDemo(Node):
     def run(self):
         if not self.move_group.wait_for_server(timeout_sec=15.0):
             raise RuntimeError('MoveIt action server is unavailable')
+        self.require_mock_hardware()
         poses = named_poses()
         home, ready = poses['arm', 'home'], poses['arm', 'ready']
         middle = {name: (value + ready[name]) / 2 for name, value in home.items()}
