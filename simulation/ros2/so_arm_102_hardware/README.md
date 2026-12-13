@@ -1,68 +1,72 @@
 # SO-ARM102 USB follower on ROS 2 Jazzy
 
-One USB adapter at 1 Mbaud serves all six motors. The hardware plugin supports standard STS position commands and STS32XX extension v9.0. Both publish the same joint states and expose the #61 arm and gripper trajectory actions when commands are enabled.
+Connect all six motors to one USB adapter at 1 Mbaud. Use ROS 2 Jazzy and Node.js 20 or newer. The STS32XX driver and serial bindings are bundled.
 
-## Build and inspect
+## Setup
 
-Use ROS 2 Jazzy and Node.js 20 or newer. The ROS package includes the STS32XX driver, serial bindings, and calibration readers. Build from the SO-ARM102 repository root.
+From the SO-ARM102 repository root, build the package and create the calibration directory.
 
 ```bash
 source /opt/ros/jazzy/setup.bash
 rosdep install --from-paths simulation/ros2 --ignore-src -r -y
 colcon build --symlink-install --base-paths simulation/ros2 --packages-up-to so_arm_102_hardware
 source install/setup.bash
+mkdir -p "${XDG_CONFIG_HOME:-$HOME/.config}/so_arm_102"
+```
+
+Put **one calibration JSON file** in `~/.config/so_arm_102/` (or `$XDG_CONFIG_HOME/so_arm_102/`). Any filename ending in `.json` works except `motion.json`, which is reserved for motion settings. Use a [verified STS32XX report](https://github.com/roboninecom/STS32XX-Firmware/tree/fbd7b3d/tools/settings#calibrate-joint-offsets-and-limits) or [LeRobot calibration](../../../docs/lerobot.md) captured in the [SO-102 reference pose](https://github.com/roboninecom/STS32XX-Firmware/blob/fbd7b3d/tools/settings/images/so102-reference-pose.png).
+
+## Check the arm
+
+Close other serial tools and use your adapter's device path. The standalone `inspect` command shows torque and alarm status without calibration.
+
+```bash
 ls -l /dev/serial/by-id/
 ros2 run so_arm_102_hardware inspect /dev/ttyACM0
+ros2 launch so_arm_102_hardware follower.launch.py port:=/dev/ttyACM0
 ```
 
-Use your adapter's device path, preferably its stable by-ID link. The user needs serial device access (typically the `dialout` group). Stop other users of the bus. `inspect` reads each motor's raw model number, corrected encoder count, saved limits and torque state, and exits.
+Launch is read-only by default. Support the arm and verify alignment, directions and jaw travel by hand with `ros2 topic echo /joint_states`. The driver checks the saved calibration against the motors at startup and during feedback. It cannot verify the physical reference pose.
 
-## Calibrate the follower
+## Motion
 
-Import the JSON from either the [STS32XX calibration CLI](https://github.com/roboninecom/STS32XX-Firmware/tree/fbd7b3d/tools/settings#calibrate-joint-offsets-and-limits) or the [SO-ARM102 LeRobot plugin](../../../docs/lerobot.md). If the arm is already calibrated, use its saved file. The importer runs offline.
+Stop the preview. Start with torque off, the arm supported and everyone clear.
 
 ```bash
-ros2 run so_arm_102_hardware import_calibration /path/to/calibration.json follower.yaml
+ros2 launch so_arm_102_hardware follower.launch.py port:=/dev/ttyACM0 command:=interactive
 ```
 
-The firmware report must be verified and cover IDs 1–6 on this follower. The importer assumes a full mechanical sweep: it aligns arm mid-travel with the URDF travel midpoint, centers wrist roll, and maps the measured jaw endpoints to 0–0.0415 m. Firmware reports preserve the saved encoder direction and the clearance inside each mechanical stop. Check the mapping by hand after calibration.
+Startup holds the nearest permitted position. MoveIt opens RViz when a display is available. Select `arm` or `gripper`, set a goal, then **Plan** and **Execute**. Use `command:=true` for trajectory controllers alone.
 
-Startup reads each servo's saved minimum and maximum. Older YAML `min_count` and `max_count` entries are ignored. Keep the joint zeros, directions, homing offsets and measured jaw endpoints in the calibration. The encoder reference is not necessarily the model zero. Run `ros2 run so_arm_102_hardware inspect /dev/ttyACM0 --limits` with the driver stopped to see the limits in counts.
+Feedback allows 10 counts of endstop play with torque off, at startup and during motion. Commands stay inside the saved servo and URDF limits. At startup a legacy servo can move inward by up to 10 counts (0.88°). V9 firmware requires the measured position inside its saved limits to arm. Both protocols use synchronized reads and writes.
 
-The top-level `mode` in `follower.yaml` defaults to `legacy`. Set `mode: extended` for v9 feedback and control.
+Support the arm before normal deactivation or Ctrl+C. Both request torque release.
 
-## Bring up and command
+The bridge retries incomplete feedback twice and rechecks motor alarms. On failure it stops sending targets without requesting torque release. **Motors may keep moving toward the last target or lose holding force.** Support the arm, check `inspect` after the port closes and verify torque is off before restarting.
+
+## Speed and travel limits
+
+[config/motion.json](config/motion.json) defaults to legacy mode and **1,000 encoder counts/s** for all six motors. That is about 88°/s for arm joints. Jaw speed depends on calibrated travel. `clamp2` mirrors `clamp1`.
+
+To customize speeds, copy the file beside your calibration JSON and edit `speed_counts_s` for the desired joints. Keep all six entries. The local file replaces the package defaults on the next launch.
 
 ```bash
-ros2 launch so_arm_102_hardware follower.launch.py port:=/dev/ttyACM0 calibration:=/absolute/path/follower.yaml
-ros2 topic echo /joint_states --once
+cp --update=none "$(ros2 pkg prefix --share so_arm_102_hardware)/config/motion.json" "${XDG_CONFIG_HOME:-$HOME/.config}/so_arm_102/motion.json"
 ```
 
-Run the second command in another sourced terminal. Support the arm and move it by hand to verify zero positions, joint signs and jaw travel.
+- Servo EEPROM stores position and speed limits. The calibration JSON records offsets and position limits. Changing `motion.json` leaves both untouched.
+- Commands must stay within both servo and URDF travel limits. Legacy startup rejects speeds outside the servo range.
+- [MoveIt settings](../so_arm_102_moveit_config/config/joint_limits.yaml) set acceleration limits and default scaling. At 20% velocity scaling, arm joints are capped at about 17.6°/s with the bundled speeds.
 
-For read-only planning, use the follower's `/robot_description` in MoveIt and RViz. Its arm limits follow the calibrated mechanical travel, including any recorded clearance. After activation and in read-only mode, feedback up to 10 encoder counts beyond a calibrated stop is reported at the endpoint. Larger deviations or servo alarms cause a fault. The tolerance does not extend startup or command limits.
+If you used `motion.yaml`, convert it to JSON and save it as `motion.json` before launching.
 
-For interactive motion, set each joint's `speed_counts_s` and stop the preview. Start with torque off, the arm supported and everyone clear.
+For STS32XX v9, set `"mode": "extended"` and supply a validated [v9 RAM profile](https://github.com/roboninecom/STS32XX-Firmware/blob/c079717/host/arm-control/README.md) under each joint’s `extension` key.
 
-```bash
-ros2 launch so_arm_102_hardware follower.launch.py command:=interactive port:=/dev/ttyACM0 calibration:=/absolute/path/follower.yaml
-```
-
-Startup enables torque at the measured pose. In RViz, select `arm` or `gripper`, set a goal, then **Plan** and **Execute**. Close RViz or press Ctrl+C to request torque release. Keep the arm supported when releasing.
-
-Use `command:=true` for the trajectory controllers alone. Both accept `FollowJointTrajectory`. The arm uses five angles in radians and the gripper uses one jaw position in metres.
-
-For v9 commands, add a validated `extension` RAM profile to each joint, including `accelerationLimit` and `rampTimeMs`. The driver verifies profiles at activation and checks target acceptance during motion. [Firmware profiles and units](https://github.com/roboninecom/STS32XX-Firmware/blob/c079717/host/arm-control/README.md)
-
-Deactivation or a fault requests torque-off when the driver owns motor power. A lost cable or terminated Node process can leave servos powered and holding their last target. Support the arm and verify torque locally before restarting. [Firmware behavior on host loss](https://github.com/roboninecom/STS32XX-Firmware/blob/c079717/DETAILED_DOCUMENTATION.md#if-host-commands-stop-arriving)
-
-## Integration tests
-
-From the workspace root after building and sourcing the package:
+## Tests
 
 ```bash
 colcon test --packages-select so_arm_102_hardware --return-code-on-test-failure
 colcon test-result --verbose
 ```
 
-The suite uses localhost ROS domains 91–104 and a new pseudo-terminal per test. It exercises six emulated servos, bidirectional calibration, MoveIt execution for both groups, both trajectory actions, read-only startup, rejected hardware, missing replies and partial target acceptance. The emulator reports ideal positions. On a supported physical follower, verify joint signs and travel by hand first, then measure tracking for a bounded arm trajectory and a partial gripper opening in each mode.
+Tests use six emulated motors on pseudo-terminals and localhost ROS domains 89–111.
