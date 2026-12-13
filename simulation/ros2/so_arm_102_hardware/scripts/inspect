@@ -1,22 +1,43 @@
-#!/usr/bin/env node
+#!/usr/bin/env -S UV_USE_IO_URING=0 node
 'use strict';
 
-const { connect, ids, identity, readLimits, readOptions } = require('./servos.cjs');
+const { decodeServoStatus } = require('sts32xx-servo-driver');
+const { connect, ids, readOptions, loadAxes, modelNumber, readAll, calibrationFields, verifyCalibration } = require('./servos.cjs');
 
-async function main(port, option) {
-  if (!port || process.argv.length > 4 || (option && option !== '--limits'))
-    throw Error('usage: inspect PORT [--limits]');
-  const servo = await connect(port);
+function jointBounds(axes, powered) {
+  const bounds = {};
+  for (const { name, low, high, zero, scale, cfg } of axes) {
+    const a = (low - zero) * scale, b = (high - zero) * scale;
+    const lower = Math.min(a, b), upper = Math.max(a, b);
+    const velocity = powered ? Math.abs(scale) * cfg.speed_counts_s : undefined;
+    bounds[name] = { lower, upper, velocity };
+    if (name === 'clamp1') bounds.clamp2 = { lower: -upper, upper: -lower, velocity };
+  }
+  return bounds;
+}
+
+async function main(port, option, access) {
+  const bounds = process.argv.length === 5 && option === '--bounds' && ['command', 'read-only'].includes(access);
+  if (!port || (process.argv.length !== 3 && !bounds)) throw Error('usage: inspect PORT');
+  const powered = access === 'command';
+  const profile = bounds && loadAxes(powered);
+  const servo = await connect(port, !bounds);
   try {
-    if (option === '--limits') {
-      console.log(JSON.stringify(await readLimits(servo)));
+    if (profile) {
+      const { axes, file, digest } = profile;
+      verifyCalibration(axes, await readAll(servo, calibrationFields));
+      console.log(JSON.stringify({ file, digest, bounds: jointBounds(axes, powered) }));
       return;
     }
-    console.log('id model_number present_count saved_min saved_max torque');
+    const data = await readAll(servo, ['modelMajor', 'reserved4', 'minAngleLimit', 'maxAngleLimit',
+                                      'torqueEnable', 'presentPosition', 'servoStatus'],
+                               { ...readOptions, rejectOnAlarm: false });
+    console.log('id model_number present_count saved_min saved_max torque alarms');
     for (const id of ids) {
-      const model = await identity(servo, id);
-      const state = await servo.bus.read(id, ['presentPosition', 'minAngleLimit', 'maxAngleLimit', 'torqueEnable'], readOptions);
-      console.log(id, model, state.presentPosition, state.minAngleLimit, state.maxAngleLimit, state.torqueEnable);
+      const state = data.get(id);
+      const alarms = decodeServoStatus(state.servoStatus).join(',') || state.servoStatus;
+      console.log(id, modelNumber(state), state.presentPosition, state.minAngleLimit, state.maxAngleLimit,
+                  state.torqueEnable, alarms);
     }
   } finally {
     await servo.close();

@@ -1,122 +1,82 @@
 """Launch a read-only follower, trajectory controllers or interactive MoveIt."""
 
 import json
+import os
 import subprocess
-from math import tau
-from pathlib import Path
 from xml.etree import ElementTree as ET
 
 import xacro
-import yaml
-from ament_index_python.packages import get_package_prefix, get_package_share_path
+from ament_index_python.packages import get_package_share_path
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, OpaqueFunction, Shutdown
-from launch.conditions import IfCondition
+from launch.actions import DeclareLaunchArgument, LogInfo, OpaqueFunction, Shutdown
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
-from moveit_configs_utils import MoveItConfigsBuilder
+from so_arm_102_moveit_config import move_group_node, moveit_config
 
 HARDWARE = get_package_share_path("so_arm_102_hardware")
 XACRO = str(HARDWARE / "config/follower.urdf.xacro")
 
 
-def apply_limits(robot, axes, limits, powered):
-    for joint in robot.findall("joint"):
-        name = joint.get("name")
-        jaw = name in ("clamp1", "clamp2")
-        if joint.get("type") != "revolute" and not (powered and jaw):
-            continue
-        key = "clamp1" if jaw else name
-        axis = axes[key]
-        minimum, maximum = limits[key]
-        if jaw:
-            zero = axis["closed_count"]
-            scale = (0.0415 if name == "clamp1" else -0.0415) / (axis["open_count"] - zero)
-        else:
-            zero = axis["zero_count"]
-            scale = axis["direction"] * tau / 4096
-
-        # Only hand-guided feedback can include travel beyond saved stops.
-        margin = 0 if powered else axis.get("clearance_counts", 0)
-        lo, hi = sorted(((minimum - margin - zero) * scale, (maximum + margin - zero) * scale))
-        limit = joint.find("limit")
+def apply_limits(xml, joint_bounds, powered):
+    """Preview shows calibrated travel. Powered motion must also fit the URDF."""
+    robot = ET.fromstring(xml)
+    for name, bounds in joint_bounds.items():
+        bounds = bounds.copy()
+        limit = robot.find(f"joint[@name='{name}']/limit")
+        if limit is None:
+            raise ValueError(f"Missing URDF limits for {name}")
         if powered:
-            lo = max(lo, float(limit.get("lower")))
-            hi = min(hi, float(limit.get("upper")))
-            speed = axis.get("speed_counts_s")
-            if lo >= hi or type(speed) is not int or speed <= 0:
-                raise ValueError(f"Invalid travel or speed_counts_s for {name}")
-            limit.set("velocity", str(min(abs(scale) * speed, float(limit.get("velocity")))))
-        limit.set("lower", str(lo))
-        limit.set("upper", str(hi))
+            bounds["lower"] = max(bounds["lower"], float(limit.get("lower")))
+            for key in ("upper", "velocity"):
+                bounds[key] = min(bounds[key], float(limit.get(key)))
+        if bounds["lower"] >= bounds["upper"]:
+            raise ValueError(f"Invalid travel for {name}")
+        limit.attrib.update({key: str(value) for key, value in bounds.items()})
+    return ET.tostring(robot, encoding="unicode")
 
 
-def follower_description(args, limits):
-    powered = args["command"] != "false"
-    mappings = dict(args, command=str(powered).lower())
+def follower_description(port, command):
+    powered = command != "false"
+    access = "command" if powered else "read-only"
+    snapshot = json.loads(subprocess.check_output(
+        [str(HARDWARE / "node/inspect"), port, "--bounds", access], timeout=8,
+    ))
+    mappings = dict(port=port, command=str(powered).lower(), calibration_digest=snapshot["digest"])
     moveit = None
-    if args["command"] == "interactive":
-        moveit = (
-            MoveItConfigsBuilder("so_arm_102", package_name="so_arm_102_moveit_config")
-            .robot_description(file_path=XACRO, mappings=mappings)
-            .robot_description_semantic(file_path="config/so_arm_102.srdf")
-            .trajectory_execution(file_path="config/moveit_controllers.yaml")
-            .planning_pipelines(pipelines=["ompl"])
-            .to_moveit_configs()
-        )
+    if command == "interactive":
+        moveit = moveit_config(XACRO, mappings)
         xml = moveit.robot_description["robot_description"]
     else:
         xml = xacro.process_file(XACRO, mappings=mappings).toxml()
-
-    if limits is not None:
-        robot = ET.fromstring(xml)
-        axes = yaml.safe_load(Path(args["calibration"]).read_text())["joints"]
-        apply_limits(robot, axes, limits, powered)
-        xml = ET.tostring(robot, encoding="unicode")
+    xml = apply_limits(xml, snapshot["bounds"], powered)
     if moveit:
         moveit.robot_description["robot_description"] = xml
-    return xml, moveit
+    return xml, moveit, snapshot
 
 
 def interactive_nodes(moveit):
-    ompl = moveit.planning_pipelines["ompl"]
-    # TOTG also applies its default 0.001 threshold to jaw travel in metres.
-    ompl.setdefault("totg", {})["min_angle_change"] = 1e-6
-    ompl.setdefault("arm", {})["longest_valid_segment_fraction"] = 0.002
-    params = [moveit.to_dict(), {"allow_trajectory_execution": True, "publish_robot_description_semantic": True}]
-    # Keep the controller plugin loaded through move_group teardown on Jazzy.
-    prefix = get_package_prefix("moveit_simple_controller_manager")
-    return [
-        Node(
-            package="moveit_ros_move_group", executable="move_group", output="screen",
-            parameters=params,
-            additional_env={"LD_PRELOAD": f"{prefix}/lib/libmoveit_simple_controller_manager.so"},
-            on_exit=[Shutdown(reason="MoveIt exited")],
-        ),
-        Node(
-            package="rviz2", executable="rviz2", parameters=params,
+    nodes = [move_group_node(moveit)]
+    if os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY"):
+        nodes.append(Node(
+            package="rviz2", executable="rviz2", parameters=[moveit.to_dict()],
             arguments=["-d", str(HARDWARE / "config/interactive.rviz")],
-            condition=IfCondition(LaunchConfiguration("rviz")),
             on_exit=[Shutdown(reason="RViz closed")],
-        ),
-    ]
+        ))
+    else:
+        nodes.append(LogInfo(msg="No display available. Running MoveIt without RViz."))
+    return nodes
 
 
 def bring_up(context):
-    if "mode" in context.launch_configurations:
-        raise ValueError("Set mode in the follower calibration YAML and omit the mode launch argument")
-    args = {key: LaunchConfiguration(key).perform(context) for key in ("port", "calibration", "command")}
+    if "calibration" in context.launch_configurations or "mode" in context.launch_configurations:
+        raise ValueError("Place one calibration JSON and optional motion.json in the so_arm_102 config directory")
+    port = LaunchConfiguration("port").perform(context)
+    command = LaunchConfiguration("command").perform(context)
     controllers = ["joint_state_broadcaster"]
-    if args["command"] != "false":
+    if command != "false":
         controllers.extend(["arm_controller", "gripper_controller"])
 
-    # The controllers-only launch needs no planning model. Its bridge reads limits directly.
-    limits = None
-    if args["command"] != "true":
-        limits = json.loads(subprocess.check_output(
-            ["node", str(HARDWARE / "node/inspect"), args["port"], "--limits"], timeout=8
-        ))
-    xml, moveit = follower_description(args, limits)
+    xml, moveit, snapshot = follower_description(port, command)
     nodes = interactive_nodes(moveit) if moveit else []
 
     def after_spawn(event, context):
@@ -128,6 +88,7 @@ def bring_up(context):
 
     description = get_package_share_path("so_arm_102_description")
     return [
+        LogInfo(msg=f"Verified follower calibration {snapshot['file']}"),
         Node(
             package="robot_state_publisher", executable="robot_state_publisher",
             parameters=[{"robot_description": xml}],
@@ -135,7 +96,6 @@ def bring_up(context):
         ),
         Node(
             package="controller_manager", executable="ros2_control_node", output="screen",
-            additional_env={"SO102_PREVIEW_LIMITS": json.dumps(limits)},
             parameters=[str(description / "config/ros2_controllers.yaml"), {"update_rate": 30}],
             on_exit=[Shutdown(reason="Controller manager exited")],
         ),
@@ -149,8 +109,7 @@ def bring_up(context):
 def generate_launch_description():
     return LaunchDescription([
         DeclareLaunchArgument("port", description="USB adapter device path"),
-        DeclareLaunchArgument("calibration", description="Absolute path to the follower calibration"),
-        DeclareLaunchArgument("command", default_value="false", choices=["false", "true", "interactive"]),
-        DeclareLaunchArgument("rviz", default_value="true", description="Show RViz in interactive mode"),
+        DeclareLaunchArgument("command", default_value="false", choices=["false", "true", "interactive"],
+                              description="Read only, enable trajectory controllers, or enable MoveIt with RViz"),
         OpaqueFunction(function=bring_up),
     ])

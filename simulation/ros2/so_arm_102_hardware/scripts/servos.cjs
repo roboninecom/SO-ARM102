@@ -5,7 +5,7 @@ const { readdirSync, readFileSync } = require('node:fs');
 const { homedir } = require('node:os');
 const { join } = require('node:path');
 
-// In servo ID order: LeRobot motor, URDF joint, raw model number, encoder direction.
+// In servo ID order: LeRobot motor, URDF joint, raw model and count direction.
 const motors = [
   ['shoulder_pan', 'base_to_link1', 2057, 1],
   ['shoulder_lift', 'link1_to_link2', 2825, -1],
@@ -16,19 +16,27 @@ const motors = [
 ];
 
 const ids = motors.map((_, i) => i + 1);
-const readOptions = { rejectOnAlarm: true, timeoutMs: 40, maxGap: 32 };
+const readOptions = { strict: true, rejectOnAlarm: true, timeoutMs: 40, maxGap: 32 };
 
 function requireValue(ok, message) {
   if (!ok) throw Error(message);
 }
 
-async function connect(port) {
+// Both serial entry points disable io_uring before Node starts. With Jazzy's
+// Node 18 a pending serial read can otherwise keep the port locked after close.
+async function connect(port, diagnostic = false) {
   const { StsServo } = require('sts32xx-servo-driver');
   const servo = new StsServo({ serial: { path: port, baudRate: 1000000 } });
   try {
     const found = await servo.connect();
-    if (ids.some(id => !found.ids.includes(id) || found.alarms.has(id)))
-      throw Error('Expected six responding, alarm-free servo IDs (1–6)');
+    for (const id of ids) {
+      requireValue(found.ids.includes(id), 'No response from servo ' + id);
+      if (found.alarms.has(id)) {
+        const message = 'Servo ' + id + ' alarm: ' + found.alarms.get(id).join(', ');
+        if (!diagnostic) throw Error(message);
+        console.warn(message);
+      }
+    }
     return servo;
   } catch (error) {
     await servo.close();
@@ -36,22 +44,35 @@ async function connect(port) {
   }
 }
 
-async function identity(servo, id) {
-  // LeRobot identifies these STS models by the little-endian word at register 3.
-  const bytes = await servo.protocol.read(id, 3, 2, readOptions);
-  return bytes.readUInt16LE(0);
+// Always request all IDs. Strict collection rejects even a single missing reply.
+async function readAll(servo, fields, options = readOptions) {
+  return (await servo.bus.readMany(ids, fields, options)).values;
 }
 
-async function readLimits(servo) {
-  const limits = {};
-  for (const id of ids) {
-    const { minAngleLimit: min, maxAngleLimit: max } =
-      await servo.bus.read(id, ['minAngleLimit', 'maxAngleLimit'], readOptions);
-    if (!Number.isInteger(min) || !Number.isInteger(max) || min < 0 || min >= max || max > 32767)
-      throw Error(`Invalid or disabled travel limits on ID ${id}: ${min}..${max}`);
-    limits[motors[id - 1][1]] = [min, max];
+// LeRobot identifies these STS models by the little-endian word at register 3.
+function modelNumber(state) {
+  return state.modelMajor | (state.reserved4 << 8);
+}
+
+const calibrationFields = ['modelMajor', 'reserved4', 'minAngleLimit', 'maxAngleLimit',
+  'positionCorrection', 'configurationFlags', 'positionScalingDivisor', 'operationMode'];
+
+function verifyCalibration(axes, data) {
+  for (const { id, name, cfg } of axes) {
+    const s = data.get(id);
+    const mismatch = (key, actual, expected) => {
+      if (actual !== expected)
+        throw Error('Calibration mismatch on ' + name + ' (ID ' + id + '): ' + key +
+                    ' expected ' + expected + ', got ' + actual);
+    };
+    mismatch('model_number', modelNumber(s), cfg.model_number);
+    mismatch('homing_offset', s.positionCorrection, cfg.homing_offset);
+    mismatch('encoder_reverse', Boolean(s.configurationFlags & 0x80), cfg.encoder_reverse);
+    mismatch('resolution', s.positionScalingDivisor, 1);
+    mismatch('operation_mode', s.operationMode, 0);
+    mismatch('min_count', s.minAngleLimit, cfg.min_count);
+    mismatch('max_count', s.maxAngleLimit, cfg.max_count);
   }
-  return limits;
 }
 
 function integer(value, low, high, label) {
@@ -153,4 +174,4 @@ function loadAxes(writable, dir = configDir) {
   return { axes, extended, file, digest: hash.digest('hex') };
 }
 
-module.exports = { requireValue, connect, ids, motors, identity, readLimits, readOptions, integer, loadAxes };
+module.exports = { requireValue, integer, connect, ids, motors, modelNumber, readAll, readOptions, calibrationFields, verifyCalibration, loadAxes };

@@ -1,52 +1,45 @@
+#!/usr/bin/env -S UV_USE_IO_URING=0 node
 'use strict';
 
 const { randomInt } = require('node:crypto');
-const { readFileSync } = require('node:fs');
 const { createInterface } = require('node:readline');
 const { setTimeout: delay } = require('node:timers/promises');
-const { parse } = require('yaml');
-const { ArmCodec, RegisterLayout, RequestTimeoutError } = require('sts32xx-servo-driver');
-const { requireValue, connect, ids, motors, identity, readLimits, readOptions } = require('./servos.cjs');
+const { RegisterLayout, RequestTimeoutError, ServoStatusError, decodeServoStatus } = require('sts32xx-servo-driver');
+const { requireValue, integer, connect, ids, calibrationFields, verifyCalibration, readAll, readOptions, loadAxes } = require('./servos.cjs');
 
 const feedbackToleranceCounts = 10;
-const feedbackLayout = RegisterLayout.compileRead(['presentPosition', 'servoStatus'], readOptions);
-const poweredFeedbackLayout = RegisterLayout.compileRead(
-  ['torqueEnable', 'targetPosition', 'presentPosition', 'servoStatus'], readOptions);
+// A full six-servo USB burst can arrive late in the 33 ms cycle.
+// Keep retries and individual v9 reads short within the 100 ms ROS deadline.
+const scanOptions = { ...readOptions, timeoutMs: 28 };
+const shortReadOptions = { ...readOptions, timeoutMs: 16 };
 
-function integer(value, low, high, label) {
-  requireValue(Number.isInteger(value) && value >= low && value <= high, 'Invalid ' + label);
-  return value;
+function checkAlarm(id, status) {
+  if (status) throw new ServoStatusError(id, status, decodeServoStatus(status));
 }
 
-function loadAxes(joints, limits, writable, extended) {
-  return motors.map(([, name], index) => {
-    const cfg = joints[name];
-    requireValue(cfg, 'Missing calibration for ' + name);
-    const [min, max] = limits[name];
-    requireValue(min < max && min >= 0 && max <= 32767, 'Invalid servo limits on ' + name);
-    const jaw = name === 'clamp1';
-    const clearance = integer(cfg.clearance_counts ?? 0, 0, Math.min(min, 32767 - max), 'clearance_counts');
-    const zero = integer(jaw ? cfg.closed_count : cfg.zero_count, min - clearance, max + clearance, 'zero count');
-    const direction = jaw ? integer(cfg.open_count, min - clearance, max + clearance, 'open_count') - zero
-                          : integer(cfg.direction, -1, 1, 'direction');
-    requireValue(direction !== 0, 'Invalid calibration direction on ' + name);
-    const model = integer(cfg.model_number, 0, 65535, 'model_number');
-    if (cfg.homing_offset !== undefined) integer(cfg.homing_offset, -2047, 2047, 'homing_offset');
-    if (writable) {
-      integer(cfg.speed_counts_s, 1, 32767, 'speed_counts_s');
-      if (extended) {
-        ArmCodec.encodeConfig(cfg.extension); // Validate all six before any setup writes.
-        requireValue(cfg.speed_counts_s <= cfg.extension.velocityLimit, 'Speed exceeds extension profile');
-      }
-    }
-    // Jaw contact can occur before the servo's saved travel limit.
-    const stopLow = jaw ? Math.min(zero, cfg.open_count) : min - clearance;
-    const stopHigh = jaw ? Math.max(zero, cfg.open_count) : max + clearance;
-    const low = writable ? Math.max(min, stopLow) : stopLow;
-    const high = writable ? Math.min(max, stopHigh) : stopHigh;
-    return { id: index + 1, name, min, max, zero, model, cfg, low, high,
-             scale: jaw ? 0.0415 / direction : direction * 2 * Math.PI / 4096 };
-  });
+// Include the calibration registers in the same synchronized read as position.
+const feedbackLayout = RegisterLayout.compileRead(
+  [...calibrationFields, 'torqueEnable', 'targetPosition', 'presentPosition', 'servoStatus'], readOptions);
+
+// The firmware report already includes endstop clearance. Count play once,
+// from the saved limits, even when the preview shows the full measured travel.
+function checkFeedback(axis, count) {
+  const low = Math.max(axis.min, axis.low);
+  const high = Math.min(axis.max, axis.high);
+  requireValue(Number.isFinite(count) && count >= low - feedbackToleranceCounts &&
+               count <= high + feedbackToleranceCounts,
+               `Feedback outside calibrated travel on ${axis.name}: ${count} counts, expected ${low}..${high}`);
+}
+
+function setCommandLimits(axis, [lower, upper]) {
+  // Round inward so the nearest hold remains inside both limits for either sign.
+  const x = axis.zero + lower / axis.scale;
+  const y = axis.zero + upper / axis.scale;
+  const low = Math.max(axis.min, Math.ceil(Math.min(x, y) - 1e-8));
+  const high = Math.min(axis.max, Math.floor(Math.max(x, y) + 1e-8));
+  requireValue(Number.isFinite(lower) && Number.isFinite(upper) && lower < upper && low <= high,
+               'Invalid URDF travel on ' + axis.name);
+  Object.assign(axis, { lower, upper, low, high });
 }
 
 class Follower {
@@ -54,6 +47,7 @@ class Follower {
     Object.assign(this, { servo, axes, writable, extended });
     this.ownsTorque = false;
     this.stopping = false;
+    servo.on('diagnostic', issue => { this.packetIssue = issue; });
   }
 
   ensureConnected() {
@@ -61,30 +55,24 @@ class Follower {
   }
 
   async check() {
+    const settings = await readAll(this.servo, [...calibrationFields, 'torqueEnable']);
+    verifyCalibration(this.axes, settings);
+    const health = this.writable && await readAll(this.servo, ['lock', 'asyncWritePending', 'servoStatus']);
+    const speeds = this.writable && !this.extended &&
+      await readAll(this.servo, ['motionRateScale', 'minimumVelocity', 'maximumVelocity']);
     for (const a of this.axes) {
       const { id, cfg } = a;
-      requireValue(await identity(this.servo, id) === a.model, 'Unexpected servo model on ' + a.name);
-      const fields = ['configurationFlags', 'minAngleLimit', 'maxAngleLimit', 'positionScalingDivisor',
-                      'positionCorrection', 'operationMode', 'torqueEnable'];
-      const s = await this.servo.bus.read(id, fields, readOptions);
-      requireValue(s.operationMode === 0 && s.positionScalingDivisor <= 1, 'Expected absolute position mode and unit resolution');
-      if (cfg.encoder_reverse !== undefined)
-        requireValue(cfg.encoder_reverse === Boolean(s.configurationFlags & 0x80) && s.positionScalingDivisor === 1,
-                     'Encoder direction or resolution differs from calibration on ' + a.name);
-      requireValue(s.minAngleLimit === a.min && s.maxAngleLimit === a.max,
-                   'Servo limits changed during startup on ' + a.name);
-      if (cfg.homing_offset !== undefined)
-        requireValue(s.positionCorrection === cfg.homing_offset, 'Saved calibration differs from servo on ' + a.name);
+      const s = settings.get(id);
       if (this.extended) {
         const caps = await this.servo.arm.capabilities(id, readOptions);
         requireValue(caps?.major === 9 && caps.minor === 0 && caps.tickMs === 1, 'Expected STS extension v9.0 on ' + a.name);
       }
       if (!this.writable) continue;
       requireValue(s.torqueEnable === 0, 'Disable existing torque before activation');
-      const h = await this.servo.bus.read(id, ['lock', 'asyncWritePending', 'servoStatus'], readOptions);
+      const h = health.get(id);
       requireValue(h.lock === 1 && !h.asyncWritePending && !h.servoStatus, 'Expected locked EEPROM, no pending writes or alarms');
       if (!this.extended) {
-        const m = await this.servo.bus.read(id, ['motionRateScale', 'minimumVelocity', 'maximumVelocity'], readOptions);
+        const m = speeds.get(id);
         const rate = Math.max(1, m.motionRateScale);
         const divisor = (s.configurationFlags & 4) ? 1 : rate;
         requireValue(cfg.speed_counts_s >= Math.max(divisor, m.minimumVelocity * rate) &&
@@ -94,55 +82,84 @@ class Follower {
     }
   }
 
-  async readFeedback() {
+  async confirmAlarm(error) {
+    // Diagnostic only. A clean second scan cannot restart a failed trajectory.
     try {
-      return await this.sample();
-    } catch (error) {
-      if (this.writable || !(error instanceof RequestTimeoutError)) throw error;
-      this.ensureConnected();
-      // Retry the entire read-only scan so every joint has a fresh sample.
-      return this.sample();
+      await this.sample();
+    } catch (next) {
+      const confirmed = next instanceof ServoStatusError && next.details.id === error.details.id &&
+        next.details.status === error.details.status;
+      throw Error(error.message + (confirmed ? ' (confirmed)' : '. Recheck failed: ' + next.message));
+    }
+    throw Error(error.message + ' (clear on recheck)');
+  }
+
+  async readFeedback() {
+    // Retry only reads. Never publish partial feedback or replay a write.
+    for (let attempt = 1; ; ++attempt) {
+      this.packetIssue = null;
+      try {
+        return await this.sample(attempt === 1 ? scanOptions : shortReadOptions);
+      } catch (error) {
+        if (error instanceof ServoStatusError) return this.confirmAlarm(error);
+        if (!(error instanceof RequestTimeoutError)) throw error;
+        if (this.packetIssue) console.warn('STS serial packet error:', this.packetIssue);
+        // Strict SYNC_READ reports missing IDs before checking device alarms.
+        for (const packet of error.details.responses?.values() ?? []) {
+          const state = RegisterLayout.decodeRange(feedbackLayout.ranges[0], packet.parameters, {});
+          const status = packet.error || state.servoStatus;
+          if (status) return this.confirmAlarm(new ServoStatusError(packet.id, status, decodeServoStatus(status)));
+        }
+        if (attempt >= 3) throw error;
+        this.ensureConnected();
+        console.warn('Retrying feedback:', error.message);
+      }
     }
   }
 
-  async sample() {
+  async sample(options = scanOptions) {
+    const data = await readAll(this.servo, feedbackLayout, options);
+    verifyCalibration(this.axes, data);
+    const now = performance.now();
+    const elapsed = now - this.sampleTime;
     const states = [];
+    const counts = [];
     for (const a of this.axes) {
-      let count, velocity;
+      const s = data.get(a.id);
+      checkAlarm(a.id, s.servoStatus);
+      if (this.ownsTorque) {
+        requireValue(s.torqueEnable === 1 && (this.extended || s.targetPosition === a.lastTarget),
+                     'Torque or goal readback mismatch on ' + a.name);
+      }
+      let count = s.presentPosition;
+      let velocity;
       if (this.extended) {
-        const f = await this.servo.arm.feedback(a.id, readOptions);
-        requireValue(!f.faults && f.ageMs <= (this.ownsTorque ? 2 : 150), 'Stale measurement or servo alarm on ' + a.name);
+        // v9 exposes session checks and the continuous turn only through individual C1 reads.
+        const f = await this.servo.arm.feedback(a.id, shortReadOptions);
+        checkAlarm(a.id, f.faults);
+        requireValue(f.ageMs <= (this.ownsTorque ? 2 : 150), 'Stale measurement on ' + a.name);
         if (this.ownsTorque)
           requireValue(f.fresh && f.driveEnabled && f.armed && f.outputReady && f.session === this.session &&
                        f.acceptedSequence === this.sequence, 'Unready session or rejected extension target on ' + a.name);
-        count = f.measuredPositionQ8 / 256;
+        const continuous = f.measuredPositionQ8 / 256;
+        if (!(s.configurationFlags & 0x10)) count += Math.round((continuous - count) / 4096) * 4096;
+        checkFeedback(a, continuous);
         velocity = f.measuredVelocityQ8PerS / 256 * a.scale;
       } else {
-        const s = await this.servo.bus.read(a.id, this.ownsTorque ? poweredFeedbackLayout : feedbackLayout, readOptions);
-        requireValue(!s.servoStatus, 'Servo alarm on ' + a.name);
-        requireValue(!this.ownsTorque || (s.torqueEnable === 1 && s.targetPosition === a.lastTarget),
-                     'Legacy torque or goal readback mismatch on ' + a.name);
-        count = s.presentPosition;
+        velocity = elapsed > 0 ? (count - a.count) * a.scale * 1000 / elapsed : 0;
       }
-
-      // A startup sample seeds the hold target. Never use endstop play to authorize it.
+      checkFeedback(a, count);
+      const measured = count;
       const { low, high } = a;
-      const starting = this.writable && !this.ownsTorque;
-      const margin = starting ? 0.5 : feedbackToleranceCounts;
-      requireValue(Number.isFinite(count) && count >= low - margin && count <= high + margin,
-                   `Feedback outside calibrated travel on ${a.name}: ${count} counts, expected ${low}..${high}`);
-      if (!starting && (count < low || count > high)) {
+      if (count < low || count > high) {
         count = Math.min(high, Math.max(low, count));
         velocity = 0;
       }
-      if (!this.extended) {
-        const now = performance.now();
-        velocity = a.sampleTime === undefined ? 0 : (count - a.count) * a.scale * 1000 / (now - a.sampleTime);
-        a.sampleTime = now;
-      }
-      a.count = count;
+      counts.push({ measured, count });
       states.push([(count - a.zero) * a.scale, velocity]);
     }
+    this.axes.forEach((axis, i) => Object.assign(axis, counts[i]));
+    this.sampleTime = now;
     return states;
   }
 
@@ -153,9 +170,9 @@ class Follower {
   async release() {
     if (!this.ownsTorque) return;
     await this.torque(false);
+    const data = await readAll(this.servo, ['torqueEnable']);
     for (const id of ids) {
-      const { torqueEnable } = await this.servo.bus.read(id, ['torqueEnable'], readOptions);
-      requireValue(torqueEnable === 0, 'Torque-off unconfirmed on ID ' + id);
+      requireValue(data.get(id).torqueEnable === 0, 'Torque-off unconfirmed on ID ' + id);
     }
     this.ownsTorque = false;
   }
@@ -163,19 +180,22 @@ class Follower {
   async activate(limits) {
     requireValue(!this.ownsTorque, 'Already active');
     await this.check();
-    const states = await this.sample();
-    if (!this.writable) return states;
+    if (!this.writable) return this.readFeedback();
     requireValue(Array.isArray(limits) && limits.length === ids.length, 'Missing URDF limits');
-    for (const [i, a] of this.axes.entries()) {
-      const [lower, upper] = limits[i];
-      requireValue(Number.isFinite(lower) && Number.isFinite(upper) &&
-                   states[i][0] >= lower - 1e-8 && states[i][0] <= upper + 1e-8, 'Startup position outside URDF limits on ' + a.name);
-      Object.assign(a, { lower, upper, lastTarget: integer(Math.round(a.count), a.min, a.max, a.name + " hold position") });
+    this.axes.forEach((a, i) => setCommandLimits(a, limits[i]));
+    await this.readFeedback();
+    for (const a of this.axes) {
+      // v9 captures the raw position itself and refuses arming outside its saved range.
+      // Avoid enabling only part of the arm when a rejection is already known.
+      if (this.extended)
+        requireValue(a.measured >= a.min && a.measured <= a.max,
+                     'v9 cannot arm outside the saved servo limits on ' + a.name);
+      a.lastTarget = integer(a.count, a.low, a.high, a.name + ' hold position');
     }
     if (process.env.SO102_VERIFIED_COUNTS) {
       const pose = JSON.parse(process.env.SO102_VERIFIED_COUNTS);
       for (const a of this.axes) {
-        requireValue(Number.isInteger(pose[a.name]) && Math.abs(a.count - pose[a.name]) <= 4,
+        requireValue(Number.isInteger(pose[a.name]) && Math.abs(a.measured - pose[a.name]) <= 4,
                      'Pose changed after preflight on ' + a.name);
       }
     }
@@ -190,24 +210,25 @@ class Follower {
         await this.servo.arm.select(a.id, true, this.session, readOptions);
       }
     } else {
-      // A goal can engage torque immediately. Send every measured hold in one frame.
+      // A goal can engage torque immediately. Send all bounded holds in one frame.
       const holds = this.axes.map(a => ({ id: a.id, values: {
         targetPosition: a.lastTarget, goalPWM: 0, goalVelocity: a.goalVelocity,
       } }));
       this.ensureConnected();
       await this.servo.bus.syncWrite(holds);
       await delay(5);
+      this.ensureConnected();
+      const fields = Object.keys(holds[0].values);
+      const readback = await readAll(this.servo, fields);
       for (const { id, values } of holds) {
-        this.ensureConnected();
-        const fields = Object.keys(values);
-        const actual = await this.servo.bus.read(id, fields, readOptions);
+        const actual = readback.get(id);
         requireValue(fields.every(k => values[k] === actual[k]), 'Legacy hold readback mismatch on ID ' + id);
       }
     }
     this.ensureConnected();
     await this.torque(true);
     await delay(5);
-    return this.sample();
+    return this.readFeedback();
   }
 
   async targets(positions) {
@@ -217,7 +238,8 @@ class Follower {
     const ticks = this.axes.map((a, i) => {
       const q = positions[i];
       requireValue(Number.isFinite(q) && q >= a.lower - 1e-8 && q <= a.upper + 1e-8, 'Command outside URDF limits on ' + a.name);
-      return integer(Math.round(a.zero + q / a.scale), a.min, a.max, 'target count on ' + a.name);
+      const tick = integer(Math.round(a.zero + q / a.scale), a.min, a.max, 'target count on ' + a.name);
+      return Math.min(a.high, Math.max(a.low, tick));
     });
     if (this.axes.every((a, i) => ticks[i] === a.lastTarget)) return;
     if (this.extended) {
@@ -233,20 +255,12 @@ class Follower {
 }
 
 async function main() {
-  const [port, access, file] = process.argv.slice(2);
-  const { mode = 'legacy', joints } = parse(readFileSync(file, 'utf8'));
-  requireValue(['legacy', 'extended'].includes(mode) && ['read-only', 'command'].includes(access), 'Expected legacy or extended mode and read-only or command access');
+  const [port, access] = process.argv.slice(2);
+  requireValue(port && process.argv.length === 4 && ['read-only', 'command'].includes(access), 'Expected PORT read-only|command');
+  const writable = access === 'command';
+  const { axes, extended, digest } = loadAxes(writable);
   const servo = await connect(port);
-  let axes;
-  try {
-    const snapshot = JSON.parse(process.env.SO102_PREVIEW_LIMITS || 'null');
-    const limits = snapshot || await readLimits(servo); // check() re-reads each pair before activation.
-    axes = loadAxes(joints, limits, access === 'command', mode === 'extended');
-  } catch (error) {
-    await servo.close();
-    throw error;
-  }
-  const arm = new Follower(servo, axes, access === 'command', mode === 'extended');
+  const arm = new Follower(servo, axes, writable, extended);
   const input = createInterface({ input: process.stdin, terminal: false });
   const stop = () => {
     arm.stopping = true;
@@ -256,8 +270,14 @@ async function main() {
   input.once('close', () => { arm.stopping = true; });
   input.on('error', stop);
   process.stdin.on('error', stop);
-  process.on('SIGTERM', stop);
-  process.on('SIGINT', stop);
+  // An explicit stop is different from a broken socket or a failed read.
+  let shutdown = false;
+  const requestShutdown = () => {
+    if (!arm.stopping) shutdown = true;
+    stop();
+  };
+  process.on('SIGTERM', requestShutdown);
+  process.on('SIGINT', requestShutdown);
   process.stdout.on('error', stop);
   try {
     for await (const line of input) {
@@ -265,7 +285,11 @@ async function main() {
       const [verb] = line.split(' ', 1);
       let response = true;
       switch (verb) {
-        case 'check': await arm.check(); response = await arm.sample(); break;
+        case 'check':
+          requireValue(line === 'check ' + digest, 'Calibration file changed during startup');
+          await arm.check();
+          response = { names: axes.map(a => a.name), states: await arm.readFeedback() };
+          break;
         case 'activate': response = await arm.activate(JSON.parse(line.slice(verb.length))); break;
         case 'sample': response = await arm.readFeedback(); break;
         case 'targets': await arm.targets(JSON.parse(line.slice(verb.length))); break;
@@ -275,12 +299,15 @@ async function main() {
       await new Promise((resolve,reject) => process.stdout.write(JSON.stringify(response) + '\n', error => error ? reject(error) : resolve()));
     }
   } catch (error) {
+    shutdown = false;
     console.error('STS servo bridge:', error.message);
     process.exitCode = 1;
   } finally {
     stop();
-    try { await arm.release(); }
-    catch (error) {
+    try {
+      if (shutdown) await arm.release();
+      else if (arm.ownsTorque) console.warn('Control lost. Motors may still be powered and tracking their last targets.');
+    } catch (error) {
       console.error('Torque-off unconfirmed:', error.message);
       process.exitCode = 1;
     } finally { await servo.close(); }

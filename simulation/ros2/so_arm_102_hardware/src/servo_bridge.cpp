@@ -19,8 +19,7 @@ extern char** environ;
 namespace so102 {
 ServoBridge::~ServoBridge() { close(); }
 
-void ServoBridge::start(const std::string& script, const std::string& port, bool writable,
-                        const std::string& calibration) {
+void ServoBridge::start(const std::string& script, const std::string& port, bool writable) {
   close();
   int pair[2];
   if (socketpair(AF_UNIX, SOCK_STREAM | SOCK_CLOEXEC, 0, pair))
@@ -31,14 +30,9 @@ void ServoBridge::start(const std::string& script, const std::string& port, bool
     rc = posix_spawn_file_actions_adddup2(&actions, pair[1], STDIN_FILENO);
     if (!rc) rc = posix_spawn_file_actions_adddup2(&actions, pair[1], STDOUT_FILENO);
     if (!rc) {
-      const char* args[] = {"node",
-                            script.c_str(),
-                            port.c_str(),
-                            writable ? "command" : "read-only",
-                            calibration.c_str(),
-                            nullptr};
+      const char* args[] = {script.c_str(), port.c_str(), writable ? "command" : "read-only", nullptr};
       pid_t pid;
-      rc = posix_spawnp(&pid, args[0], &actions, nullptr, const_cast<char**>(args), environ);
+      rc = posix_spawn(&pid, args[0], &actions, nullptr, const_cast<char**>(args), environ);
       if (!rc) child_ = pid;
     }
     posix_spawn_file_actions_destroy(&actions);
@@ -51,11 +45,16 @@ void ServoBridge::start(const std::string& script, const std::string& port, bool
   }
 }
 
-void ServoBridge::close() {
+// Faults must stop requests without waiting for the child in the control loop.
+// Reap it on cleanup, reconfiguration or destruction.
+void ServoBridge::disconnect() {
   if (socket_ >= 0) ::close(socket_);
   socket_ = -1;
+}
+
+void ServoBridge::close() {
+  disconnect();
   if (child_ > 0) {
-    // EOF tells the bridge to release owned torque before closing the serial port.
     const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(2);
     for (;;) {
       pid_t rc = waitpid(child_, nullptr, WNOHANG);
@@ -79,22 +78,20 @@ nlohmann::json ServoBridge::request(const std::string& command, int timeout_ms) 
   if (send(socket_, line.data(), line.size(), MSG_NOSIGNAL | MSG_DONTWAIT) !=
       static_cast<ssize_t>(line.size()))
     throw std::runtime_error("Node servo bridge disconnected");
-  std::string reply;
-  while (reply.size() < 4096) {
+  char reply[4096];
+  size_t used = 0;
+  while (used < sizeof(reply)) {
     auto ms = std::chrono::ceil<std::chrono::milliseconds>(deadline - Clock::now()).count();
     if (ms <= 0) break;
     pollfd pfd{socket_, POLLIN, 0};
     auto ready = poll(&pfd, 1, ms);
     if (ready < 0 && errno == EINTR) continue;
     if (ready == 0) break;
-    char buf[1024];
-    auto n = ready < 0 ? -1 : recv(socket_, buf, sizeof(buf), MSG_DONTWAIT);
+    auto n = ready < 0 ? -1 : recv(socket_, reply + used, sizeof(reply) - used, MSG_DONTWAIT);
     if (n < 0 && errno == EINTR) continue;
     if (n <= 0) throw std::runtime_error("Node servo bridge disconnected");
-    reply.append(buf, n);
-    if (reply.back() == '\n') {
-      return nlohmann::json::parse(reply);
-    }
+    used += n;
+    if (reply[used - 1] == '\n') return nlohmann::json::parse(reply, reply + used);
   }
   throw std::runtime_error("Node servo bridge response timed out or exceeded frame size");
 }

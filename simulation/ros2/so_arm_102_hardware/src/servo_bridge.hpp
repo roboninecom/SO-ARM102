@@ -12,8 +12,8 @@ class ServoBridge {
   ServoBridge(const ServoBridge&) = delete;
   ServoBridge& operator=(const ServoBridge&) = delete;
   ~ServoBridge();
-  void start(const std::string& script, const std::string& port, bool writable,
-             const std::string& calibration);
+  void start(const std::string& script, const std::string& port, bool writable);
+  void disconnect();
   void close();
   nlohmann::json request(const std::string& command, int timeout_ms);
 
