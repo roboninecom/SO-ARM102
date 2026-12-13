@@ -45,7 +45,7 @@ if(BUILD_TESTING)
     COMMAND node --test ${CMAKE_CURRENT_SOURCE_DIR}/test/firmware_calibration.cjs
     ENV NODE_PATH=${node_modules}
     TIMEOUT 60 GENERATE_RESULT_FOR_RETURN_CODE_ZERO)
-  foreach(scenario read_only trajectory interactive disconnect parent_loss rejection)
+  foreach(scenario read_only endstops trajectory interactive disconnect parent_loss partial rejection drift alarm)
     foreach(mode legacy extended)
       follower_test(${mode}_${scenario} ${mode} ${scenario})
     endforeach()

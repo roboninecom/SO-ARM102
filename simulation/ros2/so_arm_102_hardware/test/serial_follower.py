@@ -263,6 +263,36 @@ def check_fault(scenario, node, bus, proc, log):
     if scenario == "disconnect":
         bus.disconnected = True
         error = "Missing STS responses"
+    elif scenario == "drift":
+        bus.table[3][11] ^= 1  # One count of calibration drift is not mechanical play.
+        error = "max_count expected"
+    elif scenario == "partial":
+        writes = len(bus.writes)
+        start = len(bus.frames)
+        bus.corrupt_next = True
+        wait_for(
+            lambda: len(bus.frames) >= start + 4 and "discarded-bytes" in log.read_text(),
+            "Missing packet diagnostic or recovery",
+        )
+        for missing in (1, 2):
+            start = len(bus.frames)
+            bus.drop_replies = missing
+            wait_for(lambda: len(bus.frames) >= start + 5, "Feedback did not recover")
+            assert not bus.drop_replies and len(bus.writes) == writes
+        if bus.mode == "extended":
+            start = len(bus.frames)
+            bus.drop_c1 = True
+            wait_for(lambda: len(bus.frames) >= start + 4, "C1 did not recover")
+            assert not bus.drop_c1 and len(bus.writes) == writes
+        assert bus.torque_writes == [1]
+        trajectory(node, "arm_controller", NAMES[:5], [0.05] * 5)
+        bus.drop_replies = 3
+        error = "Missing STS responses from IDs: 4"
+    elif scenario == "alarm":
+        # A status bit from ID 3 must survive a simultaneous timeout on ID 4.
+        bus.drop_replies = 1
+        bus.table[3][65] = 4
+        error = "servo 3 returned TEMPERATURE (confirmed)"
     else:
         assert scenario == "rejection"
         bus.reject_next = True
@@ -320,13 +350,27 @@ def run(node, mode, scenario):
         os.environ.pop("WAYLAND_DISPLAY", None)
         cfg = Path(tmp) / "so_arm_102/my robot.json"
         cfg.parent.mkdir()
+        if scenario == "alarm":
+            # Standalone inspection must work before a calibration is installed.
+            bus.table[3][65] = 4
+            inspected = subprocess.check_output(
+                ["ros2", "run", "so_arm_102_hardware", "inspect", bus.port], text=True, timeout=6
+            ).splitlines()
+            assert len(inspected) == 7 and inspected[3].endswith("0 TEMPERATURE")
+            assert not bus.writes
+            bus.table[3][65] = 0
+
         if mode == "extended":
             calibration.write_extended_profile(cfg)
+        if scenario == "endstops":
+            calibration.check_endstops(bus, cfg)
+            return
 
         calibration.write_lerobot_calibration(cfg)
         if scenario == "read_only" and mode == "legacy":
             # The two protocols use the same EEPROM verification.
             calibration.check_live_limits(bus, cfg)
+        bus.drop_after_enable = scenario == "partial"
         with launch_follower(bus, cfg, scenario) as (proc, log):
             if scenario in STARTUP_ERRORS:
                 error = STARTUP_ERRORS[scenario]
@@ -361,8 +405,8 @@ if __name__ == "__main__":
     parser.add_argument("mode", choices=["legacy", "extended"])
     parser.add_argument(
         "scenario",
-        choices=["read_only", "trajectory", "interactive", "disconnect",
-                 "rejection", "parent_loss", *STARTUP_ERRORS],
+        choices=["read_only", "endstops", "trajectory", "interactive", "disconnect",
+                 "partial", "alarm", "drift", "rejection", "parent_loss", *STARTUP_ERRORS],
     )
     args = parser.parse_args()
     if (
