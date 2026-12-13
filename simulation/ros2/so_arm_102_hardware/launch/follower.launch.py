@@ -38,20 +38,17 @@ def apply_limits(xml, joint_bounds, powered):
 def follower_description(port, command):
     powered = command != "false"
     access = "command" if powered else "read-only"
-    snapshot = json.loads(subprocess.check_output(
-        [str(HARDWARE / "node/inspect"), port, "--bounds", access], timeout=8,
-    ))
+    inspect = HARDWARE / "node/inspect"
+    snapshot = json.loads(subprocess.check_output([inspect, "--bounds", access], timeout=8))
     mappings = dict(port=port, command=str(powered).lower(), calibration_digest=snapshot["digest"])
-    moveit = None
     if command == "interactive":
         moveit = moveit_config(XACRO, mappings)
-        xml = moveit.robot_description["robot_description"]
+        description = moveit.robot_description
     else:
-        xml = xacro.process_file(XACRO, mappings=mappings).toxml()
-    xml = apply_limits(xml, snapshot["bounds"], powered)
-    if moveit:
-        moveit.robot_description["robot_description"] = xml
-    return xml, moveit, snapshot
+        moveit = None
+        description = {"robot_description": xacro.process_file(XACRO, mappings=mappings).toxml()}
+    description["robot_description"] = apply_limits(description["robot_description"], snapshot["bounds"], powered)
+    return description, moveit, snapshot["file"]
 
 
 def interactive_nodes(moveit):
@@ -76,7 +73,7 @@ def bring_up(context):
     if command != "false":
         controllers.extend(["arm_controller", "gripper_controller"])
 
-    xml, moveit, snapshot = follower_description(port, command)
+    robot, moveit, calibration = follower_description(port, command)
     nodes = interactive_nodes(moveit) if moveit else []
 
     def after_spawn(event, context):
@@ -88,10 +85,10 @@ def bring_up(context):
 
     description = get_package_share_path("so_arm_102_description")
     return [
-        LogInfo(msg=f"Verified follower calibration {snapshot['file']}"),
+        LogInfo(msg=f"Loaded follower calibration {calibration}"),
         Node(
             package="robot_state_publisher", executable="robot_state_publisher",
-            parameters=[{"robot_description": xml}],
+            parameters=[robot],
             on_exit=[Shutdown(reason="Robot state publisher exited")],
         ),
         Node(

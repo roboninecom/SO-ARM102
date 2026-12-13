@@ -26,7 +26,7 @@ ros2 run so_arm_102_hardware inspect /dev/ttyACM0
 ros2 launch so_arm_102_hardware follower.launch.py port:=/dev/ttyACM0
 ```
 
-Launch is read-only by default. Support the arm and verify alignment, directions and jaw travel by hand with `ros2 topic echo /joint_states`. The driver checks the saved calibration against the motors at startup and during feedback. It cannot verify the physical reference pose.
+Launch is read-only by default. Support the arm and verify alignment, directions and jaw travel by hand with `ros2 topic echo /joint_states`. Launch builds the model from the saved calibration. The bridge checks it against the motors at startup and during feedback. It cannot verify the physical reference pose.
 
 ## Motion
 
@@ -69,4 +69,4 @@ colcon test --packages-select so_arm_102_hardware --return-code-on-test-failure
 colcon test-result --verbose
 ```
 
-Tests use six emulated motors on pseudo-terminals and localhost ROS domains 89–111.
+Tests use six emulated motors on pseudo-terminals and localhost ROS domains 89–108. Both protocols run trajectory and fault tests. The shared MoveIt scenario runs once in legacy mode.

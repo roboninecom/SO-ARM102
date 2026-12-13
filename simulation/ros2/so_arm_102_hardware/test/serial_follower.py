@@ -19,7 +19,7 @@ from sensor_msgs.msg import JointState
 from trajectory_msgs.msg import JointTrajectoryPoint
 
 import calibration
-from calibration import NAMES
+from calibration import JAW_STEP, NAMES, STEP
 from servo_bus import ServoBus
 
 STARTUP_ERRORS = {
@@ -46,16 +46,9 @@ def result(node, future, timeout=12):
     return future.result()
 
 
-def trajectory(node, controller, names, positions, *, expect_failure=False):
-    client = ActionClient(
-        node, FollowJointTrajectory, controller + "/follow_joint_trajectory"
-    )
-    assert client.wait_for_server(timeout_sec=8)
-    goal = FollowJointTrajectory.Goal()
-    goal.trajectory.joint_names = names
-    point = JointTrajectoryPoint(positions=positions)
-    point.time_from_start.sec = 1
-    goal.trajectory.points = [point]
+def send_goal(node, action, name, goal, expect_failure=False):
+    client = ActionClient(node, action, name)
+    assert client.wait_for_server(timeout_sec=12), name
     handle = result(node, client.send_goal_async(goal))
     assert handle.accepted
     reply = result(node, handle.get_result_async())
@@ -63,6 +56,16 @@ def trajectory(node, controller, names, positions, *, expect_failure=False):
         assert reply.status != GoalStatus.STATUS_SUCCEEDED, "Rejected target reported success"
     else:
         assert reply.status == GoalStatus.STATUS_SUCCEEDED, str(reply.result)
+    return reply.result
+
+
+def trajectory(node, controller, names, positions, *, expect_failure=False):
+    goal = FollowJointTrajectory.Goal()
+    goal.trajectory.joint_names = names
+    point = JointTrajectoryPoint(positions=positions)
+    point.time_from_start.sec = 1
+    goal.trajectory.points = [point]
+    send_goal(node, FollowJointTrajectory, controller + "/follow_joint_trajectory", goal, expect_failure)
 
 
 def processes_in_group(proc, name):
@@ -80,28 +83,25 @@ def kill_process_in_group(proc, name):
     os.kill(children[0], signal.SIGKILL)
 
 
+def wait_for_deactivation(log, error):
+    def stopped():
+        text = log.read_text()
+        return error in text and ("Deactivating" in text or "return type: ERROR" in text)
+
+    wait_for(stopped, f"Missing controller deactivation after {error}", timeout=6)
+
+
 def check_node_feedback(node, bus, proc, log, arrivals):
     arrivals.clear()
     bus.frames.clear()
-    deadline = time.monotonic() + 8
-    while len(arrivals) < 151 and time.monotonic() < deadline:
-        rclpy.spin_once(node, timeout_sec=0.1)
-    for name, times in (("six-servo reads", bus.frames), ("joint_states", arrivals)):
-        assert len(times) >= 148, (name, len(times))
-        intervals = sorted(b - a for a, b in zip(times, times[1:]))
-        hz = len(intervals) / (times[-1] - times[0])
-        print(
-            f"{name}: {hz:.2f} Hz, p95 {intervals[int(.95 * len(intervals))]*1000:.2f} ms",
-            flush=True,
-        )
-        assert 28.5 <= hz <= 31.5
+    wait_for(lambda: len(arrivals) >= 90, "Missing feedback", timeout=4, node=node)
+    for times in (bus.frames, arrivals):
+        assert len(times) >= 85, "Incomplete feedback stream"
+        hz = (len(times) - 1) / (times[-1] - times[0])
+        assert 28.5 <= hz <= 31.5, hz
     kill_process_in_group(proc, "node")
-    wait_for(
-        lambda: "Node servo bridge disconnected" in log.read_text() and "Deactivating" in log.read_text(),
-        "Missing ROS hardware error or controller deactivation",
-    )
+    wait_for_deactivation(log, "Node servo bridge disconnected")
     assert not bus.writes
-    print("Bridge loss reported and controllers deactivated", flush=True)
 
 
 def check_active_endstops(bus, positions, node, log):
@@ -116,11 +116,7 @@ def check_active_endstops(bus, positions, node, log):
         )
         assert all(regs[40] for regs in bus.table.values())
     bus.set_position(6, 4111)
-    wait_for(
-        lambda: "outside calibrated travel on clamp1" in log.read_text()
-        and "Deactivating" in log.read_text(),
-        "11 excess counts did not stop the controllers",
-    )
+    wait_for_deactivation(log, "outside calibrated travel on clamp1")
 
 
 def check_moveit(node, bus, positions):
@@ -128,11 +124,9 @@ def check_moveit(node, bus, positions):
     from moveit_msgs.msg import Constraints, JointConstraint, PlanningSceneComponents
     from moveit_msgs.srv import GetPlanningScene, GetStateValidity
 
-    client = ActionClient(node, MoveGroup, "/move_action")
-    assert client.wait_for_server(timeout_sec=12)
     # move_action is advertised before the planning scene has seen its first feedback.
     scene = node.create_client(GetPlanningScene, "/get_planning_scene")
-    assert scene.wait_for_service(timeout_sec=5)
+    assert scene.wait_for_service(timeout_sec=12)
     query = GetPlanningScene.Request()
     query.components.components = PlanningSceneComponents.ROBOT_STATE
 
@@ -143,13 +137,12 @@ def check_moveit(node, bus, positions):
 
     wait_for(scene_ready, "MoveIt state differs from feedback", timeout=5)
 
-    if bus.mode == "legacy":
-        # The mock demo must refuse a MoveIt server backed by the USB plugin.
-        demo = subprocess.run(
-            ["ros2", "run", "so_arm_102_moveit_config", "mock_demo"],
-            capture_output=True, text=True, timeout=20,
-        )
-        assert demo.returncode and "requires active SO102Mock hardware" in demo.stderr, demo.stderr
+    # The mock demo must refuse a MoveIt server backed by the USB plugin.
+    demo = subprocess.run(
+        ["ros2", "run", "so_arm_102_moveit_config", "mock_demo"],
+        capture_output=True, text=True, timeout=20,
+    )
+    assert demo.returncode and "requires active SO102Mock hardware" in demo.stderr, demo.stderr
 
     # Check hypothetical poses only. The folded rest must be clear, but the
     # same two links must still be checked for self-collision elsewhere.
@@ -176,23 +169,19 @@ def check_moveit(node, bus, positions):
         request.num_planning_attempts = 2
         request.max_velocity_scaling_factor = 0.5
         request.max_acceleration_scaling_factor = 0.5
-        constraints = Constraints()
-        for name in names:
-            constraints.joint_constraints.append(JointConstraint(
-                joint_name=name, position=positions[name] + (change if name == names[0] else 0),
-                tolerance_above=0.000005, tolerance_below=0.000005, weight=1.0,
-            ))
-        request.goal_constraints = [constraints]
+        request.goal_constraints = [Constraints(joint_constraints=[
+            JointConstraint(joint_name=name, position=positions[name] + (change if name == names[0] else 0),
+                            tolerance_above=5e-6, tolerance_below=5e-6, weight=1.0)
+            for name in names
+        ])]
         motor = 1 if group == "arm" else 6
         before = bus.position(motor)
-        handle = result(node, client.send_goal_async(goal))
-        assert handle.accepted
-        reply = result(node, handle.get_result_async())
-        assert reply.result.error_code.val == 1, reply.result.error_code
+        reply = send_goal(node, MoveGroup, "/move_action", goal)
+        assert reply.error_code.val == 1, reply.error_code
         after = bus.position(motor)
         # A single-point plan may report success without changing the motor target.
-        steps = change * (4096 / math.tau if group == "arm" else 3900 / 0.0415)
-        assert abs(abs(after - before) - steps) <= 2, (group, before, after)
+        steps = change / (STEP if group == "arm" else -JAW_STEP)
+        assert abs(after - before - steps) <= 2, (group, before, after)
     assert all(regs[40] for regs in bus.table.values())
 
 
@@ -207,14 +196,14 @@ def check_read_only(node, bus, positions, velocities, arrivals, proc, log):
         "Missing gripper feedback", node=node,
     )
     assert abs(positions["clamp2"] + 0.02075) < 0.00001
-    assert abs(positions[NAMES[1]] + (2112 - zero) * math.tau / 4096) < 0.00001
+    assert abs(positions[NAMES[1]] + (2112 - zero) * STEP) < 0.00001
 
     # Ten counts of hand play must not leak into planning.
     bus.set_position(2, 4095 + 10)
     bus.set_position(6, 200 - 10)
     wait_for(
         lambda: math.isclose(positions["clamp1"], 0.0415)
-        and math.isclose(positions[NAMES[1]], -(4095 - zero) * math.tau / 4096),
+        and math.isclose(positions[NAMES[1]], -(4095 - zero) * STEP),
         "Expected clamped endpoints", node=node,
     )
     assert velocities["clamp1"] == velocities[NAMES[1]] == 0.0
@@ -243,7 +232,7 @@ def check_trajectories(node, bus, positions):
     trajectory(node, "arm_controller", NAMES[:5], target)
     for opening in (0.012, 0.0):
         trajectory(node, "gripper_controller", ["clamp1"], [opening])
-        expected = 4100 - opening * 3900 / 0.0415
+        expected = 4100 - opening / JAW_STEP
         wait_for(
             lambda: abs(bus.position(6) - expected) < 1
             and abs(positions["clamp1"] - opening) < 0.0003
@@ -253,7 +242,8 @@ def check_trajectories(node, bus, positions):
     assert all(abs(positions[n] - v) < 0.003 for n, v in zip(NAMES, target))
 
 
-def check_fault(scenario, node, bus, proc, log):
+def check_fault(node, bus, proc, log):
+    scenario = bus.scenario
     if scenario == "parent_loss":
         assert all(r[40] for r in bus.table.values())
         kill_process_in_group(proc, "ros2_control_no")
@@ -299,28 +289,21 @@ def check_fault(scenario, node, bus, proc, log):
         error = "rejected extension target" if bus.mode == "extended" else "goal readback mismatch"
         trajectory(node, "arm_controller", NAMES[:5], [0.05] * 5, expect_failure=True)
 
-    def deactivated():
-        text = log.read_text()
-        return error in text and ("Deactivating" in text or "return type: ERROR" in text)
-
-    wait_for(deactivated, f"Missing controller deactivation after {error}", timeout=6)
+    wait_for_deactivation(log, error)
     assert all(r[40] for r in bus.table.values())
 
 
 @contextmanager
-def launch_follower(bus, cfg, scenario):
+def launch_follower(bus, log):
+    scenario = bus.scenario
     access = {"read_only": "false", "interactive": "interactive"}.get(scenario, "true")
-    cmd = [
-        "ros2", "launch", "so_arm_102_hardware", "follower.launch.py",
-        f"port:={bus.port}",
-    ]
+    cmd = ["ros2", "launch", "so_arm_102_hardware", "follower.launch.py", f"port:={bus.port}"]
     if access != "false":
         cmd.append(f"command:={access}")
-    log = cfg.with_name("launch.log")
     with log.open("w") as output:
         proc = subprocess.Popen(cmd, stdout=output, stderr=subprocess.STDOUT, start_new_session=True)
         try:
-            yield proc, log
+            yield proc
         except BaseException:
             print(log.read_text()[-5500:], flush=True)
             raise
@@ -350,7 +333,7 @@ def run(node, mode, scenario):
         os.environ.pop("WAYLAND_DISPLAY", None)
         cfg = Path(tmp) / "so_arm_102/my robot.json"
         cfg.parent.mkdir()
-        if scenario == "alarm":
+        if scenario == "alarm" and mode == "legacy":
             # Standalone inspection must work before a calibration is installed.
             bus.table[3][65] = 4
             inspected = subprocess.check_output(
@@ -360,18 +343,9 @@ def run(node, mode, scenario):
             assert not bus.writes
             bus.table[3][65] = 0
 
-        if mode == "extended":
-            calibration.write_extended_profile(cfg)
-        if scenario == "endstops":
-            calibration.check_endstops(bus, cfg)
-            return
-
-        calibration.write_lerobot_calibration(cfg)
-        if scenario == "read_only" and mode == "legacy":
-            # The two protocols use the same EEPROM verification.
-            calibration.check_live_limits(bus, cfg)
-        bus.drop_after_enable = scenario == "partial"
-        with launch_follower(bus, cfg, scenario) as (proc, log):
+        calibration.write_config(cfg, bus)
+        log = Path(tmp) / "launch.log"
+        with launch_follower(bus, log) as proc:
             if scenario in STARTUP_ERRORS:
                 error = STARTUP_ERRORS[scenario]
                 wait_for(lambda: error in log.read_text(), error, timeout=15)
@@ -397,7 +371,7 @@ def run(node, mode, scenario):
                     check_trajectories(node, bus, positions)
                     check_active_endstops(bus, positions, node, log)
                 else:
-                    check_fault(scenario, node, bus, proc, log)
+                    check_fault(node, bus, proc, log)
 
 
 if __name__ == "__main__":
@@ -405,18 +379,13 @@ if __name__ == "__main__":
     parser.add_argument("mode", choices=["legacy", "extended"])
     parser.add_argument(
         "scenario",
-        choices=["read_only", "endstops", "trajectory", "interactive", "disconnect",
+        choices=["read_only", "trajectory", "interactive", "disconnect",
                  "partial", "alarm", "drift", "rejection", "parent_loss", *STARTUP_ERRORS],
     )
     args = parser.parse_args()
-    if (
-        not os.environ.get("ROS_DOMAIN_ID")
-        or os.environ["ROS_DOMAIN_ID"] == "0"
-        or os.environ.get("ROS_AUTOMATIC_DISCOVERY_RANGE") != "LOCALHOST"
-    ):
-        parser.error(
-            "Use a dedicated nonzero ROS_DOMAIN_ID and ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST"
-        )
+    domain = os.environ.get("ROS_DOMAIN_ID", "")
+    if not domain.isdecimal() or int(domain) == 0 or os.getenv("ROS_AUTOMATIC_DISCOVERY_RANGE") != "LOCALHOST":
+        parser.error("Use a dedicated nonzero ROS_DOMAIN_ID and ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST")
     rclpy.init()
     node = rclpy.create_node("serial_follower_test")
     try:

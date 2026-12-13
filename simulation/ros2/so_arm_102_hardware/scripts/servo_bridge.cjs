@@ -17,15 +17,28 @@ function checkAlarm(id, status) {
   if (status) throw new ServoStatusError(id, status, decodeServoStatus(status));
 }
 
-// Include the calibration registers in the same synchronized read as position.
-const feedbackLayout = RegisterLayout.compileRead(
-  [...calibrationFields, 'torqueEnable', 'targetPosition', 'presentPosition', 'servoStatus'], readOptions);
+// Startup adds health and speed checks to the same six-servo position scan.
+const feedbackFields = [...calibrationFields, 'torqueEnable', 'targetPosition', 'presentPosition', 'servoStatus'];
+const startupFields = [...feedbackFields, 'lock', 'asyncWritePending'];
+const feedbackLayout = RegisterLayout.compileRead(feedbackFields, readOptions);
+const extendedStartup = RegisterLayout.compileRead(startupFields, readOptions);
+const legacyStartup = RegisterLayout.compileRead(
+  [...startupFields, 'motionRateScale', 'minimumVelocity', 'maximumVelocity'], readOptions);
+
+function legacyVelocity(axis, state) {
+  const rate = Math.max(1, state.motionRateScale);
+  const divisor = (state.configurationFlags & 4) ? 1 : rate;
+  const speed = axis.motion.speed_counts_s;
+  requireValue(speed >= Math.max(divisor, state.minimumVelocity * rate) && speed <= state.maximumVelocity * 50,
+               'Speed outside saved legacy limits on ' + axis.name);
+  return Math.floor(speed / divisor);
+}
 
 // The firmware report already includes endstop clearance. Count play once,
 // from the saved limits, even when the preview shows the full measured travel.
 function checkFeedback(axis, count) {
-  const low = Math.max(axis.min, axis.low);
-  const high = Math.min(axis.max, axis.high);
+  const low = Math.max(axis.savedMin, axis.low);
+  const high = Math.min(axis.savedMax, axis.high);
   requireValue(Number.isFinite(count) && count >= low - feedbackToleranceCounts &&
                count <= high + feedbackToleranceCounts,
                `Feedback outside calibrated travel on ${axis.name}: ${count} counts, expected ${low}..${high}`);
@@ -35,8 +48,8 @@ function setCommandLimits(axis, [lower, upper]) {
   // Round inward so the nearest hold remains inside both limits for either sign.
   const x = axis.zero + lower / axis.scale;
   const y = axis.zero + upper / axis.scale;
-  const low = Math.max(axis.min, Math.ceil(Math.min(x, y) - 1e-8));
-  const high = Math.min(axis.max, Math.floor(Math.max(x, y) + 1e-8));
+  const low = Math.max(axis.savedMin, Math.ceil(Math.min(x, y) - 1e-8));
+  const high = Math.min(axis.savedMax, Math.floor(Math.max(x, y) + 1e-8));
   requireValue(Number.isFinite(lower) && Number.isFinite(upper) && lower < upper && low <= high,
                'Invalid URDF travel on ' + axis.name);
   Object.assign(axis, { lower, upper, low, high });
@@ -54,34 +67,6 @@ class Follower {
     requireValue(!this.stopping, "ROS connection closed");
   }
 
-  async check() {
-    const settings = await readAll(this.servo, [...calibrationFields, 'torqueEnable']);
-    verifyCalibration(this.axes, settings);
-    const health = this.writable && await readAll(this.servo, ['lock', 'asyncWritePending', 'servoStatus']);
-    const speeds = this.writable && !this.extended &&
-      await readAll(this.servo, ['motionRateScale', 'minimumVelocity', 'maximumVelocity']);
-    for (const a of this.axes) {
-      const { id, cfg } = a;
-      const s = settings.get(id);
-      if (this.extended) {
-        const caps = await this.servo.arm.capabilities(id, readOptions);
-        requireValue(caps?.major === 9 && caps.minor === 0 && caps.tickMs === 1, 'Expected STS extension v9.0 on ' + a.name);
-      }
-      if (!this.writable) continue;
-      requireValue(s.torqueEnable === 0, 'Disable existing torque before activation');
-      const h = health.get(id);
-      requireValue(h.lock === 1 && !h.asyncWritePending && !h.servoStatus, 'Expected locked EEPROM, no pending writes or alarms');
-      if (!this.extended) {
-        const m = speeds.get(id);
-        const rate = Math.max(1, m.motionRateScale);
-        const divisor = (s.configurationFlags & 4) ? 1 : rate;
-        requireValue(cfg.speed_counts_s >= Math.max(divisor, m.minimumVelocity * rate) &&
-                     cfg.speed_counts_s <= m.maximumVelocity * 50, 'Speed outside saved legacy limits on ' + a.name);
-        a.goalVelocity = Math.floor(cfg.speed_counts_s / divisor);
-      }
-    }
-  }
-
   async confirmAlarm(error) {
     // Diagnostic only. A clean second scan cannot restart a failed trajectory.
     try {
@@ -94,19 +79,27 @@ class Follower {
     throw Error(error.message + ' (clear on recheck)');
   }
 
-  async readFeedback() {
+  async readFeedback({ startup = false } = {}) {
+    if (startup && this.extended) {
+      for (const { id, name } of this.axes) {
+        const caps = await this.servo.arm.capabilities(id, readOptions);
+        requireValue(caps?.major === 9 && caps.minor === 0 && caps.tickMs === 1, 'Expected STS extension v9.0 on ' + name);
+      }
+    }
+    let layout = feedbackLayout;
+    if (startup && this.writable) layout = this.extended ? extendedStartup : legacyStartup;
     // Retry only reads. Never publish partial feedback or replay a write.
     for (let attempt = 1; ; ++attempt) {
       this.packetIssue = null;
       try {
-        return await this.sample(attempt === 1 ? scanOptions : shortReadOptions);
+        return await this.sample(attempt === 1 ? scanOptions : shortReadOptions, layout, startup);
       } catch (error) {
         if (error instanceof ServoStatusError) return this.confirmAlarm(error);
         if (!(error instanceof RequestTimeoutError)) throw error;
         if (this.packetIssue) console.warn('STS serial packet error:', this.packetIssue);
         // Strict SYNC_READ reports missing IDs before checking device alarms.
         for (const packet of error.details.responses?.values() ?? []) {
-          const state = RegisterLayout.decodeRange(feedbackLayout.ranges[0], packet.parameters, {});
+          const state = RegisterLayout.decodeRange(layout.ranges[0], packet.parameters, {});
           const status = packet.error || state.servoStatus;
           if (status) return this.confirmAlarm(new ServoStatusError(packet.id, status, decodeServoStatus(status)));
         }
@@ -117,8 +110,8 @@ class Follower {
     }
   }
 
-  async sample(options = scanOptions) {
-    const data = await readAll(this.servo, feedbackLayout, options);
+  async sample(options = scanOptions, layout = feedbackLayout, startup = false) {
+    const data = await readAll(this.servo, layout, options);
     verifyCalibration(this.axes, data);
     const now = performance.now();
     const elapsed = now - this.sampleTime;
@@ -127,6 +120,11 @@ class Follower {
     for (const a of this.axes) {
       const s = data.get(a.id);
       checkAlarm(a.id, s.servoStatus);
+      if (startup && this.writable) {
+        requireValue(s.torqueEnable === 0, 'Disable existing torque before activation');
+        requireValue(s.lock === 1 && !s.asyncWritePending, 'Expected locked EEPROM and no pending writes');
+        if (!this.extended) a.goalVelocity = legacyVelocity(a, s);
+      }
       if (this.ownsTorque) {
         requireValue(s.torqueEnable === 1 && (this.extended || s.targetPosition === a.lastTarget),
                      'Torque or goal readback mismatch on ' + a.name);
@@ -179,25 +177,17 @@ class Follower {
 
   async activate(limits) {
     requireValue(!this.ownsTorque, 'Already active');
-    await this.check();
-    if (!this.writable) return this.readFeedback();
+    if (!this.writable) return this.readFeedback({ startup: true });
     requireValue(Array.isArray(limits) && limits.length === ids.length, 'Missing URDF limits');
     this.axes.forEach((a, i) => setCommandLimits(a, limits[i]));
-    await this.readFeedback();
+    await this.readFeedback({ startup: true });
     for (const a of this.axes) {
       // v9 captures the raw position itself and refuses arming outside its saved range.
       // Avoid enabling only part of the arm when a rejection is already known.
       if (this.extended)
-        requireValue(a.measured >= a.min && a.measured <= a.max,
+        requireValue(a.measured >= a.savedMin && a.measured <= a.savedMax,
                      'v9 cannot arm outside the saved servo limits on ' + a.name);
       a.lastTarget = integer(a.count, a.low, a.high, a.name + ' hold position');
-    }
-    if (process.env.SO102_VERIFIED_COUNTS) {
-      const pose = JSON.parse(process.env.SO102_VERIFIED_COUNTS);
-      for (const a of this.axes) {
-        requireValue(Number.isInteger(pose[a.name]) && Math.abs(a.measured - pose[a.name]) <= 4,
-                     'Pose changed after preflight on ' + a.name);
-      }
     }
     this.sequence = 0;
     this.session = randomInt(1, 65536);
@@ -205,7 +195,7 @@ class Follower {
     if (this.extended) {
       for (const a of this.axes) {
         this.ensureConnected();
-        await this.servo.arm.configure(a.id, a.cfg.extension, readOptions);
+        await this.servo.arm.configure(a.id, a.motion.extension, readOptions);
         this.ensureConnected();
         await this.servo.arm.select(a.id, true, this.session, readOptions);
       }
@@ -238,14 +228,14 @@ class Follower {
     const ticks = this.axes.map((a, i) => {
       const q = positions[i];
       requireValue(Number.isFinite(q) && q >= a.lower - 1e-8 && q <= a.upper + 1e-8, 'Command outside URDF limits on ' + a.name);
-      const tick = integer(Math.round(a.zero + q / a.scale), a.min, a.max, 'target count on ' + a.name);
+      const tick = integer(Math.round(a.zero + q / a.scale), a.savedMin, a.savedMax, 'target count on ' + a.name);
       return Math.min(a.high, Math.max(a.low, tick));
     });
     if (this.axes.every((a, i) => ticks[i] === a.lastTarget)) return;
     if (this.extended) {
       this.sequence = (this.sequence + 1) & 0xffff;
       await this.servo.arm.setTargets(this.axes.map((a,i) => ({ id: a.id, target: {
-        sequence: this.sequence, positionQ8: ticks[i] * 256, speedLimit: a.cfg.speed_counts_s
+        sequence: this.sequence, positionQ8: ticks[i] * 256, speedLimit: a.motion.speed_counts_s
       } })), this.session, readOptions);
     } else {
       await this.servo.bus.syncWrite(ids.map((id,i) => ({ id, values: { targetPosition: ticks[i] } })));
@@ -287,8 +277,7 @@ async function main() {
       switch (verb) {
         case 'check':
           requireValue(line === 'check ' + digest, 'Calibration file changed during startup');
-          await arm.check();
-          response = { names: axes.map(a => a.name), states: await arm.readFeedback() };
+          response = { names: axes.map(a => a.name), states: await arm.readFeedback({ startup: true }) };
           break;
         case 'activate': response = await arm.activate(JSON.parse(line.slice(verb.length))); break;
         case 'sample': response = await arm.readFeedback(); break;

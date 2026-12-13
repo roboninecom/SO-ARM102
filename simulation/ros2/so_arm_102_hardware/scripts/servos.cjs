@@ -58,20 +58,20 @@ const calibrationFields = ['modelMajor', 'reserved4', 'minAngleLimit', 'maxAngle
   'positionCorrection', 'configurationFlags', 'positionScalingDivisor', 'operationMode'];
 
 function verifyCalibration(axes, data) {
-  for (const { id, name, cfg } of axes) {
+  for (const { id, name, model, offset, reverse, savedMin, savedMax } of axes) {
     const s = data.get(id);
     const mismatch = (key, actual, expected) => {
       if (actual !== expected)
         throw Error('Calibration mismatch on ' + name + ' (ID ' + id + '): ' + key +
                     ' expected ' + expected + ', got ' + actual);
     };
-    mismatch('model_number', modelNumber(s), cfg.model_number);
-    mismatch('homing_offset', s.positionCorrection, cfg.homing_offset);
-    mismatch('encoder_reverse', Boolean(s.configurationFlags & 0x80), cfg.encoder_reverse);
+    mismatch('model_number', modelNumber(s), model);
+    mismatch('homing_offset', s.positionCorrection, offset);
+    mismatch('encoder_reverse', Boolean(s.configurationFlags & 0x80), reverse);
     mismatch('resolution', s.positionScalingDivisor, 1);
     mismatch('operation_mode', s.operationMode, 0);
-    mismatch('min_count', s.minAngleLimit, cfg.min_count);
-    mismatch('max_count', s.maxAngleLimit, cfg.max_count);
+    mismatch('min_count', s.minAngleLimit, savedMin);
+    mismatch('max_count', s.maxAngleLimit, savedMax);
   }
 }
 
@@ -159,17 +159,18 @@ function loadAxes(writable, dir = configDir) {
     const scale = direction * (jaw ? 0.0415 / (high - low) : 2 * Math.PI / 4096);
     const motion = tuning.joints[name];
     requireValue(motion, 'Missing motion settings for ' + name);
-    const cfg = { model_number: model, homing_offset: offset, encoder_reverse: reverse,
-                  min_count: min, max_count: max, speed_counts_s: motion.speed_counts_s,
-                  extension: motion.extension };
     if (writable) {
-      integer(cfg.speed_counts_s, 1, 32767, 'speed_counts_s for ' + name);
+      integer(motion.speed_counts_s, 1, 32767, 'speed_counts_s for ' + name);
       if (extended) {
-        require('sts32xx-servo-driver').ArmCodec.encodeConfig(cfg.extension);
-        requireValue(cfg.speed_counts_s <= cfg.extension.velocityLimit, 'Speed exceeds extension profile');
+        require('sts32xx-servo-driver').ArmCodec.encodeConfig(motion.extension);
+        requireValue(motion.speed_counts_s <= motion.extension.velocityLimit, 'Speed exceeds extension profile');
       }
     }
-    return { id, name, min, max, zero, scale, cfg, low: writable ? min : low, high: writable ? max : high };
+    // Saved EEPROM bounds stay fixed. The active range can be narrowed by the URDF.
+    return {
+      id, name, model, offset, reverse, zero, scale, motion,
+      savedMin: min, savedMax: max, low: writable ? min : low, high: writable ? max : high,
+    };
   });
   return { axes, extended, file, digest: hash.digest('hex') };
 }
