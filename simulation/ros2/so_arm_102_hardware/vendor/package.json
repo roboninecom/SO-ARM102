@@ -4,11 +4,11 @@
   "private": true,
   "license": "Apache-2.0",
   "files": [],
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "dependencies": {
-    "sts32xx-servo-driver": "file:sts32xx-servo-driver-0.1.0.tgz",
-    "xml2js": "0.6.2",
-    "yaml": "2.9.1"
+    "sts32xx-servo-driver": "file:sts32xx-servo-driver-0.1.0.tgz"
   },
   "bundleDependencies": true
 }
