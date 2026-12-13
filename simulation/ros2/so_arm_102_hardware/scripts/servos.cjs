@@ -16,7 +16,7 @@ const motors = [
 ];
 
 const ids = motors.map((_, i) => i + 1);
-const readOptions = { strict: true, rejectOnAlarm: true, timeoutMs: 40, maxGap: 32 };
+const readOptions = { rejectOnAlarm: true, timeoutMs: 40, maxGap: 32 };
 
 function requireValue(ok, message) {
   if (!ok) throw Error(message);
@@ -24,17 +24,23 @@ function requireValue(ok, message) {
 
 // Both serial entry points disable io_uring before Node starts. With Jazzy's
 // Node 18 a pending serial read can otherwise keep the port locked after close.
-async function connect(port, diagnostic = false) {
+async function connect(port, { diagnostic, extended } = {}) {
   const { StsServo } = require('sts32xx-servo-driver');
-  const servo = new StsServo({ serial: { path: port, baudRate: 1000000 } });
+  const servo = new StsServo({ serial: { path: port } });
+  const { alarms } = await servo.connect();
   try {
-    const found = await servo.connect();
     for (const id of ids) {
-      requireValue(found.ids.includes(id), 'No response from servo ' + id);
-      if (found.alarms.has(id)) {
-        const message = 'Servo ' + id + ' alarm: ' + found.alarms.get(id).join(', ');
+      requireValue(servo.bus.has(id), 'No response from servo ' + id);
+      if (alarms.has(id)) {
+        const message = 'Servo ' + id + ' alarm: ' + alarms.get(id).join(', ');
         if (!diagnostic) throw Error(message);
         console.warn(message);
+      }
+      if (extended) {
+        // The driver caches these capabilities for subsequent v9 operations.
+        const caps = await servo.arm.capabilities(id, readOptions);
+        requireValue(caps?.major === 9 && caps.minor === 0 && caps.tickMs === 1,
+                     'Expected STS extension v9.0 with a 1 ms tick on servo ' + id);
       }
     }
     return servo;
@@ -44,7 +50,7 @@ async function connect(port, diagnostic = false) {
   }
 }
 
-// Always request all IDs. Strict collection rejects even a single missing reply.
+// The driver rejects incomplete synchronized reads by default.
 async function readAll(servo, fields, options = readOptions) {
   return (await servo.bus.readMany(ids, fields, options)).values;
 }

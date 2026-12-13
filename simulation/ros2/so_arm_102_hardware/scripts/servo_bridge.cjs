@@ -80,12 +80,6 @@ class Follower {
   }
 
   async readFeedback({ startup = false } = {}) {
-    if (startup && this.extended) {
-      for (const { id, name } of this.axes) {
-        const caps = await this.servo.arm.capabilities(id, readOptions);
-        requireValue(caps?.major === 9 && caps.minor === 0 && caps.tickMs === 1, 'Expected STS extension v9.0 on ' + name);
-      }
-    }
     let layout = feedbackLayout;
     if (startup && this.writable) layout = this.extended ? extendedStartup : legacyStartup;
     // Retry only reads. Never publish partial feedback or replay a write.
@@ -99,7 +93,7 @@ class Follower {
         if (this.packetIssue) console.warn('STS serial packet error:', this.packetIssue);
         // Strict SYNC_READ reports missing IDs before checking device alarms.
         for (const packet of error.details.responses?.values() ?? []) {
-          const state = RegisterLayout.decodeRange(layout.ranges[0], packet.parameters, {});
+          const state = RegisterLayout.decodeRange(layout.ranges[0], packet.parameters);
           const status = packet.error || state.servoStatus;
           if (status) return this.confirmAlarm(new ServoStatusError(packet.id, status, decodeServoStatus(status)));
         }
@@ -177,7 +171,7 @@ class Follower {
 
   async activate(limits) {
     requireValue(!this.ownsTorque, 'Already active');
-    if (!this.writable) return this.readFeedback({ startup: true });
+    if (!this.writable) return this.readFeedback();
     requireValue(Array.isArray(limits) && limits.length === ids.length, 'Missing URDF limits');
     this.axes.forEach((a, i) => setCommandLimits(a, limits[i]));
     await this.readFeedback({ startup: true });
@@ -249,7 +243,7 @@ async function main() {
   requireValue(port && process.argv.length === 4 && ['read-only', 'command'].includes(access), 'Expected PORT read-only|command');
   const writable = access === 'command';
   const { axes, extended, digest } = loadAxes(writable);
-  const servo = await connect(port);
+  const servo = await connect(port, { extended });
   const arm = new Follower(servo, axes, writable, extended);
   const input = createInterface({ input: process.stdin, terminal: false });
   const stop = () => {

@@ -372,6 +372,8 @@ def run(node, mode, scenario):
                     check_active_endstops(bus, positions, node, log)
                 else:
                     check_fault(node, bus, proc, log)
+        if mode == "extended":
+            assert sorted(bus.capability_reads) == list(bus.table), "Expected one capability read per motor"
 
 
 if __name__ == "__main__":

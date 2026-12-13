@@ -25,7 +25,7 @@ async function main(port, access) {
   }
   if (!port || port.startsWith('--') || process.argv.length !== 3) throw Error('usage: inspect PORT');
   const { decodeServoStatus } = require('sts32xx-servo-driver');
-  const servo = await connect(port, true);
+  const servo = await connect(port, { diagnostic: true });
   try {
     const data = await readAll(servo, ['modelMajor', 'reserved4', 'minAngleLimit', 'maxAngleLimit',
                                       'torqueEnable', 'presentPosition', 'servoStatus'],

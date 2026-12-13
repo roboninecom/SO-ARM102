@@ -25,6 +25,7 @@ class ServoBus:
         self.sessions = dict.fromkeys(range(1, 7), 0)
         self.sequences = self.sessions.copy()
         self.frames, self.writes, self.torque_writes = [], [], []
+        self.capability_reads = []
         self.disconnected = self.reject_next = False
         self.delay_tail = self.corrupt_next = self.drop_c1 = False
         self.drop_replies = 0
@@ -101,6 +102,7 @@ class ServoBus:
         if op == ARM_READ:
             selector, length = data
             if selector == 0x90:
+                self.capability_reads.append(motor)
                 version = 8 if self.scenario == "version" and motor == 6 else 9
                 payload = b"ARMC" + bytes((version, 0, 0, 1))
             elif selector == 0xA0:
