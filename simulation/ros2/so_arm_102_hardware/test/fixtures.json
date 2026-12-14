@@ -1,0 +1,62 @@
+{
+  "lerobot": {
+    "shoulder_pan": {"id": 1, "drive_mode": 0, "homing_offset": 0, "range_min": 0, "range_max": 4095},
+    "shoulder_lift": {"id": 2, "drive_mode": 0, "homing_offset": -25, "range_min": 0, "range_max": 4095},
+    "elbow_flex": {"id": 3, "drive_mode": 0, "homing_offset": 0, "range_min": 0, "range_max": 4095},
+    "wrist_flex": {"id": 4, "drive_mode": 0, "homing_offset": 0, "range_min": 0, "range_max": 4095},
+    "wrist_roll": {"id": 5, "drive_mode": 0, "homing_offset": 0, "range_min": 0, "range_max": 4095},
+    "gripper": {"id": 6, "drive_mode": 1, "homing_offset": 0, "range_min": 200, "range_max": 4100}
+  },
+  "firmware": {
+    "format": "sts-arm-calibration",
+    "version": 1,
+    "status": "verified",
+    "stage": "complete",
+    "ids": [1, 2, 3, 4, 5, 6],
+    "appliedIds": {"offsets": [1, 2, 3, 4, 5, 6], "limits": [1, 2, 3, 4, 5, 6]},
+    "joints": {
+      "1": {
+        "referenceCount": 2048,
+        "clearanceCounts": 10,
+        "settings": {"minAngleLimit": 10, "maxAngleLimit": 4085, "positionCorrection": 0},
+        "encoderCalibration": {"positionCorrection": 0, "resolution": 1, "reverse": false},
+        "measuredRange": {"min": 0, "max": 4095}
+      },
+      "2": {
+        "referenceCount": 2048,
+        "clearanceCounts": 10,
+        "settings": {"minAngleLimit": 1053, "maxAngleLimit": 3569, "positionCorrection": -25},
+        "encoderCalibration": {"positionCorrection": -25, "resolution": 1, "reverse": false},
+        "measuredRange": {"min": 1043, "max": 3579}
+      },
+      "3": {
+        "referenceCount": 2048,
+        "clearanceCounts": 10,
+        "settings": {"minAngleLimit": 427, "maxAngleLimit": 2990, "positionCorrection": 0},
+        "encoderCalibration": {"positionCorrection": 0, "resolution": 1, "reverse": false},
+        "measuredRange": {"min": 417, "max": 3000}
+      },
+      "4": {
+        "referenceCount": 2048,
+        "clearanceCounts": 10,
+        "settings": {"minAngleLimit": 860, "maxAngleLimit": 3201, "positionCorrection": 0},
+        "encoderCalibration": {"positionCorrection": 0, "resolution": 1, "reverse": false},
+        "measuredRange": {"min": 850, "max": 3211}
+      },
+      "5": {
+        "referenceCount": 2048,
+        "clearanceCounts": 10,
+        "settings": {"minAngleLimit": 141, "maxAngleLimit": 3925, "positionCorrection": 0},
+        "encoderCalibration": {"positionCorrection": 0, "resolution": 1, "reverse": false},
+        "measuredRange": {"min": 131, "max": 3935}
+      },
+      "6": {
+        "referenceCount": 2048,
+        "clearanceCounts": 10,
+        "settings": {"minAngleLimit": 110, "maxAngleLimit": 3990, "positionCorrection": 0},
+        "encoderCalibration": {"positionCorrection": 0, "resolution": 1, "reverse": false},
+        "measuredRange": {"min": 100, "max": 4000}
+      }
+    }
+  }
+}

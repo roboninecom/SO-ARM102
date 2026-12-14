@@ -1,0 +1,44 @@
+#!/usr/bin/env -S UV_USE_IO_URING=0 node
+'use strict';
+
+const { connect, ids, readOptions, loadAxes, modelNumber, readAll } = require('./servos.cjs');
+
+function jointBounds(axes, powered) {
+  const bounds = {};
+  for (const { name, low, high, zero, scale, motion } of axes) {
+    const a = (low - zero) * scale, b = (high - zero) * scale;
+    const lower = Math.min(a, b), upper = Math.max(a, b);
+    const velocity = powered ? Math.abs(scale) * motion.speed_counts_s : undefined;
+    bounds[name] = { lower, upper, velocity };
+    if (name === 'clamp1') bounds.clamp2 = { lower: -upper, upper: -lower, velocity };
+  }
+  return bounds;
+}
+
+async function main(port, access) {
+  // Launch only needs the saved limits. The bridge owns the serial port.
+  if (port === '--bounds' && process.argv.length === 4 && ['command', 'read-only'].includes(access)) {
+    const powered = access === 'command';
+    const { axes, file, digest } = loadAxes(powered);
+    console.log(JSON.stringify({ file, digest, bounds: jointBounds(axes, powered) }));
+    return;
+  }
+  if (!port || port.startsWith('--') || process.argv.length !== 3) throw Error('usage: inspect PORT');
+  const { decodeServoStatus } = require('sts32xx-servo-driver');
+  const servo = await connect(port, { diagnostic: true });
+  try {
+    const data = await readAll(servo, ['modelMajor', 'reserved4', 'minAngleLimit', 'maxAngleLimit',
+                                      'torqueEnable', 'presentPosition', 'servoStatus'],
+                               { ...readOptions, rejectOnAlarm: false });
+    console.log('id model_number present_count saved_min saved_max torque alarms');
+    for (const id of ids) {
+      const state = data.get(id);
+      const alarms = decodeServoStatus(state.servoStatus).join(',') || state.servoStatus;
+      console.log(id, modelNumber(state), state.presentPosition, state.minAngleLimit, state.maxAngleLimit,
+                  state.torqueEnable, alarms);
+    }
+  } finally {
+    await servo.close();
+  }
+}
+main(...process.argv.slice(2)).catch(error => { console.error(error.message); process.exitCode = 1; });

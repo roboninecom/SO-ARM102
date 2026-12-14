@@ -16,7 +16,7 @@ install(
   DESTINATION share/${PROJECT_NAME}/urdf
 )
 install(
-  DIRECTORY launch rviz
+  DIRECTORY config launch rviz
   DESTINATION share/${PROJECT_NAME}
 )
 

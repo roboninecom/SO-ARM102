@@ -1,0 +1,11 @@
+{
+  "mode": "legacy",
+  "joints": {
+    "base_to_link1": { "speed_counts_s": 1000 },
+    "link1_to_link2": { "speed_counts_s": 1000 },
+    "link2_to_link3": { "speed_counts_s": 1000 },
+    "link3_to_link4": { "speed_counts_s": 1000 },
+    "link4_to_link5": { "speed_counts_s": 1000 },
+    "clamp1": { "speed_counts_s": 1000 }
+  }
+}

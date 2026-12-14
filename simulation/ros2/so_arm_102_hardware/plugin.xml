@@ -1,0 +1,5 @@
+<library path="so_arm_102_hardware">
+  <class name="so_arm_102_hardware/Follower" type="so102::Follower" base_class_type="hardware_interface::SystemInterface">
+    <description>Six-actuator SO-ARM102 USB follower.</description>
+  </class>
+</library>
