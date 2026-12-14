@@ -5,21 +5,21 @@
 
 Le bras saisit par contact un cube de 40 mm de côté et de 20 g, le soulève d’environ 54 mm et le dépose ailleurs sur la table. La démo vérifie la position des deux mors et du cube.
 
-Sous ROS 2 Jazzy, utilisez le même domaine ROS pour les deux commandes Gazebo. Choisissez un domaine distinct de ceux de la démo MoveIt avec matériel simulé et du bras physique. Compilez et lancez la simulation depuis la racine du dépôt.
+Sous ROS 2 Jazzy, compilez et lancez la simulation depuis la racine du dépôt.
 
 ```bash
 source /opt/ros/jazzy/setup.bash
 rosdep install --from-paths simulation/ros2 --ignore-src -r -y
 colcon build --symlink-install --base-paths simulation/ros2 --packages-up-to so_arm_102_gazebo
 source install/setup.bash
-ROS_DOMAIN_ID=63 ros2 launch so_arm_102_gazebo demo.launch.py
+ros2 launch so_arm_102_gazebo demo.launch.py
 ```
 
 Dans un second terminal, exécutez un cycle depuis la racine du dépôt.
 
 ```bash
 source install/setup.bash
-ROS_DOMAIN_ID=63 ros2 run so_arm_102_gazebo pick_place
+ros2 run so_arm_102_gazebo pick_place
 ```
 
 Relancez la simulation pour remettre le cube à sa position initiale. Ajoutez `gui:=false` à la commande de lancement pour désactiver l’interface graphique.

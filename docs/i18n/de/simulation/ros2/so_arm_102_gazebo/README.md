@@ -5,21 +5,21 @@
 
 Der Arm greift einen 40 mm großen und 20 g schweren Würfel durch den Kontakt der Greifbacken, hebt ihn etwa 54 mm an und setzt ihn an einer anderen Stelle auf dem Tisch ab. Die Demo prüft die Position beider Backen und des Würfels.
 
-Verwenden Sie unter ROS 2 Jazzy für beide Gazebo-Befehle dieselbe ROS-Domäne. Wählen Sie eine andere Domäne als für die MoveIt-Mock-Demo und den realen Arm. Bauen und starten Sie die Simulation im Stammverzeichnis des Repositorys.
+Bauen und starten Sie die Simulation unter ROS 2 Jazzy im Stammverzeichnis des Repositorys.
 
 ```bash
 source /opt/ros/jazzy/setup.bash
 rosdep install --from-paths simulation/ros2 --ignore-src -r -y
 colcon build --symlink-install --base-paths simulation/ros2 --packages-up-to so_arm_102_gazebo
 source install/setup.bash
-ROS_DOMAIN_ID=63 ros2 launch so_arm_102_gazebo demo.launch.py
+ros2 launch so_arm_102_gazebo demo.launch.py
 ```
 
 Führen Sie in einem zweiten Terminal im Stammverzeichnis des Repositorys einen Zyklus aus.
 
 ```bash
 source install/setup.bash
-ROS_DOMAIN_ID=63 ros2 run so_arm_102_gazebo pick_place
+ros2 run so_arm_102_gazebo pick_place
 ```
 
 Ein Neustart der Simulation setzt den Würfel zurück. Für den Start ohne grafische Oberfläche hängen Sie `gui:=false` an den Startbefehl an.

@@ -5,21 +5,21 @@
 
 アームは一辺 40 mm、質量 20 g の立方体を爪の接触でつかみ、約 54 mm 持ち上げてテーブル上の別の場所に置きます。デモでは両方の爪の位置と立方体の位置・姿勢を確認します。
 
-ROS 2 Jazzy では、両方の Gazebo コマンドに同じ ROS ドメインを指定します。MoveIt のモックデモや実機とは異なるドメインを選んでください。リポジトリのルートでビルドし、シミュレーションを起動します。
+ROS 2 Jazzy で、リポジトリのルートからシミュレーションをビルドして起動します。
 
 ```bash
 source /opt/ros/jazzy/setup.bash
 rosdep install --from-paths simulation/ros2 --ignore-src -r -y
 colcon build --symlink-install --base-paths simulation/ros2 --packages-up-to so_arm_102_gazebo
 source install/setup.bash
-ROS_DOMAIN_ID=63 ros2 launch so_arm_102_gazebo demo.launch.py
+ros2 launch so_arm_102_gazebo demo.launch.py
 ```
 
 別のターミナルを開き、リポジトリのルートで 1 サイクル実行します。
 
 ```bash
 source install/setup.bash
-ROS_DOMAIN_ID=63 ros2 run so_arm_102_gazebo pick_place
+ros2 run so_arm_102_gazebo pick_place
 ```
 
 シミュレーションを再起動すると立方体が初期位置に戻ります。画面を表示せずに実行するには、起動コマンドの末尾に `gui:=false` を追加します。

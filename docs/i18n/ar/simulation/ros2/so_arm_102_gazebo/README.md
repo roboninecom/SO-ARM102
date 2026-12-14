@@ -5,21 +5,21 @@
 
 تمسك الذراع بمكعب طول ضلعه 40 مم وكتلته 20 غرامًا عن طريق تلامس الفكّين معه، وترفعه نحو 54 مم ثم تضعه في موقع آخر على الطاولة. يتحقق العرض من موضع الفكّين والمكعب.
 
-في ROS 2 Jazzy، استخدم نطاق ROS نفسه لأمرَي Gazebo. اختر نطاقًا مختلفًا عن نطاق عرض MoveIt بالعتاد الوهمي ونطاق الذراع الحقيقية. ابنِ المحاكاة وشغّلها من المجلد الجذر للمستودع.
+في ROS 2 Jazzy، ابنِ المحاكاة وشغّلها من المجلد الجذر للمستودع.
 
 ```bash
 source /opt/ros/jazzy/setup.bash
 rosdep install --from-paths simulation/ros2 --ignore-src -r -y
 colcon build --symlink-install --base-paths simulation/ros2 --packages-up-to so_arm_102_gazebo
 source install/setup.bash
-ROS_DOMAIN_ID=63 ros2 launch so_arm_102_gazebo demo.launch.py
+ros2 launch so_arm_102_gazebo demo.launch.py
 ```
 
 شغّل دورة واحدة من المجلد الجذر للمستودع في نافذة طرفية ثانية.
 
 ```bash
 source install/setup.bash
-ROS_DOMAIN_ID=63 ros2 run so_arm_102_gazebo pick_place
+ros2 run so_arm_102_gazebo pick_place
 ```
 
 أعد تشغيل المحاكاة لإرجاع المكعب إلى موضعه الأصلي. أضف `gui:=false` إلى أمر التشغيل للعمل دون واجهة رسومية.

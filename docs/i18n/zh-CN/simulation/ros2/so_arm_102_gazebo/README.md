@@ -5,21 +5,21 @@
 
 机械臂通过夹爪接触抓住边长 40 mm、质量 20 g 的立方体，将其抬高约 54 mm，再放到桌面上的另一处。演示程序会检查两侧夹爪的位置和立方体的位姿。
 
-在 ROS 2 Jazzy 中，两条 Gazebo 命令应使用同一个 ROS 域。请选择与 MoveIt 模拟硬件演示和实体机械臂不同的域。从仓库根目录构建并启动仿真。
+在 ROS 2 Jazzy 中，从仓库根目录构建并启动仿真。
 
 ```bash
 source /opt/ros/jazzy/setup.bash
 rosdep install --from-paths simulation/ros2 --ignore-src -r -y
 colcon build --symlink-install --base-paths simulation/ros2 --packages-up-to so_arm_102_gazebo
 source install/setup.bash
-ROS_DOMAIN_ID=63 ros2 launch so_arm_102_gazebo demo.launch.py
+ros2 launch so_arm_102_gazebo demo.launch.py
 ```
 
 打开第二个终端，在仓库根目录运行一个抓放周期。
 
 ```bash
 source install/setup.bash
-ROS_DOMAIN_ID=63 ros2 run so_arm_102_gazebo pick_place
+ros2 run so_arm_102_gazebo pick_place
 ```
 
 重新启动仿真可将立方体复位。如需无界面运行，请在启动命令末尾添加 `gui:=false`。
