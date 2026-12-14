@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<robot name="so_arm_102" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:include filename="$(find so_arm_102_description)/urdf/so_arm_102.xacro"/>
+  <xacro:include filename="$(find so_arm_102_description)/config/control_joints.xacro"/>
+
+  <link name="world"/>
+  <joint name="world_to_base" type="fixed">
+    <parent link="world"/>
+    <child link="base_link"/>
+  </joint>
+
+  <ros2_control name="SO102Gazebo" type="system">
+    <hardware><plugin>gz_ros2_control/GazeboSimSystem</plugin></hardware>
+    <xacro:control_joints command="true"/>
+  </ros2_control>
+  <gazebo>
+    <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+      <parameters>$(find so_arm_102_description)/config/ros2_controllers.yaml</parameters>
+      <position_proportional_gain>0.5</position_proportional_gain>
+    </plugin>
+  </gazebo>
+</robot>

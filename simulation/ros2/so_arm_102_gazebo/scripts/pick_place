@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+"""Move the Gazebo cube using the standard arm and gripper trajectory actions."""
+
+from math import dist
+
+import rclpy
+from control_msgs.action import FollowJointTrajectory
+from geometry_msgs.msg import Pose
+from rclpy.action import ActionClient
+from rclpy.duration import Duration
+from rclpy.node import Node
+from rclpy.wait_for_message import wait_for_message
+from sensor_msgs.msg import JointState
+from trajectory_msgs.msg import JointTrajectoryPoint
+
+ARM = ['base_to_link1', 'link1_to_link2', 'link2_to_link3', 'link3_to_link4', 'link4_to_link5']
+# Shoulder, elbow and wrist pitch for a vertical grasp at a radius of 200 mm.
+LOW = [-0.24401, -0.08643, 1.24036]
+HIGH = [-0.30441, 0.38080, 1.64718]
+
+
+def wait(node, future):
+    rclpy.spin_until_future_complete(node, future, timeout_sec=20)
+    if not future.done():
+        raise TimeoutError('Trajectory timed out')
+    return future.result()
+
+
+def move(node, client, joints, positions, seconds):
+    goal = FollowJointTrajectory.Goal()
+    goal.trajectory.joint_names = joints
+    goal.trajectory.points = [JointTrajectoryPoint(
+        positions=positions, velocities=[0.0] * len(joints),
+        time_from_start=Duration(seconds=seconds).to_msg())]
+    handle = wait(node, client.send_goal_async(goal))
+    if not handle.accepted:
+        raise RuntimeError('Trajectory rejected')
+    result = wait(node, handle.get_result_async()).result
+    if result.error_code != result.SUCCESSFUL:
+        raise RuntimeError(result.error_string)
+
+
+def sample(node, msg_type, topic):
+    ok, msg = wait_for_message(msg_type, node, topic, time_to_wait=5)
+    if not ok:
+        raise TimeoutError(f'No feedback on {topic}')
+    return msg
+
+
+def check_cube(node, expected):
+    p = sample(node, Pose, 'model/cube/pose').position
+    node.get_logger().info(f'Cube (mm): {1000 * p.x:.1f}, {1000 * p.y:.1f}, {1000 * p.z:.1f}')
+    if dist((p.x, p.y, p.z), expected) > 0.012:
+        raise RuntimeError('Cube missed the expected position. Restart the simulation.')
+
+
+def run(node):
+    arm = ActionClient(node, FollowJointTrajectory, 'arm_controller/follow_joint_trajectory')
+    gripper = ActionClient(node, FollowJointTrajectory, 'gripper_controller/follow_joint_trajectory')
+    if not arm.wait_for_server(timeout_sec=20) or not gripper.wait_for_server(timeout_sec=20):
+        raise TimeoutError('Start the Gazebo demo first')
+
+    def reach(yaw, pose, seconds=1.0):
+        move(node, arm, ARM, [yaw, *pose, 0.0], seconds)
+
+    def grip(opening, seconds):
+        move(node, gripper, ['clamp1'], [opening], seconds)
+        msg = sample(node, JointState, 'joint_states')
+        joints = dict(zip(msg.name, msg.position))
+        left, right = joints['clamp1'], joints['clamp2']
+        node.get_logger().info(f'Jaws (mm): {1000 * left:.1f}, {1000 * right:.1f}')
+        if abs(left + right) > 0.001 or abs(left - opening) > 0.003:
+            raise RuntimeError('Unexpected jaw positions')
+
+    check_cube(node, (0.200, 0.0, 0.020))
+    reach(0.0, HIGH, 1.5)
+    grip(0.033, 1.8)
+    reach(0.0, LOW)
+    grip(0.019, 0.9)  # Close just past the 20 mm half-width to maintain contact.
+    reach(0.0, HIGH)
+    check_cube(node, (0.200, 0.0, 0.074))
+    reach(0.65, HIGH, 1.3)
+    check_cube(node, (0.158, -0.125, 0.074))
+    reach(0.65, LOW)
+    grip(0.033, 0.9)
+    reach(0.65, HIGH)
+    reach(0.0, [0.0, 0.0, 0.0], 1.5)
+    check_cube(node, (0.158, -0.125, 0.020))
+    node.get_logger().info('Pick and place verified.')
+
+
+if __name__ == '__main__':
+    rclpy.init()
+    node = Node('pick_place')
+    try:
+        run(node)
+    except (RuntimeError, TimeoutError) as error:
+        raise SystemExit(str(error)) from None
+    finally:
+        node.destroy_node()
+        rclpy.try_shutdown()
