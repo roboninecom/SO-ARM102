@@ -69,4 +69,4 @@ colcon test --packages-select so_arm_102_hardware --return-code-on-test-failure
 colcon test-result --verbose
 ```
 
-Tests use six emulated motors on pseudo-terminals and localhost ROS domains 89–108. Both protocols run trajectory and fault tests. The shared MoveIt scenario runs once in legacy mode.
+Tests use six emulated motors on pseudo-terminals. Both protocols run trajectory and fault tests. The shared MoveIt scenario runs once in legacy mode.
