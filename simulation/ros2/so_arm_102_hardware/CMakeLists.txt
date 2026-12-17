@@ -13,12 +13,20 @@ ament_target_dependencies(${PROJECT_NAME} hardware_interface pluginlib rclcpp)
 target_link_libraries(${PROJECT_NAME} nlohmann_json::nlohmann_json)
 pluginlib_export_plugin_description_file(hardware_interface plugin.xml)
 install(TARGETS ${PROJECT_NAME} LIBRARY DESTINATION lib)
-# Keep the native modules and JS entry points together for Node's local lookup.
-set(bundle "${CMAKE_CURRENT_SOURCE_DIR}/vendor/so-arm-102-node-runtime-0.1.0.tgz")
-set(node_modules "${CMAKE_CURRENT_BINARY_DIR}/node/package/node_modules")
-set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${bundle}")
-file(REMOVE_RECURSE "${node_modules}")
-file(ARCHIVE_EXTRACT INPUT "${bundle}" DESTINATION "${CMAKE_CURRENT_BINARY_DIR}/node")
+
+# Keep npm out of the source tree and install node_modules beside the scripts.
+find_program(NPM_EXECUTABLE npm REQUIRED)
+configure_file(package.json package.json COPYONLY)
+configure_file(package-lock.json package-lock.json COPYONLY)
+set(node_modules "${CMAKE_CURRENT_BINARY_DIR}/node_modules")
+add_custom_command(
+  OUTPUT "${node_modules}/.installed"
+  COMMAND "${NPM_EXECUTABLE}" ci --omit=dev --no-audit --no-fund
+  COMMAND "${CMAKE_COMMAND}" -E touch "${node_modules}/.installed"
+  DEPENDS package.json package-lock.json
+  COMMENT "Installing the STS32XX servo driver"
+  VERBATIM)
+add_custom_target(servo_driver ALL DEPENDS "${node_modules}/.installed")
 install(DIRECTORY scripts/ "${node_modules}"
   DESTINATION share/${PROJECT_NAME}/node USE_SOURCE_PERMISSIONS)
 

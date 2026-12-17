@@ -10,6 +10,7 @@
   <depend>pluginlib</depend>
   <depend>rclcpp</depend>
   <build_depend>nlohmann-json-dev</build_depend>
+  <build_depend>npm</build_depend>
   <exec_depend>so_arm_102_description</exec_depend>
   <exec_depend>joint_state_broadcaster</exec_depend>
   <exec_depend>joint_trajectory_controller</exec_depend>

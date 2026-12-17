@@ -57,7 +57,7 @@ path = [
     "simulation/ros2/so_arm_102_hardware/scripts/**",
     "simulation/ros2/so_arm_102_hardware/src/**",
     "simulation/ros2/so_arm_102_hardware/test/**",
-    "simulation/ros2/so_arm_102_hardware/vendor/package*.json",
+    "simulation/ros2/so_arm_102_hardware/package*.json",
 ]
 SPDX-FileCopyrightText = "Copyright (c) 2026 Robonine"
 SPDX-License-Identifier = "Apache-2.0"
@@ -68,10 +68,3 @@ SPDX-License-Identifier = "Apache-2.0"
 path = "models/stl/test/Gripper test plate star holes 6.0-6.3.STL"
 SPDX-FileCopyrightText = "Copyright (c) 2025 Robonine"
 SPDX-License-Identifier = "CERN-OHL-P-2.0"
-
-# The npm bundle preserves each dependency's license and copyright notices.
-[[annotations]]
-path = "simulation/ros2/so_arm_102_hardware/vendor/*.tgz"
-precedence = "override"
-SPDX-FileCopyrightText = "STS32XX-Firmware contributors and bundled npm package authors; see individual licenses in the archive"
-SPDX-License-Identifier = "Apache-2.0 AND MIT"
