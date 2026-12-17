@@ -108,8 +108,8 @@ Use a removable threadlocker compatible with the printed plastic, e.g. [Vibra-Ti
 | M3 × 4 set screw | DIN 913 | 4 | [Amazon](https://www.amazon.com/Generic-Bathroom-Fixtures-Furniture-Project/dp/B0H8DPZJPQ/) | $4.6 / 60 | [Aliexpress](https://www.aliexpress.us/item/3256805653005840.html) | $2.1 / 10 | [Amazon EU](https://www.amazon.fr/-/en/MIETONG-Hex-Socket-Grub-Screws/dp/B0FSKLJR93/) | €6.0 / 20 | $0.3 |
 | M2 hex nut | DIN 934 | 12 | [Amazon](https://www.amazon.com/1-10Pcs-M1-M20-Stainless-Steel-Loose/dp/B0GVMQ3VD5/) | $3.5 / 100 | [Aliexpress](https://www.aliexpress.us/item/3256812621986317.html) | $4.1 / 100 | [Amazon EU](https://www.amazon.fr/-/en/PRORAJE-Stainless-Steel-Hexagonal-Diameter/dp/B0GVC5QKH9/) | €6.0 / 20 | $0.4 |
 | M3 hex nut | DIN 934 | 36 | [Amazon](https://www.amazon.com/FOCMKEAS-Stainless-Hexagon-Fasteners-Hardware/dp/B0CR7WL4D6/) | $3.7 / 50 | [Aliexpress](https://www.aliexpress.us/item/3256812621986317.html) | $4.0 / 100 | [Amazon EU](https://www.amazon.fr/-/en/PRORAJE-Stainless-Steel-Hexagonal-Diameter/dp/B0GVC7PD4Q/) | €6.3 / 50 | $1.4 |
-| M3 × 6 Phillips-head screw | from servo kit | 16 | Included with the servos. | — | — | — | — | — | — |
-| Self-tapping screw 2 × 6 | from servo kit | 20 | Included with the servos. | — | — | — | — | — | — |
+| M3 × 6 Phillips-head screw | from servo kit | 20 | Included with the servos. | — | — | — | — | — | — |
+| Self-tapping screw 2 × 6 | from servo kit | 48 | Included with the servos. | — | — | — | — | — | — |
 | **Total** | | | | | | | | | **$11.2** |
 
 Black fasteners match the look of the renders but are not required.
