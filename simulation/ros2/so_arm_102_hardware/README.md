@@ -1,10 +1,10 @@
 # SO-ARM102 USB follower on ROS 2 Jazzy
 
-Connect all six motors to one USB adapter at 1 Mbaud. Use ROS 2 Jazzy and Node.js 20 or newer. The STS32XX driver and serial bindings are bundled.
+Connect all six motors to one USB adapter at 1 Mbaud. Use ROS 2 Jazzy and Node.js 20 or newer with npm.
 
 ## Setup
 
-From the SO-ARM102 repository root, build the package and create the calibration directory.
+Run these commands from the repository root. The first build needs internet access to install the locked [STS32XX driver](https://www.npmjs.com/package/sts32xx-servo-driver) and its dependencies with `npm ci`.
 
 ```bash
 source /opt/ros/jazzy/setup.bash

@@ -3,12 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "license": "Apache-2.0",
-  "files": [],
   "engines": {
     "node": ">=20"
   },
   "dependencies": {
-    "sts32xx-servo-driver": "file:sts32xx-servo-driver-0.1.0.tgz"
-  },
-  "bundleDependencies": true
+    "sts32xx-servo-driver": "0.1.1"
+  }
 }
