@@ -24,7 +24,7 @@ Printed parts are listed separately in [printing.md](printing.md).
 |---|---:|---:|
 | Servos (12 pcs) | $240.72 | $240.72 |
 | Electronics, camera and power supplies | $50.50 | $50.50 |
-| Bearings, steel guide rods and table clamps | $37.76 | $49.70 |
+| Bearings, steel guide rods and table clamps | $40.0 | $49.70 |
 | Fasteners | $11.24 | $28.60 |
 | **Components subtotal** | **$340.22** | **$368.82** |
 | Printing material: 0.4 kg PET-CF17 + 0.75 kg PETG | $33.75 | $66.0 |
@@ -94,7 +94,8 @@ Totals: 6 × STS3215 7.4V, 2 × STS3215 12V, 2 × STS3235 12V, 2 × STS3250 12V.
 | Aluminium guide tube, alternative | Ø6 × 4 × 125 mm; cut 1 × 300 mm into 2 × 125 mm; deburr | 2 | Alternative to steel gripper guide rods | [Amazon](https://www.amazon.com/dp/B0DRG94GJB/) | $9.99 / 3 pcs | [Aliexpress](https://www.aliexpress.us/item/3256804988048256.html) | $4.05 / 1 pc | [Amazon EU](https://www.amazon.de/dp/B0D266J2NF/) | €14.89 / 3 pcs | $3.33 (alternative) |
 | Carbon tube (Carbon tube, 6mm x 4mm x 125mm), alternative | Ø6 × 4 × 125 mm | 2 | Alternative to steel gripper guide rods | [Amazon](https://www.amazon.com/MECCANIXITY-Carbon-Pultruded-Airplane-Quadcopter/dp/B0CZDCW2NL/) | $5.60 / 2 | [Aliexpress](https://www.aliexpress.us/item/3256812851232051.html) | $5.90 / 2 | [Amazon EU](https://www.amazon.fr/-/en/QUARKZMAN-Carbon-Fiber-Tubes-Aircraft/dp/B0CZQVN7JB/) | €8.10 / 2 | $5.60 (alternative) |
 | C-clamp | 3 inch, 0–75 mm opening | 4 | Two per arm, to fix the base to the table | [Amazon](https://www.amazon.com/Inch-Clamp-Woodworking-Precision-Carpentry/dp/B0FLHZVM7G/) | $10.00 / 2 | [Aliexpress](https://www.aliexpress.us/item/3256813098676278.html) | $9.70 | [Amazon EU](https://www.amazon.fr/Performance-75mm-Adjustable-Stainless-Metalworking/dp/B0GSQL9BCN/) | €17.40 / 2 | $20.00 |
-| **Total** | | | | | | | | | | **$37.76** |
+| Rubber O-ring | 8 × 2 mm | 10 | Six used, one per leader servo, between the servo and its horn. Buy 10 with spare. | [Amazon](https://www.amazon.com/uxcell-Rings-Nitrile-Rubber-Diameter/dp/B07F329SW1/) | $6.0 / 50 | [Aliexpress](https://www.aliexpress.us/item/3256812453064283.html) | $2.3 / 30 | [Amazon EU] | € | $2.3 |
+| **Total** | | | | | | | | | | **$40.0** |
 
 <a id="fasteners"></a>
 ## Fasteners

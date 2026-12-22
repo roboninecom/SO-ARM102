@@ -23,7 +23,7 @@
 |---|---:|---:|
 | सर्वर (12 pcs) | $240.72 | $240.72 |
 | इलेक्ट्रॉनिक्स, कैमरा तथा पावर सप्लाई | $50.50 | $50.50 |
-| बीयरिंग्स, स्टील गाइड रॉड और टेबल क्लैम्प | $37.76 | $49.70 |
+| बीयरिंग्स, स्टील गाइड रॉड और टेबल क्लैम्प | $40.0 | $49.70 |
 | फ़ास्टनर | $11.24 | $28.60 |
 | **पुर्ज़ों का उप-योग** | **$340.22** | **$368.82** |
 | प्रिंटिंग सामग्री: 0.4 kg PET-CF17 + 0.75 kg PETG | $33.75 | $66.0 |
@@ -84,7 +84,8 @@
 | एल्युमिनियम गाइड ट्यूब, विकल्प | Ø6 × 4 × 125 mm; 1 × 300 mm से 2 × 125 mm काटें; बर्र हटाएँ | 2 | स्टील ग्रिपर गाइड रॉड्स के लिए विकल्प | [Amazon](https://www.amazon.com/dp/B0DRG94GJB/) | $9.99 / 3 नग | [Aliexpress](https://www.aliexpress.us/item/3256804988048256.html) | $4.05 / 1 नग | [Amazon EU](https://www.amazon.de/dp/B0D266J2NF/) | €14.89 / 3 नग | $3.33 (विकल्प) |
 | कार्बन ट्यूब (कार्बन ट्यूब, 6mm x 4mm x 125mm), वैकल्पिक | Ø6 × 4 × 125 mm | 2 | स्टील ग्रिपर गाइड रॉड्स के लिए विकल्प | [Amazon](https://www.amazon.com/MECCANIXITY-Carbon-Pultruded-Airplane-Quadcopter/dp/B0CZDCW2NL/) | $5.60 / 2 | [Aliexpress](https://www.aliexpress.us/item/3256812851232051.html) | $5.90 / 2 | [Amazon EU](https://www.amazon.fr/-/en/QUARKZMAN-Carbon-Fiber-Tubes-Aircraft/dp/B0CZQVN7JB/) | €8.10 / 2 | $5.60 (वैकल्पिक) |
 | सी-क्लैंप | 3 इंच, 0 -75 mm खोलना | 4 | प्रत्येक रोबोट हाथ में दो, आधार को टेबल पर ठीक करने के लिये | [Amazon](https://www.amazon.com/Inch-Clamp-Woodworking-Precision-Carpentry/dp/B0FLHZVM7G/) | $10.00 / 2 | [Aliexpress](https://www.aliexpress.us/item/3256813098676278.html) | $9.70 | [Amazon EU](https://www.amazon.fr/Performance-75mm-Adjustable-Stainless-Metalworking/dp/B0GSQL9BCN/) | €17.40 / 2 | $20.00 |
-| **कुल** |  |  |  |  |  |  |  |  |  | **$37.76** |
+| रबर O-रिंग | 8 × 2 mm | 10 | 6 उपयोग होते हैं, प्रत्येक लीडर सर्वो पर एक, सर्वो और उसके हॉर्न के बीच। अतिरिक्त के साथ 10 खरीदें। | [Amazon](https://www.amazon.com/uxcell-Rings-Nitrile-Rubber-Diameter/dp/B07F329SW1/) | $6.0 / 50 | [Aliexpress](https://www.aliexpress.us/item/3256812453064283.html) | $2.3 / 30 | [Amazon EU] | € | $2.3 |
+| **कुल** |  |  |  |  |  |  |  |  |  | **$40.0** |
 
 <a id="fasteners"></a>
 ## फ़ास्टनर

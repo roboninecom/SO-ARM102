@@ -23,7 +23,7 @@
 |---|---:|---:|
 | Сервоприводы (12 pcs) | $240.72 | $240.72 |
 | Электроника, камера и блоки питания | $50.50 | $50.50 |
-| Подшипники, стальные направляющие и струбцины | $37.76 | $49.70 |
+| Подшипники, стальные направляющие и струбцины | $40.0 | $49.70 |
 | Крепёж | $11.24 | $28.60 |
 | **Итого комплектующие** | **$340.22** | **$368.82** |
 | Материал для печати: 0.4 kg PET-CF17 + 0.75 kg PETG | $33.75 | $66.0 |
@@ -84,7 +84,8 @@
 | Алюминиевая направляющая трубка, альтернатива | Ø6 × 4 × 125 mm; из 1 × 300 mm отрезать 2 × 125 mm; снять заусенцы | 2 | Альтернатива стальным направляющим захвата | [Amazon](https://www.amazon.com/dp/B0DRG94GJB/) | $9.99 / 3 шт. | [Aliexpress](https://www.aliexpress.us/item/3256804988048256.html) | $4.05 / 1 шт. | [Amazon EU](https://www.amazon.de/dp/B0D266J2NF/) | €14.89 / 3 шт. | $3.33 (альтернатива) |
 | Карбоновая трубка (6mm x 4mm x 125mm), альтернатива | Ø6 × 4 × 125 mm | 2 | Альтернатива стальным направляющим захвата | [Amazon](https://www.amazon.com/MECCANIXITY-Carbon-Pultruded-Airplane-Quadcopter/dp/B0CZDCW2NL/) | $5.60 / 2 | [Aliexpress](https://www.aliexpress.us/item/3256812851232051.html) | $5.90 / 2 | [Amazon EU](https://www.amazon.fr/-/en/QUARKZMAN-Carbon-Fiber-Tubes-Aircraft/dp/B0CZQVN7JB/) | €8.10 / 2 | $5.60 (альтернатива) |
 | Струбцина | 3 дюйма, раскрытие 0–75 mm | 4 | По две на руку для крепления основания к столу | [Amazon](https://www.amazon.com/Inch-Clamp-Woodworking-Precision-Carpentry/dp/B0FLHZVM7G/) | $10.00 / 2 | [Aliexpress](https://www.aliexpress.us/item/3256813098676278.html) | $9.70 | [Amazon EU](https://www.amazon.fr/Performance-75mm-Adjustable-Stainless-Metalworking/dp/B0GSQL9BCN/) | €17.40 / 2 | $20.00 |
-| **Итого** |  |  |  |  |  |  |  |  |  | **$37.76** |
+| Резиновое кольцо | 8 × 2 mm | 10 | Используются 6, по одному на сервопривод ведущей руки, между сервоприводом и качалкой. Закупается 10 с запасом. | [Amazon](https://www.amazon.com/uxcell-Rings-Nitrile-Rubber-Diameter/dp/B07F329SW1/) | $6.0 / 50 | [Aliexpress](https://www.aliexpress.us/item/3256812453064283.html) | $2.3 / 30 | [Amazon EU] | € | $2.3 |
+| **Итого** |  |  |  |  |  |  |  |  |  | **$40.0** |
 
 <a id="fasteners"></a>
 ## Крепёж

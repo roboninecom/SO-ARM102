@@ -23,7 +23,7 @@ Die Mengenangaben beziehen sich auf einen kompletten Bausatz: einen Roboterarm u
 |---|---:|---:|
 | Servos (12 pcs) | $240.72 | $240.72 |
 | Elektronik, Kamera und Netzteile | $50.50 | $50.50 |
-| Lager, Stahlführungsstäbe und Tischklemmen | $37.76 | $49.70 |
+| Lager, Stahlführungsstäbe und Tischklemmen | $40.0 | $49.70 |
 | Befestigungsmittel | $11.24 | $28.60 |
 | **Zwischensumme Bauteile** | **$340.22** | **$368.82** |
 | Druckmaterial: 0.4 kg PET-CF17 + 0.75 kg PETG | $33.75 | $66.0 |
@@ -84,7 +84,8 @@ Summen: 6 × STS3215 7.4V, 2 × STS3215 12V, 2 × STS3235 12V, 2 × STS3250 12V.
 | Aluminium-Führungsrohr, Alternative | Ø6 × 4 × 125 mm; 1 × 300 mm auf 2 × 125 mm zuschneiden; entgraten | 2 | Alternative zu Greiferführungsstangen aus Stahl | [Amazon](https://www.amazon.com/dp/B0DRG94GJB/) | $9.99 / 3 Stk. | [Aliexpress](https://www.aliexpress.us/item/3256804988048256.html) | $4.05 / 1 Stk. | [Amazon EU](https://www.amazon.de/dp/B0D266J2NF/) | €14.89 / 3 Stk. | $3.33 (Alternative) |
 | Kohlenstoffrohr (Kohlenstoffrohr, 6mm x 4mm x 125mm), alternative | Ø6 × 4 × 125 mm | 2 | Alternative zu Greiferführungsstangen aus Stahl | [Amazon](https://www.amazon.com/MECCANIXITY-Carbon-Pultruded-Airplane-Quadcopter/dp/B0CZDCW2NL/) | $5.60 / 2 | [Aliexpress](https://www.aliexpress.us/item/3256812851232051.html) | $5.90 / 2 | [Amazon EU](https://www.amazon.fr/-/en/QUARKZMAN-Carbon-Fiber-Tubes-Aircraft/dp/B0CZQVN7JB/) | €8.10 / 2 | $5.60 (alternativ) |
 | C-Schraubzwinge | 3 Zoll, 0–75 mm Öffnung | 4 | Zwei pro Roboterarm, um die Basis am Tisch zu befestigen | [Amazon](https://www.amazon.com/Inch-Clamp-Woodworking-Precision-Carpentry/dp/B0FLHZVM7G/) | $10.00 / 2 | [Aliexpress](https://www.aliexpress.us/item/3256813098676278.html) | $9.70 | [Amazon EU](https://www.amazon.fr/Performance-75mm-Adjustable-Stainless-Metalworking/dp/B0GSQL9BCN/) | €17.40 / 2 | $20.00 |
-| **Gesamt** |  |  |  |  |  |  |  |  |  | **$37.76** |
+| Gummi-O-Ring | 8 × 2 mm | 10 | 6 werden verwendet, einer pro Leader-Servo, zwischen Servo und Horn. 10 mit Reserve kaufen. | [Amazon](https://www.amazon.com/uxcell-Rings-Nitrile-Rubber-Diameter/dp/B07F329SW1/) | $6.0 / 50 | [Aliexpress](https://www.aliexpress.us/item/3256812453064283.html) | $2.3 / 30 | [Amazon EU] | € | $2.3 |
+| **Gesamt** |  |  |  |  |  |  |  |  |  | **$40.0** |
 
 <a id="fasteners"></a>
 ## Befestigungsmittel

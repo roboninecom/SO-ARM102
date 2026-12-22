@@ -23,7 +23,7 @@ Les quantités sont pour un kit complet: un bras robotique suivi et un bras robo
 |---|---:|---:|
 | Servos (12 pcs) | $240.72 | $240.72 |
 | Électronique, caméra et alimentations électriques | $50.50 | $50.50 |
-| Roulements, tiges de guidage en acier et pinces de table | $37.76 | $49.70 |
+| Roulements, tiges de guidage en acier et pinces de table | $40.0 | $49.70 |
 | Fixations | $11.24 | $28.60 |
 | **Sous-total des composants** | **$340.22** | **$368.82** |
 | Matériel d &apos; impression: 0.4 kg PET-CF17 + 0.75 kg PETG | $33.75 | $66.0 |
@@ -84,7 +84,8 @@ Total: 6 × STS3215 7.4V, 2 × STS3215 12V, 2 × STS3235 12V, 2 × STS3250 12V. 
 | Tube de guidage en aluminium, alternative | Ø6 × 4 × 125 mm; couper 1 × 300 mm en 2 × 125 mm ; ébavurer | 2 | Alternative aux tiges de guidage en acier | [Amazon](https://www.amazon.com/dp/B0DRG94GJB/) | $9.99 / 3 pcs | [Aliexpress](https://www.aliexpress.us/item/3256804988048256.html) | $4.05 / 1 pc | [Amazon EU](https://www.amazon.de/dp/B0D266J2NF/) | €14.89 / 3 pcs | $3.33 (alternative) |
 | Tube en carbone (Tube en carbone, 6mm x 4mm x 125mm), alternative | Ø6 × 4 × 125 mm | 2 | Alternative aux tiges de guidage en acier | [Amazon](https://www.amazon.com/MECCANIXITY-Carbon-Pultruded-Airplane-Quadcopter/dp/B0CZDCW2NL/) | $5.60 / 2 | [Aliexpress](https://www.aliexpress.us/item/3256812851232051.html) | $5.90 / 2 | [Amazon EU](https://www.amazon.fr/-/en/QUARKZMAN-Carbon-Fiber-Tubes-Aircraft/dp/B0CZQVN7JB/) | €8.10 / 2 | $5.60 (alternative) |
 | Serre-joint en C | 3 pouces, ouverture 0-75 mm | 4 | Deux par bras de robot, pour fixer la base à la table | [Amazon](https://www.amazon.com/Inch-Clamp-Woodworking-Precision-Carpentry/dp/B0FLHZVM7G/) | $10.00 / 2 | [Aliexpress](https://www.aliexpress.us/item/3256813098676278.html) | $9.70 | [Amazon EU](https://www.amazon.fr/Performance-75mm-Adjustable-Stainless-Metalworking/dp/B0GSQL9BCN/) | €17.40 / 2 | $20.00 |
-| **Total** |  |  |  |  |  |  |  |  |  | **$37.76** |
+| Joint torique en caoutchouc | 8 × 2 mm | 10 | 6 sont utilisés, un par servomoteur du leader, entre le servomoteur et son palonnier. Acheter 10 avec une réserve. | [Amazon](https://www.amazon.com/uxcell-Rings-Nitrile-Rubber-Diameter/dp/B07F329SW1/) | $6.0 / 50 | [Aliexpress](https://www.aliexpress.us/item/3256812453064283.html) | $2.3 / 30 | [Amazon EU] | € | $2.3 |
+| **Total** |  |  |  |  |  |  |  |  |  | **$40.0** |
 
 <a id="fasteners"></a>
 ## Fixations

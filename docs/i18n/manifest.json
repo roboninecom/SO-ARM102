@@ -19,52 +19,52 @@
       "translations": {
         "en": {
           "path": "docs/i18n/en/README.md",
-          "source_sha256": "c3875fbaba300fb3cb42413bfe459d14771b1f92f850acd7d9910dcf6265571a",
+          "source_sha256": "998c67df4c858f75f87f1e22104e14fc773caf280f6d74bb3d14f3c071945486",
           "review": "source-copy"
         },
         "ru": {
           "path": "docs/i18n/ru/README.md",
-          "source_sha256": "c3875fbaba300fb3cb42413bfe459d14771b1f92f850acd7d9910dcf6265571a",
+          "source_sha256": "998c67df4c858f75f87f1e22104e14fc773caf280f6d74bb3d14f3c071945486",
           "review": "structural-checks-only"
         },
         "es": {
           "path": "docs/i18n/es/README.md",
-          "source_sha256": "c3875fbaba300fb3cb42413bfe459d14771b1f92f850acd7d9910dcf6265571a",
+          "source_sha256": "998c67df4c858f75f87f1e22104e14fc773caf280f6d74bb3d14f3c071945486",
           "review": "structural-checks-only"
         },
         "fr": {
           "path": "docs/i18n/fr/README.md",
-          "source_sha256": "c3875fbaba300fb3cb42413bfe459d14771b1f92f850acd7d9910dcf6265571a",
+          "source_sha256": "998c67df4c858f75f87f1e22104e14fc773caf280f6d74bb3d14f3c071945486",
           "review": "structural-checks-only"
         },
         "de": {
           "path": "docs/i18n/de/README.md",
-          "source_sha256": "c3875fbaba300fb3cb42413bfe459d14771b1f92f850acd7d9910dcf6265571a",
+          "source_sha256": "998c67df4c858f75f87f1e22104e14fc773caf280f6d74bb3d14f3c071945486",
           "review": "structural-checks-only"
         },
         "pt-BR": {
           "path": "docs/i18n/pt-BR/README.md",
-          "source_sha256": "c3875fbaba300fb3cb42413bfe459d14771b1f92f850acd7d9910dcf6265571a",
+          "source_sha256": "998c67df4c858f75f87f1e22104e14fc773caf280f6d74bb3d14f3c071945486",
           "review": "structural-checks-only"
         },
         "zh-CN": {
           "path": "docs/i18n/zh-CN/README.md",
-          "source_sha256": "c3875fbaba300fb3cb42413bfe459d14771b1f92f850acd7d9910dcf6265571a",
+          "source_sha256": "998c67df4c858f75f87f1e22104e14fc773caf280f6d74bb3d14f3c071945486",
           "review": "structural-checks-only"
         },
         "ja": {
           "path": "docs/i18n/ja/README.md",
-          "source_sha256": "c3875fbaba300fb3cb42413bfe459d14771b1f92f850acd7d9910dcf6265571a",
+          "source_sha256": "998c67df4c858f75f87f1e22104e14fc773caf280f6d74bb3d14f3c071945486",
           "review": "structural-checks-only"
         },
         "hi": {
           "path": "docs/i18n/hi/README.md",
-          "source_sha256": "c3875fbaba300fb3cb42413bfe459d14771b1f92f850acd7d9910dcf6265571a",
+          "source_sha256": "998c67df4c858f75f87f1e22104e14fc773caf280f6d74bb3d14f3c071945486",
           "review": "structural-checks-only"
         },
         "ar": {
           "path": "docs/i18n/ar/README.md",
-          "source_sha256": "c3875fbaba300fb3cb42413bfe459d14771b1f92f850acd7d9910dcf6265571a",
+          "source_sha256": "998c67df4c858f75f87f1e22104e14fc773caf280f6d74bb3d14f3c071945486",
           "review": "structural-checks-only"
         }
       }
@@ -74,52 +74,52 @@
       "translations": {
         "en": {
           "path": "docs/i18n/en/docs/bom.md",
-          "source_sha256": "3eba243cbfd1dc5fa6e642d9081a8aa95a328521f3762256bff378c99d17a7f3",
+          "source_sha256": "35012f9895ab0e9b7b82a6a109b6ac8363012d018e9073e774cc322449065788",
           "review": "source-copy"
         },
         "ru": {
           "path": "docs/i18n/ru/docs/bom.md",
-          "source_sha256": "3eba243cbfd1dc5fa6e642d9081a8aa95a328521f3762256bff378c99d17a7f3",
+          "source_sha256": "35012f9895ab0e9b7b82a6a109b6ac8363012d018e9073e774cc322449065788",
           "review": "structural-checks-only"
         },
         "es": {
           "path": "docs/i18n/es/docs/bom.md",
-          "source_sha256": "3eba243cbfd1dc5fa6e642d9081a8aa95a328521f3762256bff378c99d17a7f3",
+          "source_sha256": "35012f9895ab0e9b7b82a6a109b6ac8363012d018e9073e774cc322449065788",
           "review": "structural-checks-only"
         },
         "fr": {
           "path": "docs/i18n/fr/docs/bom.md",
-          "source_sha256": "3eba243cbfd1dc5fa6e642d9081a8aa95a328521f3762256bff378c99d17a7f3",
+          "source_sha256": "35012f9895ab0e9b7b82a6a109b6ac8363012d018e9073e774cc322449065788",
           "review": "structural-checks-only"
         },
         "de": {
           "path": "docs/i18n/de/docs/bom.md",
-          "source_sha256": "3eba243cbfd1dc5fa6e642d9081a8aa95a328521f3762256bff378c99d17a7f3",
+          "source_sha256": "35012f9895ab0e9b7b82a6a109b6ac8363012d018e9073e774cc322449065788",
           "review": "structural-checks-only"
         },
         "pt-BR": {
           "path": "docs/i18n/pt-BR/docs/bom.md",
-          "source_sha256": "3eba243cbfd1dc5fa6e642d9081a8aa95a328521f3762256bff378c99d17a7f3",
+          "source_sha256": "35012f9895ab0e9b7b82a6a109b6ac8363012d018e9073e774cc322449065788",
           "review": "structural-checks-only"
         },
         "zh-CN": {
           "path": "docs/i18n/zh-CN/docs/bom.md",
-          "source_sha256": "3eba243cbfd1dc5fa6e642d9081a8aa95a328521f3762256bff378c99d17a7f3",
+          "source_sha256": "35012f9895ab0e9b7b82a6a109b6ac8363012d018e9073e774cc322449065788",
           "review": "structural-checks-only"
         },
         "ja": {
           "path": "docs/i18n/ja/docs/bom.md",
-          "source_sha256": "3eba243cbfd1dc5fa6e642d9081a8aa95a328521f3762256bff378c99d17a7f3",
+          "source_sha256": "35012f9895ab0e9b7b82a6a109b6ac8363012d018e9073e774cc322449065788",
           "review": "structural-checks-only"
         },
         "hi": {
           "path": "docs/i18n/hi/docs/bom.md",
-          "source_sha256": "3eba243cbfd1dc5fa6e642d9081a8aa95a328521f3762256bff378c99d17a7f3",
+          "source_sha256": "35012f9895ab0e9b7b82a6a109b6ac8363012d018e9073e774cc322449065788",
           "review": "structural-checks-only"
         },
         "ar": {
           "path": "docs/i18n/ar/docs/bom.md",
-          "source_sha256": "3eba243cbfd1dc5fa6e642d9081a8aa95a328521f3762256bff378c99d17a7f3",
+          "source_sha256": "35012f9895ab0e9b7b82a6a109b6ac8363012d018e9073e774cc322449065788",
           "review": "structural-checks-only"
         }
       }
@@ -184,52 +184,52 @@
       "translations": {
         "en": {
           "path": "docs/i18n/en/docs/assembly-guide.md",
-          "source_sha256": "508c0253fc84c9bfae490a4d32b239307e727adc3dec9b6f7d57e031517e35e3",
+          "source_sha256": "8eba4901f1d08c3c1e4faf7e4873fed67ddf8d2bcb05da49893fab9568c65d94",
           "review": "source-copy"
         },
         "ru": {
           "path": "docs/i18n/ru/docs/assembly-guide.md",
-          "source_sha256": "508c0253fc84c9bfae490a4d32b239307e727adc3dec9b6f7d57e031517e35e3",
+          "source_sha256": "8eba4901f1d08c3c1e4faf7e4873fed67ddf8d2bcb05da49893fab9568c65d94",
           "review": "structural-checks-only"
         },
         "es": {
           "path": "docs/i18n/es/docs/assembly-guide.md",
-          "source_sha256": "508c0253fc84c9bfae490a4d32b239307e727adc3dec9b6f7d57e031517e35e3",
+          "source_sha256": "8eba4901f1d08c3c1e4faf7e4873fed67ddf8d2bcb05da49893fab9568c65d94",
           "review": "structural-checks-only"
         },
         "fr": {
           "path": "docs/i18n/fr/docs/assembly-guide.md",
-          "source_sha256": "508c0253fc84c9bfae490a4d32b239307e727adc3dec9b6f7d57e031517e35e3",
+          "source_sha256": "8eba4901f1d08c3c1e4faf7e4873fed67ddf8d2bcb05da49893fab9568c65d94",
           "review": "structural-checks-only"
         },
         "de": {
           "path": "docs/i18n/de/docs/assembly-guide.md",
-          "source_sha256": "508c0253fc84c9bfae490a4d32b239307e727adc3dec9b6f7d57e031517e35e3",
+          "source_sha256": "8eba4901f1d08c3c1e4faf7e4873fed67ddf8d2bcb05da49893fab9568c65d94",
           "review": "structural-checks-only"
         },
         "pt-BR": {
           "path": "docs/i18n/pt-BR/docs/assembly-guide.md",
-          "source_sha256": "508c0253fc84c9bfae490a4d32b239307e727adc3dec9b6f7d57e031517e35e3",
+          "source_sha256": "8eba4901f1d08c3c1e4faf7e4873fed67ddf8d2bcb05da49893fab9568c65d94",
           "review": "structural-checks-only"
         },
         "zh-CN": {
           "path": "docs/i18n/zh-CN/docs/assembly-guide.md",
-          "source_sha256": "508c0253fc84c9bfae490a4d32b239307e727adc3dec9b6f7d57e031517e35e3",
+          "source_sha256": "8eba4901f1d08c3c1e4faf7e4873fed67ddf8d2bcb05da49893fab9568c65d94",
           "review": "structural-checks-only"
         },
         "ja": {
           "path": "docs/i18n/ja/docs/assembly-guide.md",
-          "source_sha256": "508c0253fc84c9bfae490a4d32b239307e727adc3dec9b6f7d57e031517e35e3",
+          "source_sha256": "8eba4901f1d08c3c1e4faf7e4873fed67ddf8d2bcb05da49893fab9568c65d94",
           "review": "structural-checks-only"
         },
         "hi": {
           "path": "docs/i18n/hi/docs/assembly-guide.md",
-          "source_sha256": "508c0253fc84c9bfae490a4d32b239307e727adc3dec9b6f7d57e031517e35e3",
+          "source_sha256": "8eba4901f1d08c3c1e4faf7e4873fed67ddf8d2bcb05da49893fab9568c65d94",
           "review": "structural-checks-only"
         },
         "ar": {
           "path": "docs/i18n/ar/docs/assembly-guide.md",
-          "source_sha256": "508c0253fc84c9bfae490a4d32b239307e727adc3dec9b6f7d57e031517e35e3",
+          "source_sha256": "8eba4901f1d08c3c1e4faf7e4873fed67ddf8d2bcb05da49893fab9568c65d94",
           "review": "structural-checks-only"
         }
       }
