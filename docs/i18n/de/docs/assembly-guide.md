@@ -12,13 +12,13 @@
 <a id="assembly-guide"></a>
 # Montageanleitung
 
-Diese Anleitung folgt der gedruckten Broschüre [SO-ARM102_assembly_A5_v0.9.pdf](../../../SO-ARM102_assembly_A5_v0.9.pdf) Seite für Seite und druckt die Broschüre auf A5 Querformat aus, wenn Sie Papier bevorzugen.
+Diese Anleitung folgt der gedruckten Broschüre [SO-ARM102_assembly_A5_v0.11.pdf](../../../SO-ARM102_assembly_A5_v0.11.pdf) Seite für Seite und druckt die Broschüre auf A5 Querformat aus, wenn Sie Papier bevorzugen.
 Der Folgearm hat ein eigenes Heft, [SO-ARM102_Follower_assembly_A5_v0.1.pdf](../../../SO-ARM102_Follower_assembly_A5_v0.1.pdf).
 
 Vor dem Beginn:
 
 - Drucken Sie alle Teile aus [printing.md](printing.md) und sammeln Sie die Hardware aus [bom.md](bom.md).
-- Sie benötigen die Hex-Schlüssel 1.5 mm (M2) und 2 mm (M3).
+- Sie benötigen Sechskantschlüssel 1.5 mm (M2) und 2 mm (M3) sowie einen Phillips-PH1-Schraubendreher für die Hornschrauben.
 - Lesen Sie zwei Schritte voraus, bevor Sie etwas festziehen. Zwei Stellen in der aktuellen Reihenfolge sind umständlich, siehe [Bekannte Probleme](../README.md#-known-issues).
 
 > ⚠️ **Der Leader-Arm wird mit 5 V betrieben, der Follower-Arm mit 12 V.** Halten Sie die Netzteile getrennt.
@@ -33,16 +33,16 @@ Verwenden Sie eine lösbare, mit dem gedruckten Kunststoff verträgliche Schraub
 <a id="reading-the-illustrations"></a>
 ### Lesen der Illustrationen
 
-Beigefarbene Markierungen kennzeichnen neue Teile, graue Teile sind bereits montiert. Das Teil-Thumbnail und die Menge zeigen, was hinzugefügt werden muss. Der nummerierte Kreis ist der Montageschritt, die Punkte zeigen den Fortschritt. Teilenummern, Verbindungsgrößen und Servomotor-IDs sind in allen Sprachen gleich.
+Gelb markiert ein neues Teil, hellgrau ein bereits montiertes Teil. Die Miniatur und die Menge zeigen, was hinzugefügt wird. Der nummerierte Kreis ist der Montageschritt, die Punkte zeigen den Fortschritt. Teilenummern, Befestigungsgrößen und Servo-IDs sind in allen Sprachen gleich.
 
 <a id="assembly-sequence"></a>
 ### Montagereihenfolge
 
-1. Montieren Sie die Hörner auf den Servomotoren.
-2. Bauen Sie den Roboterarmkörper **zweimal**, einmal für den Nachfolgerroboterarm und einmal für den Anführerroboterarm (Schritte 1–13). In den Schritten 12–13 wird an jedem Arm ein Bus Servo Adapter montiert.
+1. Montieren Sie die Hörner auf den Servos. Setzen Sie am Leader einen O-Ring zwischen Servo und Horn.
+2. Bauen Sie den Folgearm (Schritte 1–14). Schritt 14 montiert den Kamerahalter. Die Schritte 12–13 montieren den Bus Servo Adapter.
 3. Bauen Sie den Parallelgreifer (Greiferschritte 1–6).
-4. Vervollständigen Sie den Follower: Kamerahalter, Greifer und Kamera (Follower-Schritte 1–3).
-5. Vervollständigen Sie den Leader: Griff und Abzug (Leader-Schritte 1–2).
+4. Schließen Sie den Folgearm ab: montieren Sie den Greifer, dann die Kamera (Folgearm-Schritte 15–16).
+5. Bauen Sie den Leader-Arm (Schritte 1–13), dann Griff und Abzug (Leader-Schritte 14–15).
 
 <a id="servo-ids"></a>
 ## Servo-IDs
@@ -57,23 +57,23 @@ Stellen Sie die ID jedes Servomotors ein, bevor er in den Roboterarm gelangt. To
 | 2 | Schulterhub | STS3250 | STS3215 |
 | 3 | Ellbogenbeugung | STS3250 | STS3215 |
 | 4 | Handgelenkbeugung | STS3235 | STS3215 |
-| 5 | Handgelenkrotation | STS3215 | STS3215 |
-| 6 | Greifer / Abzug | STS3215 | STS3215 |
+| 5 | Handgelenkrotation | STS3215-C049 | STS3215-C066 |
+| 6 | Greifer / Abzug | STS3215-C049 | STS3215-C066 |
 
 <a id="0-servo-horns"></a>
 ## 0. Servohörner
 
-Alle Servos des Leaders sind STS3215. Beim Follower sind ID 1 und ID 4 STS3235 sowie ID 2 und ID 3 STS3250.
+Die Leader-Servos sind STS3215-C066. Beim Folgearm sind ID 1 und ID 4 STS3235, ID 2 und ID 3 STS3250, und ID 5 und ID 6 STS3215-C049.
 
 Befestigen Sie ein Servohorn mit einer M3 × 6 Schraube aus dem Servopaket am Servo ID 1. Die Servos ID 2, 3 und 4 erhalten auf beiden Seiten ein Horn. Die Hornschrauben liegen den Servos bei. In einem Schritt mit „servo kit“ gekennzeichnete Schrauben stammen aus dem Servopaket, nicht aus dem separaten Schraubenbeutel.
 
-Wenn Sie O-Ringe an den Roboterarm des Leiters anbringen, setzen Sie sie jetzt zwischen Servomotor und Horn ein, da eine falsche Reihenfolge dazu führen kann, dass der Ring zwischen Servomotorgehäuse und Horn verklemmt.
+Setzen Sie am Leader jetzt einen O-Ring zwischen Servo und Horn bei ID 1, ID 2, ID 3 und ID 4. ID 5 und ID 6 erhalten ihre O-Ringe in den Leader-Schritten 9 und 15. Eine falsche Reihenfolge kann den Ring zwischen Servogehäuse und Horn einklemmen.
 
 <a id="111-arm-body-follower-and-leader"></a>
 <a id="113-arm-body-follower-and-leader"></a>
 ## 1–13. Armkörper, Roboterarm und Leiterroboterarm
 
-Wiederholen Sie diese Schritte für beide Roboterarme. Die Namen der Druckteile entsprechen [printing.md](printing.md).
+Bauen Sie zuerst den Folgearm und wiederholen Sie diese Schritte dann für den Leader. Die Namen der Druckteile entsprechen [printing.md](printing.md). Beim Leader verwendet Schritt 9 STS3215-C066 und einen O-Ring.
 
 | Schritt | Teile | Befestigungsmittel |
 |:-:|---|---|
@@ -81,11 +81,11 @@ Wiederholen Sie diese Schritte für beide Roboterarme. Die Namen der Druckteile 
 | 2 | — | 3 × M3×16, 3 × M3 Mutter |
 | 3 | Servo ID 1 | 4 × M2×6 |
 | 4 | SO102.02.020 Grundring, Lager 6812, SO102.02.050 Unterer Ring, SO102.02.010 Basis | 6 × M3×16, 6 × M3 Mutter |
-| 5 | SO102.02.030 Unterlegscheibe | 4 × M3×10, 6 × M3×16 |
-| 6 | Servos ID 2 und ID 3, 2 × SO102.02.070 Roboterarm unten, 2 kurze Kabel, 1 langes Kabel | 16 × M2×6 |
+| 5 | SO102.02.030 Unterlegscheibe | 4 × M3×10, 6 × M3×16, 6 × M3-Mutter |
+| 6 | Servos ID 2 und ID 3, SO102.02.070 Unterarm links, SO102.02.070-01 Unterarm rechts, 2 kurze Kabel, 1 langes Kabel | 16 × M2×6 |
 | 7 | Servo ID 4, SO102.02.080-01 Roboterarm oben rechts, 1 kurze Leitung | 4 × M2×6 |
 | 8 | SO102.02.080 Oberarm links | 4 × M2×6, 8 × M3×10 |
-| 9 | Servo ID 5 (STS3215), SO102.02.090 Handgelenkhalter, Servohorn | 1 × M3×6 (aus dem Servopaket), 4 × 2×6 (aus dem Servopaket) |
+| 9 | Servo ID 5, SO102.02.090 Handgelenkhalter, Servohorn. Der Leader erhält außerdem einen O-Ring | 1 × M3×6 (aus dem Servopaket), 4 × 2×6 (aus dem Servopaket) |
 | 10 | 1 Kurzes Kabel | 8 × M3×10 |
 | 11 | — | 8 × M3×10 |
 | 12 | SO102.02.101 Platinenhalter, Bus Servo Adapter | 4 × M2-Mutter, 4 × M2×8 |
@@ -100,6 +100,17 @@ Wiederholen Sie diese Schritte für beide Roboterarme. Die Namen der Druckteile 
 | ![Schritt 13](../../../../assets/images/assembly/steps/shared-13.jpg) | | |
 
 Prüfen Sie, ob jedes Servomotorkabel die nächste Verbindung mit etwas Spiel erreicht, bevor Sie die Verbindung schließen.
+
+<a id="14-camera-holder-follower-only"></a>
+## 14. Kamerahalter, nur Folgearm
+
+| Schritt | Teile | Befestigungsmittel |
+|:-:|---|---|
+| 14 | RB9.01.062.075 Kamerahalter | 5 × M3×10 |
+
+| |
+|:-:|
+| ![Schritt 14 des Folgarms](../../../../assets/images/assembly/steps/follower-01.jpg) |
 
 <a id="gripper-16-follower-only"></a>
 ## Greifer 1–6, nur Roboterarm
@@ -122,32 +133,30 @@ Ziehen Sie die Gewindestifte von der Seite des Servohorns in Richtung Zahnrad fe
 | ![Gripper 1](../../../../assets/images/assembly/steps/gripper-01.jpg) | ![Gripper 2](../../../../assets/images/assembly/steps/gripper-02.jpg) | ![Gripper 3](../../../../assets/images/assembly/steps/gripper-03.jpg) |
 | ![Gripper 4](../../../../assets/images/assembly/steps/gripper-04.jpg) | ![Gripper 5](../../../../assets/images/assembly/steps/gripper-05.jpg) | ![Gripper 6](../../../../assets/images/assembly/steps/gripper-06.jpg) |
 
-<a id="follower-15"></a>
-<a id="follower-13"></a>
-## Roboterarm mit Nachfolger 1–3
+<a id="follower-1516"></a>
+## Folgearm 15–16
 
 | Schritt | Teile | Befestigungsmittel |
 |:-:|---|---|
-| 1 | RB9.01.062.075 Kamerahalter | 5 × M3×10 |
-| 2 | Greifermontage am Handgelenk | 4 × 2×6 (aus dem Servopaket) |
-| 3 | RB9.01.062.090 Kamera-Abstandshalter, USB-Kamera, SO102.02.130 Kabelclip | 4 × M2×8, 4 × M2 Mutter |
+| 15 | Greiferbaugruppe auf das Handgelenk setzen | 4 × 2×6 (aus dem Servopaket) |
+| 16 | RB9.01.062.090 Kameraabstandhalter, USB-Kamera, SO102.02.130 Kabelclip | 4 × M2×8, 4 × M2 Mutter |
 
-| | | |
-|:-:|:-:|:-:|
-| ![Nachfolger Roboterarm 1](../../../../assets/images/assembly/steps/follower-01.jpg) | ![Nachfolger Roboterarm 2](../../../../assets/images/assembly/steps/follower-02.jpg) | ![Nachfolger Roboterarm 3](../../../../assets/images/assembly/steps/follower-03.jpg) |
+| | |
+|:-:|:-:|
+| ![Folgearm 15](../../../../assets/images/assembly/steps/follower-02.jpg) | ![Folgearm 16](../../../../assets/images/assembly/steps/follower-03.jpg) |
 
-<a id="leader-14"></a>
-<a id="leader-12"></a>
-## Leader Roboterarm 1–2
+<a id="leader-1415"></a>
+## Leader 14–15
 
 | Schritt | Teile | Befestigungsmittel |
 |:-:|---|---|
-| 1 | SO102 Handgriff, SO102 Handgelenkdrehung, SO102.02.130 Kabelclip, SO102 Unterlegscheibe | 4 × M3×6 (aus dem Servopaket), 1 × 2×6 (aus dem Servopaket), 1 × M3×10 |
-| 2 | SO102 Trigger, Servomotor ID 6 | 4 × M3×6 (aus dem Servopaket), 4 × 2×6 (aus dem Servopaket) |
+| 14 | SO102 Handgriff, SO102 Handgelenkdrehung, SO102.02.130 Kabelclip, SO102 Unterlegscheibe | 4 × M3×6 (aus dem Servopaket), 1 × 2×6 (aus dem Servopaket), 1 × M3×10 |
+| 15 | SO102 Abzug, Servo ID 6, ein O-Ring | 5 × M3×6 (aus dem Servopaket), 4 × 2×6 (aus dem Servopaket) |
 
 | | |
 |:-:|:-:|
 | ![Anführer Roboterarm 1](../../../../assets/images/assembly/steps/leader-01.jpg) | ![Anführer Roboterarm 2](../../../../assets/images/assembly/steps/leader-02.jpg) |
+
 
 <a id="mounting-and-first-start"></a>
 ## Befestigung und erste Inbetriebnahme

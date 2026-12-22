@@ -12,13 +12,13 @@
 <a id="assembly-guide"></a>
 # Guide de montage
 
-Ce guide suit le livret imprimé [SO-ARM102_assembly_A5_v0.9.pdf](../../../SO-ARM102_assembly_A5_v0.9.pdf) page par page, imprimé sur A5 paysage si vous préférez du papier.
+Ce guide suit le livret imprimé [SO-ARM102_assembly_A5_v0.11.pdf](../../../SO-ARM102_assembly_A5_v0.11.pdf) page par page, imprimé sur A5 paysage si vous préférez du papier.
 Le bras suiveur a son propre livret, [SO-ARM102_Follower_assembly_A5_v0.1.pdf](../../../SO-ARM102_Follower_assembly_A5_v0.1.pdf).
 
 Avant de commencer :
 
 - Imprimez toutes les pièces à partir de [printing.md](printing.md) et récupérez le matériel à partir de [bom.md](bom.md).
-- Vous avez besoin des clés hexadécimales 1.5 mm (M2) et 2 mm (M3).
+- Vous avez besoin de clés hexagonales 1.5 mm (M2) et 2 mm (M3), et d'un tournevis Phillips PH1 pour les vis des palonniers.
 - Deux endroits dans l'ordre actuel sont mal placés, voir [Problèmes connus](../README.md#-known-issues) pour plus d'informations.
 
 > ⚠️ **Le bras maître fonctionne sous 5 V, le bras suiveur sous 12 V.** Gardez leurs alimentations séparées.
@@ -33,16 +33,16 @@ Utilisez un frein-filet démontable compatible avec le plastique imprimé, par e
 <a id="reading-the-illustrations"></a>
 ### Lecture des illustrations
 
-La vignette de la pièce et la quantité indiquent ce qui doit être ajouté. Le cercle numéroté représente l'étape d'assemblage, les points indiquent le progrès. Les numéros de pièces, les tailles des fixations et les ID des servomoteurs sont identiques dans toutes les langues.
+Le jaune marque une pièce neuve ; le gris clair marque une pièce déjà assemblée. La vignette et la quantité indiquent ce qu'il faut ajouter. Le cercle numéroté est l'étape d'assemblage ; les points indiquent la progression. Les numéros de pièce, les tailles de fixation et les ID de servo sont identiques dans toutes les langues.
 
 <a id="assembly-sequence"></a>
 ### Séquence d'assemblage
 
-1. Montez les cornes sur les servomoteurs.
-2. Construisez le corps du bras robotique **deux fois**, une fois pour le bras robotique suiveur et une fois pour le bras robotique leader (étapes 1–13). Les étapes 12–13 installent un Bus Servo Adapter sur chaque bras.
-3. Construire la pince parallèle (étapes de pince 1–6).
-4. Terminez le bras suiveur : support de caméra, pince et caméra (étapes 1–3 du suiveur).
-5. Terminez le bras leader : poignée et gâchette (étapes 1–2 du leader).
+1. Montez les palonniers sur les servomoteurs. Sur le leader, placez un joint torique entre le servomoteur et le palonnier.
+2. Assemblez le bras suiveur (étapes 1–14). L'étape 14 pose le support de caméra. Les étapes 12–13 posent le Bus Servo Adapter.
+3. Assemblez la pince parallèle (étapes de pince 1–6).
+4. Terminez le suiveur : montez la pince, puis la caméra (étapes 15–16 du suiveur).
+5. Assemblez le bras leader (étapes 1–13), puis la poignée et la gâchette (étapes 14–15 du leader).
 
 <a id="servo-ids"></a>
 ## Identifiants des servos
@@ -57,23 +57,23 @@ Réglez l'ID de chaque servomoteur avant qu'il ne passe dans le bras du robot.Le
 | 2 | Élévation de l’épaule | STS3250 | STS3215 |
 | 3 | Flexion du coude | STS3250 | STS3215 |
 | 4 | Flexion du poignet | STS3235 | STS3215 |
-| 5 | Rotation du poignet | STS3215 | STS3215 |
-| 6 | Pince / gâchette | STS3215 | STS3215 |
+| 5 | Rotation du poignet | STS3215-C049 | STS3215-C066 |
+| 6 | Pince / gâchette | STS3215-C049 | STS3215-C066 |
 
 <a id="0-servo-horns"></a>
 ## 0. Servo klaxons
 
-Tous les servomoteurs du leader sont des STS3215. Sur le suiveur, les ID 1 et ID 4 sont des STS3235, et les ID 2 et ID 3 sont des STS3250.
+Les servomoteurs du leader sont des STS3215-C066. Sur le suiveur, ID 1 et ID 4 sont des STS3235, ID 2 et ID 3 sont des STS3250, et ID 5 et ID 6 sont des STS3215-C049.
 
 Montez un palonnier avec une vis M3 × 6 du kit du servomoteur sur le servomoteur ID 1. Les servomoteurs ID 2, 3 et 4 reçoivent un palonnier de chaque côté. Les vis des palonniers sont fournies avec les servomoteurs. Les vis marquées « servo kit » à une étape proviennent du sachet du servomoteur, pas du sachet de visserie séparé.
 
-Si vous ajoutez des joints toriques au bras du robot leader, placez-les maintenant entre le servomoteur et la corne.Si vous ne respectez pas cet ordre, l'anneau entre la coque du servomoteur et la corne risque de se coincer.
+Sur le leader, placez maintenant un joint torique entre le servomoteur et le palonnier sur ID 1, ID 2, ID 3 et ID 4. ID 5 et ID 6 reçoivent leurs joints aux étapes 9 et 15 du leader. Un mauvais ordre peut coincer l'anneau entre le boîtier du servomoteur et le palonnier.
 
 <a id="111-arm-body-follower-and-leader"></a>
 <a id="113-arm-body-follower-and-leader"></a>
 ## 1–13. Corps du bras, bras robotique suiveur et bras robotique leader
 
-Répétez ces étapes pour les deux bras robotiques. Les noms des pièces imprimées correspondent à [printing.md](printing.md).
+Assemblez d'abord le suiveur, puis répétez ces étapes pour le leader. Les noms des pièces imprimées correspondent à [printing.md](printing.md). Sur le leader, l'étape 9 utilise STS3215-C066 et un joint torique.
 
 | Étape | Pièces | Fixations |
 |:-:|---|---|
@@ -81,11 +81,11 @@ Répétez ces étapes pour les deux bras robotiques. Les noms des pièces imprim
 | 2 | — | Écrou 3 × M3×16, 3 × M3 |
 | 3 | Numéro de service 1 | 4 × M2×6 |
 | 4 | SO102.02.020 Bague de base, roulement 6812, SO102.02.050 Anneau inférieur, SO102.02.010 Base | Écrou 6 × M3×16, 6 × M3 |
-| 5 | SO102.02.030 Rondelle de base | 4 × M3×10, 6 × M3×16 |
-| 6 | Servos ID 2 et ID 3, 2 × SO102.02.070 bras robot inférieur, 2 câbles courts, 1 câble long | 16 × M2×6 |
+| 5 | SO102.02.030 Rondelle de base | 4 × M3×10, 6 × M3×16, 6 × écrou M3 |
+| 6 | Servos ID 2 et ID 3, SO102.02.070 Bras inférieur gauche, SO102.02.070-01 Bras inférieur droit, 2 câbles courts, 1 câble long | 16 × M2×6 |
 | 7 | Servo ID 4, SO102.02.080-01 bras robot supérieur droit, 1 câble court | 4 × M2×6 |
 | 8 | SO102.02.080 Bras supérieur gauche | 4 × M2×6, 8 × M3×10 |
-| 9 | Servomoteur ID 5 (STS3215), SO102.02.090 Support de poignet, palonnier | 1 × M3×6 (du kit du servomoteur), 4 × 2×6 (du kit du servomoteur) |
+| 9 | Servomoteur ID 5, SO102.02.090 Support de poignet, palonnier. Le leader prend aussi un joint torique | 1 × M3×6 (du kit du servomoteur), 4 × 2×6 (du kit du servomoteur) |
 | 10 | 1 câble court | 8 × M3×10 |
 | 11 | — | 8 × M3×10 |
 | 12 | SO102.02.101 Support de carte, Bus Servo Adapter | 4 × écrou M2, 4 × M2×8 |
@@ -100,6 +100,17 @@ Répétez ces étapes pour les deux bras robotiques. Les noms des pièces imprim
 | ![Step 13](../../../../assets/images/assembly/steps/shared-13.jpg) | | |
 
 Vérifiez que chaque câble de servomoteur atteigne le prochain joint avec un certain jeu avant de fermer le joint.
+
+<a id="14-camera-holder-follower-only"></a>
+## 14. Support de caméra, bras suiveur uniquement
+
+| Étape | Pièces | Fixations |
+|:-:|---|---|
+| 14 | RB9.01.062.075 Support de caméra | 5 × M3×10 |
+
+| |
+|:-:|
+| ![Étape 14 du suiveur](../../../../assets/images/assembly/steps/follower-01.jpg) |
 
 <a id="gripper-16-follower-only"></a>
 ## Pince 1–6, bras robotique suiveur uniquement
@@ -122,32 +133,30 @@ Serrez les vis de pression du côté du palonnier vers l'engrenage afin de ne la
 | ![Gripper 1](../../../../assets/images/assembly/steps/gripper-01.jpg) | ![Gripper 2](../../../../assets/images/assembly/steps/gripper-02.jpg) | ![Gripper 3](../../../../assets/images/assembly/steps/gripper-03.jpg) |
 | ![Gripper 4](../../../../assets/images/assembly/steps/gripper-04.jpg) | ![Gripper 5](../../../../assets/images/assembly/steps/gripper-05.jpg) | ![Gripper 6](../../../../assets/images/assembly/steps/gripper-06.jpg) |
 
-<a id="follower-15"></a>
-<a id="follower-13"></a>
-## Bras robotique de suivi 1–3
+<a id="follower-1516"></a>
+## Suiveur 15–16
 
 | Étape | Pièces | Fixations |
 |:-:|---|---|
-| 1 | RB9.01.062.075 Support pour appareil photo | 5 × M3×10 |
-| 2 | Montage de la pince sur le poignet | 4 × 2×6 (du kit du servomoteur) |
-| 3 | RB9.01.062.090 Entretoise de caméra, caméra USB, SO102.02.130 Clip de câble | Écrou 4 × M2×8, 4 × M2 |
+| 15 | Montage de la pince sur le poignet | 4 × 2×6 (du kit du servomoteur) |
+| 16 | RB9.01.062.090 Entretoise de caméra, caméra USB, SO102.02.130 Clip de câble | Écrou 4 × M2×8, 4 × M2 |
 
-| | | |
-|:-:|:-:|:-:|
-| ![Suivant bras robotique 1](../../../../assets/images/assembly/steps/follower-01.jpg) | ![Suivant bras robotique 2](../../../../assets/images/assembly/steps/follower-02.jpg) | ![Suivant bras robotique 3](../../../../assets/images/assembly/steps/follower-03.jpg) |
+| | |
+|:-:|:-:|
+| ![Suiveur 15](../../../../assets/images/assembly/steps/follower-02.jpg) | ![Suiveur 16](../../../../assets/images/assembly/steps/follower-03.jpg) |
 
-<a id="leader-14"></a>
-<a id="leader-12"></a>
-## Bras robotique de leader 1–2
+<a id="leader-1415"></a>
+## Leader 14–15
 
 | Étape | Pièces | Fixations |
 |:-:|---|---|
-| 1 | SO102 Poignée, SO102 Rotation du poignet, SO102.02.130 Clip de câble, SO102 Rondelle | 4 × M3×6 (du kit du servomoteur), 1 × 2×6 (du kit du servomoteur), 1 × M3×10 |
-| 2 | SO102 Déclencheur, servomoteur ID 6 | 4 × M3×6 (du kit du servomoteur), 4 × 2×6 (du kit du servomoteur) |
+| 14 | SO102 Poignée, SO102 Rotation du poignet, SO102.02.130 Clip de câble, SO102 Rondelle | 4 × M3×6 (du kit du servomoteur), 1 × 2×6 (du kit du servomoteur), 1 × M3×10 |
+| 15 | Gâchette SO102, servomoteur ID 6, un joint torique | 5 × M3×6 (du kit du servomoteur), 4 × 2×6 (du kit du servomoteur) |
 
 | | |
 |:-:|:-:|
 | ![Leader robot arm 1](../../../../assets/images/assembly/steps/leader-01.jpg) | ![Leader robot arm 2](../../../../assets/images/assembly/steps/leader-02.jpg) |
+
 
 <a id="mounting-and-first-start"></a>
 ## Fixation et première mise en service

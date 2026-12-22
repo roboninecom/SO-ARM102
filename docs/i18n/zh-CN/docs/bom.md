@@ -23,7 +23,7 @@
 |---|---:|---:|
 | 服务器(12 pcs) | $240.72 | $240.72 |
 | 电子、摄像头和电源 | $50.50 | $50.50 |
-| 轴承、钢制导杆和工作台夹具 | $37.76 | $49.70 |
+| 轴承、钢制导杆和工作台夹具 | $40.0 | $49.70 |
 | 紧固件 | $11.24 | $28.60 |
 | **零部件小计** | **$340.22** | **$368.82** |
 | 印刷材料：0.4 kg PET-CF17 + 0.75 kg PETG | $33.75 | $66.0 |
@@ -84,7 +84,8 @@
 | 铝制导向管, 替代方案 | Ø6 × 4 × 125 mm; 将 1 × 300 mm 切成 2 × 125 mm；去除毛刺 | 2 | 钢制夹具导向杆的替代品 | [Amazon](https://www.amazon.com/dp/B0DRG94GJB/) | $9.99 / 3 根 | [Aliexpress](https://www.aliexpress.us/item/3256804988048256.html) | $4.05 / 1 根 | [Amazon EU](https://www.amazon.de/dp/B0D266J2NF/) | €14.89 / 3 根 | $3.33 (替代方案) |
 | 碳管（碳管，6mm x4mm x125mm），替代品 | Ø6 × 4 × 125 mm | 2 | 钢制夹具导向杆的替代品 | [Amazon](https://www.amazon.com/MECCANIXITY-Carbon-Pultruded-Airplane-Quadcopter/dp/B0CZDCW2NL/) | $5.60 / 2 | [Aliexpress](https://www.aliexpress.us/item/3256812851232051.html) | $5.90 / 2 | [Amazon EU](https://www.amazon.fr/-/en/QUARKZMAN-Carbon-Fiber-Tubes-Aircraft/dp/B0CZQVN7JB/) | €8.10 / 2 | $5.60(备选) |
 | C型夹具 | 3英寸，0-75 mm开口 | 4 | 每个机器人手臂两个,用于将底座固定在桌子上 | [Amazon](https://www.amazon.com/Inch-Clamp-Woodworking-Precision-Carpentry/dp/B0FLHZVM7G/) | $10.00 / 2 | [Aliexpress](https://www.aliexpress.us/item/3256813098676278.html) | $9.70 | [Amazon EU](https://www.amazon.fr/Performance-75mm-Adjustable-Stainless-Metalworking/dp/B0GSQL9BCN/) | €17.40 / 2 | $20.00 |
-| **总计** |  |  |  |  |  |  |  |  |  | **$37.76** |
+| 橡胶 O 形圈 | 8 × 2 mm | 10 | 使用 6 个，每个主臂舵机一个，装在舵机与舵盘之间。采购 10 个，含备用。 | [Amazon](https://www.amazon.com/uxcell-Rings-Nitrile-Rubber-Diameter/dp/B07F329SW1/) | $6.0 / 50 | [Aliexpress](https://www.aliexpress.us/item/3256812453064283.html) | $2.3 / 30 | [Amazon EU] | € | $2.3 |
+| **总计** |  |  |  |  |  |  |  |  |  | **$40.0** |
 
 <a id="fasteners"></a>
 ## 紧固件

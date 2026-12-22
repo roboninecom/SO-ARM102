@@ -127,11 +127,11 @@
 <a id="3-assemble"></a>
 ### 3. 组装
 
-- 可打印的小册子，32页 A5：[docs/SO-ARM102_assembly_A5_v0.9.pdf](../../SO-ARM102_assembly_A5_v0.9.pdf)
-- 从动手臂装配手册，A5 共 30 页: [docs/SO-ARM102_Follower_assembly_A5_v0.1.pdf](../../SO-ARM102_Follower_assembly_A5_v0.1.pdf)
+- 可打印的小册子，48页 A5：[docs/SO-ARM102_assembly_A5_v0.11.pdf](../../SO-ARM102_assembly_A5_v0.11.pdf)
+- 从动手臂装配手册，A5 共 31 页: [docs/SO-ARM102_Follower_assembly_A5_v0.1.pdf](../../SO-ARM102_Follower_assembly_A5_v0.1.pdf)
 - 带有零件和紧固件的步骤列表: [docs/assembly-guide.md ](docs/assembly-guide.md)
 
-工具:六角钥匙 1.5 mm (M2螺丝) 和 2 mm (M3螺丝) 。
+工具:六角钥匙 1.5 mm (M2螺丝) 和 2 mm (M3螺丝)，以及用于舵盘螺丝的十字 PH1 螺丝刀。
 
 <a id="4-set-up-the-software"></a>
 ### 4 。 设置软件
@@ -193,7 +193,7 @@
 │   ├── bom.md               # 物料清单
 │   ├── assembly-guide.md    # 带有零件和紧固件的步骤列表
 │   ├── specifications.md    # 几何形状、伺服电机、测量结果 vs SO-ARM 101
-│   ├── SO-ARM102_assembly_A5_v0.9.pdf
+│   ├── SO-ARM102_assembly_A5_v0.11.pdf
 │   └── SO-ARM102_Follower_assembly_A5_v0.1.pdf
 ├── assets/
 │   ├── images/              # 照片,渲染,小册子页面,测试照片
@@ -209,12 +209,12 @@
 
 以下是独立测试装配中的注意事项，组装时请检查。
 
-1. **请使用 v0.9 手册。** 旧版手册展示 HAT 控制器和旧版夹爪零件。v0.9 为两只机械臂均安装 Bus Servo Adapter。
+1. **请使用 v0.11 手册。** 旧版手册展示 HAT 控制器和旧版夹爪零件。v0.11 为两只机械臂均安装 Bus Servo Adapter。
 2. **M2 螺丝在几个地方很难触及。** 预计会与其中一些人战斗。
 3. **夹持器夹具在碳棒上运行时紧固。** 打印[导杆配合测试板](../../../models/stl/test/Gripper%20rods%20test%20plate%20D6.0-D6.2.STL)，并选择 D6.0、D6.1 或 D6.2 夹爪套件。杆直径因供应商而异，因此在装配前检查配合。
 4. ** 在关闭每个接头之前检查伺服电机的电缆长度,特别是从底座到肩部。
 5. ** 装配顺序在小册子的两个地方有些不对劲。 在固定前请提前阅读两步。
-6. **主臂关节可能感觉偏松。** 在每个舵机与舵盘之间加入 8 × 2 mm 橡胶 O 形圈，可使主臂产生平滑、安静的摩擦。关节 1–4 每个舵机使用两个，关节 5–6 每个使用一个。
+6. **主臂关节可能感觉偏松。** 手册在每个主臂舵机与舵盘之间安装一个 8 × 2 mm 橡胶 O 形圈。
 
 您还找到其他东西吗? 请 [打开问题 ](https://github.com/roboninecom/SO-ARM-102/issues) 。
 

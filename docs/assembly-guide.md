@@ -5,14 +5,14 @@
 <!-- /documentation-languages -->
 
 This guide follows the printed booklet
-[SO-ARM102_assembly_A5_v0.9.pdf](SO-ARM102_assembly_A5_v0.9.pdf) page by page.
+[SO-ARM102_assembly_A5_v0.11.pdf](SO-ARM102_assembly_A5_v0.11.pdf) page by page.
 Print the booklet on A5 landscape if you prefer paper.
 The follower arm has its own booklet, [SO-ARM102_Follower_assembly_A5_v0.1.pdf](SO-ARM102_Follower_assembly_A5_v0.1.pdf).
 
 Before you start:
 
 - Print all parts from [printing.md](printing.md) and collect the hardware from [bom.md](bom.md).
-- You need hex keys 1.5 mm (M2) and 2 mm (M3).
+- You need hex keys 1.5 mm (M2) and 2 mm (M3), and a Phillips PH1 screwdriver for the servo horn screws.
 - Read two steps ahead before tightening anything. Two places in the current order are awkward, see [Known issues](../README.md#-known-issues).
 
 > ⚠️ **The leader runs on 5 V, the follower on 12 V.** Keep the power supplies apart.
@@ -25,17 +25,17 @@ Use a removable threadlocker compatible with the printed plastic, e.g. [Vibra-Ti
 
 ### Reading the illustrations
 
-Beige highlights mark new parts; grey parts are already assembled. The part thumbnail
+Yellow marks a new part; light grey marks a part that is already assembled. The part thumbnail
 and quantity show what to add. The numbered circle is the assembly step; the dots show
 progress. Part numbers, fastener sizes and servo IDs are the same in every language.
 
 ### Assembly sequence
 
-1. Mount the horns on the servos.
-2. Build the arm body **twice**, once for the follower and once for the leader (steps 1–13). Steps 12–13 fit a Bus Servo Adapter on each arm.
+1. Mount the horns on the servos. On the leader, fit one O-ring between the servo and the horn.
+2. Build the follower arm (steps 1–14). Step 14 fits the camera holder. Steps 12–13 fit the Bus Servo Adapter.
 3. Build the parallel gripper (gripper steps 1–6).
-4. Finish the follower: camera holder, gripper, camera (follower steps 1–3).
-5. Finish the leader: handle and trigger (leader steps 1–2).
+4. Finish the follower: mount the gripper, then the camera (follower steps 15–16).
+5. Build the leader arm (steps 1–13), then fit the handle and trigger (leader steps 14–15).
 
 ## Servo IDs
 
@@ -50,21 +50,21 @@ Set each servo ID before it goes into the arm. Tools for setting IDs and calibra
 | 2 | Shoulder lift | STS3250 | STS3215 |
 | 3 | Elbow flex | STS3250 | STS3215 |
 | 4 | Wrist flex | STS3235 | STS3215 |
-| 5 | Wrist roll | STS3215 | STS3215 |
-| 6 | Gripper / trigger | STS3215 | STS3215 |
+| 5 | Wrist roll | STS3215-C049 | STS3215-C066 |
+| 6 | Gripper / trigger | STS3215-C049 | STS3215-C066 |
 
 ## 0. Servo horns
 
-All leader servos are STS3215. On the follower, ID 1 and ID 4 are STS3235, and ID 2 and ID 3 are STS3250.
+Leader servos are STS3215-C066. On the follower, ID 1 and ID 4 are STS3235, ID 2 and ID 3 are STS3250, and ID 5 and ID 6 are STS3215-C049.
 
 Mount one horn with an M3 × 6 servo-kit screw on servo ID 1.
 Servos ID 2, 3 and 4 get a horn on both sides. Horn screws come with the servos. Screws marked “servo kit” on a step are from the servo pack, not the loose fastener bag.
 
-If you add O-rings to the leader, put them between the servo and the horn now. Getting this order wrong can jam the ring between the servo shell and the horn.
+On the leader, put one O-ring between the servo and the horn on ID 1, ID 2, ID 3 and ID 4 now. ID 5 and ID 6 get their O-rings at leader steps 9 and 15. Getting this order wrong can jam the ring between the servo shell and the horn.
 
 ## 1–13. Arm body, follower and leader
 
-Repeat these steps for both arms. Printed part names match [printing.md](printing.md).
+Build the follower first, then repeat these steps for the leader. Printed part names match [printing.md](printing.md). On the leader, step 9 uses STS3215-C066 and one O-ring.
 
 | Step | Parts | Fasteners |
 |:-:|---|---|
@@ -72,11 +72,11 @@ Repeat these steps for both arms. Printed part names match [printing.md](printin
 | 2 | — | 3 × M3×16, 3 × M3 nut |
 | 3 | Servo ID 1 | 4 × M2×6 |
 | 4 | SO102.02.020 Base ring, bearing 6812, SO102.02.050 Bottom ring, SO102.02.010 Base | 6 × M3 nut, 6 × M3×16 |
-| 5 | SO102.02.030 Base washer | 4 × M3×10, 6 × M3×16 |
-| 6 | Servos ID 2 and ID 3, 2 × SO102.02.070 Bottom arm, 2 × Short Wire, 1 × Long Wire | 16 × M2×6 |
+| 5 | SO102.02.030 Base washer | 4 × M3×10, 6 × M3×16, 6 × M3 nut |
+| 6 | Servos ID 2 and ID 3, SO102.02.070 Bottom arm left, SO102.02.070-01 Bottom arm right, 2 × Short Wire, 1 × Long Wire | 16 × M2×6 |
 | 7 | Servo ID 4, SO102.02.080-01 Upper arm right, 1 × Short Wire | 4 × M2×6 |
 | 8 | SO102.02.080 Upper arm left | 4 × M2×6, 8 × M3×10 |
-| 9 | Servo ID 5 (STS3215), SO102.02.090 Wrist holder, servo horn | 1 × M3×6 servo kit, 4 × 2×6 servo kit |
+| 9 | Servo ID 5, SO102.02.090 Wrist holder, servo horn. Leader also takes one O-ring | 1 × M3×6 servo kit, 4 × 2×6 servo kit |
 | 10 | 1 × Short Wire | 8 × M3×10 |
 | 11 | — | 8 × M3×10 |
 | 12 | SO102.02.101 Board holder, Bus Servo Adapter | 4 × M2 nut, 4 × M2×8 |
@@ -91,6 +91,16 @@ Repeat these steps for both arms. Printed part names match [printing.md](printin
 | ![Step 13](../assets/images/assembly/steps/shared-13.jpg) | | |
 
 Check that each servo cable reaches the next joint with some slack before you close the joint.
+
+## 14. Camera holder, follower only
+
+| Step | Parts | Fasteners |
+|:-:|---|---|
+| 14 | RB9.01.062.075 Camera holder | 5 × M3×10 |
+
+| |
+|:-:|
+| ![Follower step 14](../assets/images/assembly/steps/follower-01.jpg) |
 
 ## Gripper 1–6, follower only
 
@@ -113,24 +123,23 @@ Slide both clamps along the rods by hand before closing up. They should move fre
 | ![Gripper 1](../assets/images/assembly/steps/gripper-01.jpg) | ![Gripper 2](../assets/images/assembly/steps/gripper-02.jpg) | ![Gripper 3](../assets/images/assembly/steps/gripper-03.jpg) |
 | ![Gripper 4](../assets/images/assembly/steps/gripper-04.jpg) | ![Gripper 5](../assets/images/assembly/steps/gripper-05.jpg) | ![Gripper 6](../assets/images/assembly/steps/gripper-06.jpg) |
 
-## Follower 1–3
+## Follower 15–16
 
 | Step | Parts | Fasteners |
 |:-:|---|---|
-| 1 | RB9.01.062.075 Camera holder | 5 × M3×10 |
-| 2 | Gripper assembly onto the wrist | 4 × 2×6 servo kit |
-| 3 | RB9.01.062.090 Camera spacer, USB camera, SO102.02.130 Cable snap | 4 × M2×8, 4 × M2 nut |
+| 15 | Gripper assembly onto the wrist | 4 × 2×6 servo kit |
+| 16 | RB9.01.062.090 Camera spacer, USB camera, SO102.02.130 Cable snap | 4 × M2×8, 4 × M2 nut |
 
-| | | |
-|:-:|:-:|:-:|
-| ![Follower 1](../assets/images/assembly/steps/follower-01.jpg) | ![Follower 2](../assets/images/assembly/steps/follower-02.jpg) | ![Follower 3](../assets/images/assembly/steps/follower-03.jpg) |
+| | |
+|:-:|:-:|
+| ![Follower 15](../assets/images/assembly/steps/follower-02.jpg) | ![Follower 16](../assets/images/assembly/steps/follower-03.jpg) |
 
-## Leader 1–2
+## Leader 14–15
 
 | Step | Parts | Fasteners |
 |:-:|---|---|
-| 1 | SO102 Handle, SO102 Wrist roll, SO102.02.130 Cable snap, SO102 Washer | 4 × M3×6 servo kit, 1 × 2×6 servo kit, 1 × M3×10 |
-| 2 | SO102 Trigger, servo ID 6 | 4 × M3×6 servo kit, 4 × 2×6 servo kit |
+| 14 | SO102 Handle, SO102 Wrist roll, SO102.02.130 Cable snap, SO102 Washer | 4 × M3×6 servo kit, 1 × 2×6 servo kit, 1 × M3×10 |
+| 15 | SO102 Trigger, servo ID 6, one O-ring | 5 × M3×6 servo kit, 4 × 2×6 servo kit |
 
 | | |
 |:-:|:-:|

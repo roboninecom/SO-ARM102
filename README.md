@@ -121,11 +121,11 @@ or **$388.4** including printing material, before shipping and taxes.
 
 ### 3. Assemble
 
-- Printable booklet, 32 pages A5: [docs/SO-ARM102_assembly_A5_v0.9.pdf](docs/SO-ARM102_assembly_A5_v0.9.pdf)
-- Follower assembly booklet, 30 pages A5: [docs/SO-ARM102_Follower_assembly_A5_v0.1.pdf](docs/SO-ARM102_Follower_assembly_A5_v0.1.pdf)
+- Printable booklet, 48 pages A5: [docs/SO-ARM102_assembly_A5_v0.11.pdf](docs/SO-ARM102_assembly_A5_v0.11.pdf)
+- Follower assembly booklet, 31 pages A5: [docs/SO-ARM102_Follower_assembly_A5_v0.1.pdf](docs/SO-ARM102_Follower_assembly_A5_v0.1.pdf)
 - Step list with parts and fasteners: [docs/assembly-guide.md](docs/assembly-guide.md)
 
-Tools: hex keys 1.5 mm (M2 screws) and 2 mm (M3 screws).
+Tools: hex keys 1.5 mm (M2 screws) and 2 mm (M3 screws), and a Phillips PH1 screwdriver for the servo horn screws.
 
 ### 4. Set up the software
 
@@ -217,7 +217,7 @@ python -m mujoco.viewer --mjcf=simulation/mjcf/scene.xml   # mjpython on macOS
 │   ├── bom.md               # Bill of materials
 │   ├── assembly-guide.md    # Step list with parts and fasteners
 │   ├── specifications.md    # Geometry, servos, measured results vs SO-ARM 101
-│   ├── SO-ARM102_assembly_A5_v0.9.pdf
+│   ├── SO-ARM102_assembly_A5_v0.11.pdf
 │   └── SO-ARM102_Follower_assembly_A5_v0.1.pdf
 ├── assets/
 │   ├── images/              # Photos, renders, booklet pages, test photos
@@ -232,12 +232,12 @@ python -m mujoco.viewer --mjcf=simulation/mjcf/scene.xml   # mjpython on macOS
 
 Build notes from independent testing; check these when assembling.
 
-1. **Use booklet v0.9.** Earlier booklets show the HAT controller and older gripper parts. v0.9 fits a Bus Servo Adapter on both arms.
+1. **Use booklet v0.11.** Earlier booklets show the HAT controller and older gripper parts. v0.11 fits a Bus Servo Adapter on both arms.
 2. **M2 screws are hard to reach in several places.** Expect to fight a few of them.
 3. **The gripper clamps run tight on carbon rods.** Print the [rod-fit test plate](models/stl/test/Gripper%20rods%20test%20plate%20D6.0-D6.2.STL) and choose the D6.0, D6.1 or D6.2 clamp set. Rod diameters vary between suppliers, so check the fit before assembly.
 4. **Check the servo cable lengths** before closing each joint, especially from the base to the shoulder.
 5. **The assembly order is awkward in two places** of the booklet. Read two steps ahead before fastening.
-6. **Leader joints can feel loose.** Adding 8 × 2 mm rubber O-rings between each servo and its horn gives the leader smooth, silent friction. Use two per servo on joints 2–4 and one on joints 1, 5, 6.
+6. **Leader joints can feel loose.** The booklet fits one 8 × 2 mm rubber O-ring between each leader servo and its horn.
 
 Found something else? Please [open an issue](https://github.com/roboninecom/SO-ARM-102/issues).
 

@@ -12,13 +12,13 @@
 <a id="assembly-guide"></a>
 # Guia de montagem
 
-Este guia segue o livreto impresso [SO-ARM102_assembly_A5_v0.9.pdf](../../../SO-ARM102_assembly_A5_v0.9.pdf) página por página.Imprima o livreto em A5 horizontal se preferir papel.
+Este guia segue o livreto impresso [SO-ARM102_assembly_A5_v0.11.pdf](../../../SO-ARM102_assembly_A5_v0.11.pdf) página por página.Imprima o livreto em A5 horizontal se preferir papel.
 O braço seguidor tem um livreto próprio, [SO-ARM102_Follower_assembly_A5_v0.1.pdf](../../../SO-ARM102_Follower_assembly_A5_v0.1.pdf).
 
 Antes de começar:
 
 - Imprima todas as peças de [printing.md](printing.md) e colete o hardware de [bom.md](bom.md).
-- Você precisa das chaves hexadecimais 1.5 mm (M2) e 2 mm (M3).
+- Você precisa de chaves hexagonais 1.5 mm (M2) e 2 mm (M3) e de uma chave Phillips PH1 para os parafusos das buzinas.
 - Dois lugares na ordem atual são estranhos, veja [Problemas conhecidos](Dois lugares na ordem atual são estranhos, veja [Problemas conhecidos](../README.md#-known-issues).
 
 > ⚠️ **O braço líder funciona com 5 V, e o braço seguidor com 12 V.** Mantenha as fontes de alimentação separadas.
@@ -33,16 +33,16 @@ Use um trava-roscas removível compatível com o plástico impresso, como [Vibra
 <a id="reading-the-illustrations"></a>
 ### Lendo as ilustrações
 
-A miniatura da peça e a quantidade mostram o que adicionar. O círculo numerado é a etapa de montagem; os pontos mostram o progresso. Os números das peças, tamanhos dos fixadores e IDs dos servomotores são iguais em todos os idiomas.
+O amarelo marca uma peça nova; o cinza-claro marca uma peça já montada. A miniatura e a quantidade mostram o que adicionar. O círculo numerado é a etapa de montagem; os pontos mostram o progresso. Números de peça, tamanhos de fixadores e IDs dos servos são iguais em todos os idiomas.
 
 <a id="assembly-sequence"></a>
 ### Sequência de montagem
 
-1. Monte os chifres nos servomotores.
-2. Construa o corpo do braço robótico **duas vezes**, uma vez para o braço robótico seguidor e outra para o braço robótico líder (etapas 1–13). Nas etapas 12–13, instale um Bus Servo Adapter em cada braço.
-3. Construa a pinça paralela (etapas da pinça 1–6).
-4. Finalize o seguidor: suporte da câmera, garra e câmera (etapas 1–3 do seguidor).
-5. Finalize o líder: alça e gatilho (etapas 1–2 do líder).
+1. Monte as buzinas nos servos. No líder, coloque um anel entre o servo e a buzina.
+2. Monte o braço seguidor (etapas 1–14). A etapa 14 coloca o suporte da câmera. As etapas 12–13 colocam o Bus Servo Adapter.
+3. Monte a pinça paralela (etapas da pinça 1–6).
+4. Finalize o seguidor: monte a pinça e depois a câmera (etapas 15–16 do seguidor).
+5. Monte o braço líder (etapas 1–13) e depois a alça e o gatilho (etapas 14–15 do líder).
 
 <a id="servo-ids"></a>
 ## IDs dos servos
@@ -57,23 +57,23 @@ Configure o ID de cada servomotor antes que ele entre no braço do robô. Ferram
 | 2 | Elevação do ombro | STS3250 | STS3215 |
 | 3 | Flexão do cotovelo | STS3250 | STS3215 |
 | 4 | Flexão do punho | STS3235 | STS3215 |
-| 5 | Rotação do punho | STS3215 | STS3215 |
-| 6 | Garra / gatilho | STS3215 | STS3215 |
+| 5 | Rotação do punho | STS3215-C049 | STS3215-C066 |
+| 6 | Garra / gatilho | STS3215-C049 | STS3215-C066 |
 
 <a id="0-servo-horns"></a>
 ## 0. Servo chifres
 
-Todos os servos do líder são STS3215. No seguidor, os ID 1 e ID 4 são STS3235, e os ID 2 e ID 3 são STS3250.
+Os servos do líder são STS3215-C066. No seguidor, ID 1 e ID 4 são STS3235, ID 2 e ID 3 são STS3250, e ID 5 e ID 6 são STS3215-C049.
 
 Monte um braço de servo com um parafuso M3 × 6 do kit do servo no servo ID 1. Os servos ID 2, 3 e 4 recebem um braço em cada lado. Os parafusos dos braços acompanham os servos. Os parafusos marcados como “servo kit” em uma etapa vêm da embalagem do servo, não do saco separado de fixadores.
 
-Se você adicionar anéis de vedação ao braço do robô líder, coloque-os entre o servomotor e a buzina agora.Obter essa ordem errada pode bloquear o anel entre a carcaça do servomotor e a buzina.
+No líder, coloque agora um anel entre o servo e a buzina nos ID 1, ID 2, ID 3 e ID 4. ID 5 e ID 6 recebem os anéis nas etapas 9 e 15 do líder. A ordem errada pode prender o anel entre a carcaça do servo e a buzina.
 
 <a id="111-arm-body-follower-and-leader"></a>
 <a id="113-arm-body-follower-and-leader"></a>
 ## 1–13. Corpo do braço: seguidor e líder
 
-Repita esses passos para ambos os braços do robô. Os nomes das peças impressas correspondem a [printing.md](printing.md).
+Monte primeiro o seguidor e depois repita estas etapas para o líder. Os nomes das peças impressas correspondem a [printing.md](printing.md). No líder, a etapa 9 usa STS3215-C066 e um anel.
 
 | Etapa | Peças | Fixadores |
 |:-:|---|---|
@@ -81,11 +81,11 @@ Repita esses passos para ambos os braços do robô. Os nomes das peças impressa
 | 2 | — | Porca 3 × M3×16, 3 × M3 |
 | 3 | ID do Serviço 1 | 4 × M2×6 |
 | 4 | SO102.02.020 anel de base, rolamento 6812, SO102.02.050 anel inferior, SO102.02.010 Base | Porca 6 × M3×16, 6 × M3 |
-| 5 | SO102.02.030 Arruela de base | 4 × M3×10, 6 × M3×16 |
-| 6 | Servos ID 2 e ID 3, 2 × SO102.02.070 braço inferior do robô, 2 cabos curtos, 1 cabo longo | 16 × M2×6 |
+| 5 | SO102.02.030 Arruela de base | 4 × M3×10, 6 × M3×16, 6 × porca M3 |
+| 6 | Servos ID 2 e ID 3, SO102.02.070 Braço inferior esquerdo, SO102.02.070-01 Braço inferior direito, 2 cabos curtos, 1 cabo longo | 16 × M2×6 |
 | 7 | Servo ID 4, SO102.02.080-01 braço superior direito do robô, 1 cabo curto | 4 × M2×6 |
 | 8 | SO102.02.080 Braço superior esquerdo | 4 × M2×6, 8 × M3×10 |
-| 9 | Servo ID 5 (STS3215), SO102.02.090 Suporte do pulso, braço de servo | 1 × M3×6 (do kit do servo), 4 × 2×6 (do kit do servo) |
+| 9 | Servo ID 5, SO102.02.090 Suporte do punho, buzina. O líder também leva um anel | 1 × M3×6 (do kit do servo), 4 × 2×6 (do kit do servo) |
 | 10 | 1 cabo curto | 8 × M3×10 |
 | 11 | — | 8 × M3×10 |
 | 12 | SO102.02.101 Suporte da placa, Bus Servo Adapter | 4 × porca M2, 4 × M2×8 |
@@ -100,6 +100,17 @@ Repita esses passos para ambos os braços do robô. Os nomes das peças impressa
 | ![Passo 13](../../../../assets/images/assembly/steps/shared-13.jpg) | | |
 
 Verifique se cada cabo do servomotor atinge a próxima junta com alguma folga antes de fechar a junta.
+
+<a id="14-camera-holder-follower-only"></a>
+## 14. Suporte da câmera, somente braço seguidor
+
+| Etapa | Peças | Fixadores |
+|:-:|---|---|
+| 14 | RB9.01.062.075 Suporte da câmera | 5 × M3×10 |
+
+| |
+|:-:|
+| ![Etapa 14 do seguidor](../../../../assets/images/assembly/steps/follower-01.jpg) |
 
 <a id="gripper-16-follower-only"></a>
 ## Pinça 1–6, braço de robô seguidor apenas
@@ -122,32 +133,30 @@ Aperte os parafusos de fixação do lado do braço do servo em direção à engr
 | ![Gripper 1](../../../../assets/images/assembly/steps/gripper-01.jpg) | ![Gripper 2](../../../../assets/images/assembly/steps/gripper-02.jpg) | ![Gripper 3](../../../../assets/images/assembly/steps/gripper-03.jpg) |
 | ![Gripper 4](../../../../assets/images/assembly/steps/gripper-04.jpg) | ![Gripper 5](../../../../assets/images/assembly/steps/gripper-05.jpg) | ![Gripper 6](../../../../assets/images/assembly/steps/gripper-06.jpg) |
 
-<a id="follower-15"></a>
-<a id="follower-13"></a>
-## Braço robótico seguidor 1–3
+<a id="follower-1516"></a>
+## Seguidor 15–16
 
 | Etapa | Peças | Fixadores |
 |:-:|---|---|
-| 1 | RB9.01.062.075 Suporte para câmera | 5 × M3×10 |
-| 2 | Conjunto do prendedor no pulso | 4 × 2×6 (do kit do servo) |
-| 3 | RB9.01.062.090 Espaçador de câmera, câmera USB, SO102.02.130 Clipe de cabo | Porca 4 × M2×8, 4 × M2 |
+| 15 | Monte a pinça no punho | 4 × 2×6 (do kit do servo) |
+| 16 | RB9.01.062.090 Espaçador da câmera, câmera USB, SO102.02.130 Presilha do cabo | Porca 4 × M2×8, 4 × M2 |
 
-| | | |
-|:-:|:-:|:-:|
-| ![Braço robótico seguidor 1](../../../../assets/images/assembly/steps/follower-01.jpg) | ![Braço robótico seguidor 2](../../../../assets/images/assembly/steps/follower-02.jpg) | ![Braço robótico seguidor 3](../../../../assets/images/assembly/steps/follower-03.jpg) |
+| | |
+|:-:|:-:|
+| ![Seguidor 15](../../../../assets/images/assembly/steps/follower-02.jpg) | ![Seguidor 16](../../../../assets/images/assembly/steps/follower-03.jpg) |
 
-<a id="leader-14"></a>
-<a id="leader-12"></a>
-## Braço robótico líder 1–2
+<a id="leader-1415"></a>
+## Líder 14–15
 
 | Etapa | Peças | Fixadores |
 |:-:|---|---|
-| 1 | SO102 Punho, SO102 Rotação do pulso, SO102.02.130 Clipe de cabo, SO102 Arruela | 4 × M3×6 (do kit do servo), 1 × 2×6 (do kit do servo), 1 × M3×10 |
-| 2 | SO102 Gatilho, servomotor ID 6 | 4 × M3×6 (do kit do servo), 4 × 2×6 (do kit do servo) |
+| 14 | SO102 Punho, SO102 Rotação do pulso, SO102.02.130 Clipe de cabo, SO102 Arruela | 4 × M3×6 (do kit do servo), 1 × 2×6 (do kit do servo), 1 × M3×10 |
+| 15 | Gatilho SO102, servo ID 6, um anel | 5 × M3×6 (do kit do servo), 4 × 2×6 (do kit do servo) |
 
 | | |
 |:-:|:-:|
 | ![Braço robótico líder 1](../../../../assets/images/assembly/steps/leader-01.jpg) | ![Braço robótico líder 2](../../../../assets/images/assembly/steps/leader-02.jpg) |
+
 
 <a id="mounting-and-first-start"></a>
 ## Fixação e primeira inicialização
