@@ -14,32 +14,42 @@
 
 | Carpeta | Contenido |
 |---|---|
-| `3mf/` | Bambu Studio proyectos con configuraciones guardadas de diseño de placa, orientación y soporte |
-| `stl/` | Mallas listas para imprimir, binario STL, milímetros |
+| `3mf/` | Proyectos de Bambu Studio con disposiciones, orientación y soportes guardados |
+| `stl/` | Mallas listas para imprimir, STL binario, milímetros |
 | `step/` | Piezas y conjuntos CAD |
 
-Las carpetas `stl/` y `step/` utilizan la misma división:
+Las carpetas `stl/` y `step/` usan la misma división:
 
-- `common/` — Piezas comunes, incluidas las cajas de los controladores.
-- `follower/` — Pinza paralela y soporte de cámara.
-- `leader/` — Mango, gatillo y giro de muñeca.
+- `follower/` — Todas las piezas del brazo seguidor.
+- `leader/` — Todas las piezas del brazo líder.
+
+`stl/test/` contiene la placa de prueba de las varillas del gripper.
 
 <a id="3mf-slicer-projects"></a>
-## 3MF proyectos de slicer
+## Proyectos de slicer 3MF
 
 | Proyecto | Contenido | Perfil de filamento guardado |
 |---|---|---|
-| [SO102_leader.3mf](../../../../models/3mf/SO102_leader.3mf) | Un brazo robot líder: piezas de brazo robot, manija, gatillo, rollo de muñeca y caja de tablero | Bambu PETG-CF |
-| [SO102_follower_arms.3mf](../../../../models/3mf/SO102_follower_arms.3mf) | Piezas del brazo robot de un brazo robot seguidor | Fiberon PET-CF17 |
-| [SO102_follower_gripper_base.3mf](../../../../models/3mf/SO102_follower_gripper_base.3mf) | Pinza y base del seguidor; Piezas comunes, incluidas las cajas de los controladores | Bambu PETG-CF |
+| [SO102.1.01_Follower_table_arm_links_PET-CF.3mf](../../../../models/3mf/SO102.1.01_Follower_table_arm_links_PET-CF.3mf) | Eslabones del seguidor y soporte de la base | Fiberon PET-CF17 |
+| [Pinza y base D6.0](../../../../models/3mf/SO102.2.01_Follower_table_base_PETG-CF_%28D6.0%29.3mf) | Pinza y base del seguidor, orificios de 6.0 mm | Bambu PETG-CF |
+| [Pinza y base D6.1](../../../../models/3mf/SO102.2.01_Follower_table_base_PETG-CF_%28D6.1%29.3mf) | Pinza y base del seguidor, orificios de 6.1 mm | Bambu PETG-CF |
+| [Pinza y base D6.2](../../../../models/3mf/SO102.2.01_Follower_table_base_PETG-CF_%28D6.2%29.3mf) | Pinza y base del seguidor, orificios de 6.2 mm | Bambu PETG-CF |
+| [SO102.3.01_Leader_table_PLA+.3mf](../../../../models/3mf/SO102.3.01_Leader_table_PLA+.3mf) | Brazo líder completo | Bambu PLA Basic |
+| [aruco_cube.3mf](../../../../models/3mf/aruco_cube.3mf) | Piezas del cubo Aruco | Bambu PLA |
+| [colored_figures.3mf](../../../../models/3mf/colored_figures.3mf) | Figuras de 3 colores y 4 tipos | Bambu PLA |
 
-Abra estos archivos como proyectos en **Bambu Studio**para conservar los ajustes guardados. Los tres usan el perfil de boquilla**Bambu Lab A1, 0.4 mm**y una placa**256 × 256 mm** cada uno. Seleccione su impresora, boquilla y filamento antes de cortar. Para una placa de construcción de impresora 3D más pequeña, divida las piezas en placas adicionales mientras preserva sus orientaciones y ajustes de soporte.
+Abra estos archivos como proyectos en **Bambu Studio** para conservar los ajustes. Los proyectos de los brazos usan el perfil **Bambu Lab A1, boquilla 0.4 mm** en una cama de **256 × 256 mm**. Seleccione impresora, boquilla y filamento antes de cortar. Para una cama más pequeña, divida las piezas en placas adicionales conservando orientación y soportes.
 
-Para un brazo robot líder + un brazo robot seguidor, imprima los tres proyectos una vez.Los proyectos de brazos robot incluyen las piezas comunes para un brazo robot; no es necesario imprimir un conjunto común por separado.
+Imprima el brazo líder en **PLA+**. El proyecto guardado del líder usa el preajuste **Bambu PLA Basic**; seleccione PLA+ en el slicer si ese es el filamento que carga.
 
-Los ajustes guardados y las vistas previas de diseño están en [docs/printing.md](../docs/printing.md#3mf-slicer-projects).
+Para un líder y un seguidor, imprima el proyecto del líder, el de eslabones del seguidor y un proyecto de pinza y base.
 
-Los números de pieza, cantidades y ajustes de impresión están en [docs/printing.md](../docs/printing.md).
+Los ajustes guardados, vistas de disposición, números de pieza, cantidades e impresión están en [docs/printing.md](../docs/printing.md).
 
-Imprima la [placa de prueba de las varillas](../../../../models/stl/test/Gripper%20test%20plate%20star%20holes%206.0-6.3.STL) con el mismo material y ajustes que las mordazas. Pruebe los orificios de 6.0–6.3 mm de mayor a menor buscando un ajuste suave con juego mínimo. Solo se incluyen mordazas D6.1; otro resultado requiere una revisión compatible antes de imprimir. Es una herramienta de prueba, no una pieza del kit.
+<a id="test-plate-for-gripper-rods"></a>
+## Placa de prueba de las varillas
+
+![Placa de prueba de las varillas del gripper](../../../../assets/images/3d%20print/rod-test-plate.png)
+
+Para que la pinza del seguidor se mueva con suavidad, ajuste el orificio de las mordazas al diámetro de la varilla. Imprima la [placa de prueba](../../../../models/stl/test/Gripper%20rods%20test%20plate%20D6.0-D6.2.STL) con el mismo material y ajustes que las mordazas (PETG-CF). Inserte una varilla de 6 mm en los orificios de 6.0–6.2 mm de mayor a menor y elija el de ajuste suave con el mínimo juego. Después imprima el 3MF correspondiente de pinza y base **D6.0**, **D6.1** o **D6.2**.
 <!-- /translated-content -->

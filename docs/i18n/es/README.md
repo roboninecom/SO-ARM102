@@ -104,7 +104,8 @@ Cada mano controla su propio brazo robot líder, por lo que los seguidores puede
 
 Las piezas individuales se ajustan a una placa de construcción de impresora 3D 180 × 180 mm. La parte más grande tiene 160 mm largo. Los diseños de placa 3MF suministrados utilizan una placa de construcción de impresora 3D 256 × 256 mm.
 
-- 3MF proyectos slicer con configuraciones de orientación y soporte guardadas: [`models/3mf/`](../../../models/3mf) — [brazo robot líder](../../../models/3mf/SO102_leader.3mf), [brazo robot seguidor](../../../models/3mf/SO102_follower_arms.3mf), [Pinza y base del seguidor](../../../models/3mf/SO102_follower_gripper_base.3mf)
+- 3MF proyectos slicer con configuraciones de orientación y soporte guardadas: [`models/3mf/`](../../../models/3mf) — [brazo robot líder](../../../models/3mf/SO102.3.01_Leader_table_PLA+.3mf), [brazo robot seguidor](../../../models/3mf/SO102.1.01_Follower_table_arm_links_PET-CF.3mf), [Pinza y base del seguidor D6.0](../../../models/3mf/SO102.2.01_Follower_table_base_PETG-CF_%28D6.0%29.3mf), [D6.1](../../../models/3mf/SO102.2.01_Follower_table_base_PETG-CF_%28D6.1%29.3mf), [D6.2](../../../models/3mf/SO102.2.01_Follower_table_base_PETG-CF_%28D6.2%29.3mf)
+- Elija D6.0, D6.1 o D6.2 después de imprimir la [placa de prueba de las varillas](../../../models/stl/test/Gripper%20rods%20test%20plate%20D6.0-D6.2.STL). Imprima el líder en PLA+.
 - Contenido del proyecto y perfiles de impresora: [models/README.md](models/README.md)
 - STL archivos, listos para cortar: [`models/stl/`](../../../models/stl)
 - STEP sources: [`models/step/`](../../../models/step)
@@ -181,12 +182,12 @@ La exportación independiente actual está en [`simulation/urdf/`](../../../simu
 
 ```
 ├── models/
-│   ├── 3mf/                 # Proyectos de la rebanadora: brazo robot líder, brazo robot seguidor, pinza y caja del tablero
+│   ├── 3mf/                 # Proyectos de slicer: líder, eslabones del seguidor, pinza y base
 │   ├── stl/                 # Mallas listas para imprimir
-│   │   ├── common/          # Piezas comunes, incluidas las cajas de los controladores
-│   │   ├── follower/        # Pinza paralela y soporte de cámara
-│   │   └── leader/          # Mango, gatillo y giro de muñeca
-│   └── step/                # CAD fuentes, mismo diseño que stl/
+│   │   ├── follower/        # Todas las piezas del brazo seguidor
+│   │   ├── leader/          # Todas las piezas del brazo líder
+│   │   └── test/            # Placa de prueba de las varillas
+│   └── step/                # Fuentes CAD, follower/ y leader/
 ├── docs/
 │   ├── printing.md          # Material, ajustes de la rebanadora, cantidades
 │   ├── bom.md               # Lista de materiales
@@ -210,7 +211,7 @@ Notas de montaje de pruebas independientes; revíselas al montar.
 
 1. **Use el folleto v0.9.** Los anteriores muestran el controlador HAT y piezas antiguas de la pinza. La v0.9 instala un Bus Servo Adapter en ambos brazos.
 2. **M2 tornillos son difíciles de alcanzar en varios lugares.** Espere luchar contra algunos de ellos.
-3. **Las abrazaderas de la pinza funcionan bien en varillas de carbono.** Los orificios de las abrazaderas tienen un tamaño para 6.1 mm.Los diámetros de las varillas varían entre los proveedores, así que compruebe el ajuste antes del montaje.
+3. **Las abrazaderas de la pinza pueden ir justas en varillas de carbono.** Imprima la [placa de prueba de las varillas](../../../models/stl/test/Gripper%20rods%20test%20plate%20D6.0-D6.2.STL) y elija el juego de mordazas D6.0, D6.1 o D6.2. Los diámetros de las varillas varían entre proveedores, así que compruebe el ajuste antes del montaje.
 4. **Compruebe las longitudes de cable del servomotor** antes de cerrar cada junta, especialmente desde la base hasta el hombro.
 5. **El orden de montaje es incómodo en dos lugares** del folleto.Lea dos pasos antes de fijar.
 6. **Las juntas de los brazos del robot líder pueden sentirse sueltas.** Al agregar 8 × 2 mm juntas tóricas de goma entre cada servomotor y su bocina, el brazo del robot líder obtiene una fricción suave y silenciosa. Utilice dos por servomotor en las juntas 1–4 y una en las juntas 5–6.

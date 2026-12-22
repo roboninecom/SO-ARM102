@@ -12,118 +12,118 @@
 <a id="printing-the-parts"></a>
 # Impressão das peças
 
-> Confira a revisão: o 3MF da garra identifica as mandíbulas como `RB9.01.062.024`, mas a lista STEP/STL atual usa `RB9.01.062.025`. Verifique a geometria antes de imprimir; os nomes por si só não comprovam diferença entre as malhas.
+Todas as peças impressas do kit SO-ARM 102 estão em [`../models/stl/`](../../../../models/stl/).
+As fontes CAD editáveis com os mesmos nomes estão em [`../models/step/`](../../../../models/step/).
 
-Cada parte impressa do kit SO-ARM 102 está em [`../models/stl/`](../../../../models/stl).As CAD fontes editáveis com os mesmos nomes estão em [`../models/step/`](../../../../models/step).
+- `follower/` — Todas as peças do braço seguidor.
+- `leader/` — Todas as peças do braço líder.
+- `test/` — Placa de teste das hastes da garra.
 
-- `common/` — Peças comuns, incluindo caixas dos controladores.
-- `follower/` — Garra paralela e suporte da câmera.
-- `leader/` — Punho, gatilho e rotação do pulso.
+Todas as peças cabem em uma mesa de 180 × 180 mm. A maior peça, a base, mede 160 × 112.5 mm.
 
-Todas as peças se encaixam em uma placa de construção de impressora 3D 180 × 180 mm A maior parte, a base, é 160 × 112.5 mm.
-
-![Todas as partes impressas do kit](../../../../assets/images/assembly/printed-parts.jpg)
+![Todas as peças impressas do kit](../../../../assets/images/assembly/printed-parts.jpg)
 
 <a id="material"></a>
 ## Material
 
-| Localização | Material | Motivo |
+| Local | Material | Motivo |
 |---|---|---|
-| Elos do braço e suportes de servos | PET-CF, recozido se possível | Opção mais rígida e resistente ao calor testada perto de servomotores quentes |
-| Braçadeiras de garra, tampas, punho e gatilho do braço robótico líder | PETG ou PET-CF | Mais resistente contra golpes |
+| Elos do braço seguidor e suportes de servo | PET-CF, recozido se possível | Opção mais rígida e resistente ao calor testada perto de servos quentes |
+| Garra e base do seguidor | PETG-CF | Mais resistente a impactos |
+| Braço líder | PLA+ | Material barato ideal |
 
-O protótipo foi impresso em **Fiberon PET-CF17**. Em nossos testes de filamento, o recozimento reduziu a deflexão do PET-CF17 após uma hora em 65–70 °C de 3.4 mm para 0.3 mm. O recozimento também torna a peça mais frágil, portanto não recoza peças que sofrem impactos. Detalhes: [Escolhendo um filamento para braços robóticos](https://robonine.com/choosing-filament-for-robotic-arm-applications/).
-
-O braço do robô líder não carrega nenhuma carga, então PLA deve ser suficiente para ele.Isso ainda não foi testado.
+O protótipo foi impresso em **Fiberon PET-CF17**. Nos nossos testes de filamento, o recozimento reduziu a deflexão do PET-CF17 após uma hora a 65–70 °C de 3.4 mm para 0.3 mm. O recozimento também deixa a peça mais frágil; não recoza peças que recebem impacto. Detalhes: [Escolher um filamento para braços robóticos](https://robonine.com/choosing-filament-for-robotic-arm-applications/).
 
 <a id="3mf-slicer-projects"></a>
-## 3MF projetos de slicer
+## Projetos de slicer 3MF
 
-Os [3MF projetos](../models/README.md#3mf-slicer-projects) incluem orientações de peças salvas, layouts de placa e configurações de suporte. Abra-os como projetos em **Bambu Studio**, selecione sua impressora e filamento, depois corte e revise a visualização do suporte.
+Os [projetos 3MF](../models/README.md#3mf-slicer-projects) incluem orientação, layout de mesa e suportes salvos. Abra-os como projetos no **Bambu Studio**, selecione impressora e filamento, fatie e revise a prévia dos suportes.
 
-| Projeto | Perfil de filamento salvo | Altura da camada | Paredes | Camadas superiores / inferiores | Preenchimento | Peso | Tempo |
+| Projeto | Perfil de filamento salvo | Altura de camada | Paredes | Camadas superiores / inferiores | Preenchimento | Peso | Tempo |
 |---|---|---|:-:|:-:|---|:-:|:-:|
-| [Braço líder](../../../../models/3mf/SO102_leader.3mf) | Bambu PETG-CF | 0.20 mm | 3 | 5 / 4 | 15 % de giroide | 457 gr | 23 h |
-| [Braço robótico seguidor](../../../../models/3mf/SO102_follower_arms.3mf) | Fiberon PET-CF17 | 0.20 mm | 6 | 6 / 6 | 30 % cúbicos | 394 gr | 15,5 h |
-| [Garra e base do seguidor](../../../../models/3mf/SO102_follower_gripper_base.3mf) | Bambu PETG-CF | 0.20 mm | 6 | 6 / 6 | 30 % cúbicos | 287 gr | 14 h |
+| [Elos do braço seguidor](../../../../models/3mf/SO102.1.01_Follower_table_arm_links_PET-CF.3mf) | Fiberon PET-CF17 | 0.20 mm | 6 | 6 / 6 | 30 % cúbico | 394 gr | 15,5 h |
+| [Garra e base do seguidor D6.0](../../../../models/3mf/SO102.2.01_Follower_table_base_PETG-CF_%28D6.0%29.3mf) | Bambu PETG-CF | 0.20 mm | 6 | 6 / 6 | 30 % cúbico | 287 gr | 14 h |
+| [Garra e base do seguidor D6.1](../../../../models/3mf/SO102.2.01_Follower_table_base_PETG-CF_%28D6.1%29.3mf) | Bambu PETG-CF | 0.20 mm | 6 | 6 / 6 | 30 % cúbico | 287 gr | 14 h |
+| [Garra e base do seguidor D6.2](../../../../models/3mf/SO102.2.01_Follower_table_base_PETG-CF_%28D6.2%29.3mf) | Bambu PETG-CF | 0.20 mm | 6 | 6 / 6 | 30 % cúbico | 287 gr | 14 h |
+| [Braço líder](../../../../models/3mf/SO102.3.01_Leader_table_PLA+.3mf) | Bambu PLA Basic | 0.20 mm | 3 | 5 / 4 | 15 % giroide | 457 gr | 23 h |
 
-Com essas configurações, você precisará de: Fiberon PET-CF17 394 gr, Bambu PETG-CF 744 gr.
+Imprima o braço líder em **PLA+**. O projeto salvo do líder usa o preset **Bambu PLA Basic**; selecione PLA+ no slicer se esse for o filamento carregado.
 
-Todos os três salvam um perfil de bico **Bambu Lab A1, 0.4 mm**em uma placa de construção de impressora 3D**256 × 256 mm**. Peças individuais ainda se encaixam em uma placa de construção de impressora 3D 180 × 180 mm, mas os layouts fornecidos precisam ser divididos em mais placas para esse tamanho. Suportes de árvore automáticos são o padrão global; algumas peças têm substituições de suporte, configurações manuais de suporte ou bloqueadores de suporte.
+Imprima a [placa de teste das hastes](../../../../models/stl/test/Gripper%20rods%20test%20plate%20D6.0-D6.2.STL) em PETG-CF com as mesmas configurações das garras. Insira uma haste de 6 mm nos furos de 6.0, 6.1 e 6.2 mm do maior para o menor e escolha o furo com movimento suave e folga mínima. Depois imprima o projeto correspondente de garra e base **D6.0**, **D6.1** ou **D6.2**.
 
-| Layout do braço robótico Leader | Braços do seguidor | Garra e base do seguidor |
+Os projetos dos braços salvam um perfil **Bambu Lab A1, bico 0.4 mm** em uma mesa de **256 × 256 mm**. Peças individuais cabem em 180 × 180 mm, mas os layouts precisam ser divididos em mais mesas. Suportes em árvore automáticos são o padrão; algumas peças têm substituições, suportes manuais ou bloqueadores.
+
+| Layout do líder | Elos do seguidor | Garra e base do seguidor |
 |:-:|:-:|:-:|
-| ![Layout do cortador de braço robótico líder](../../../../assets/images/3d%20print/leader_3dprint_layout.png) | ![Braços do seguidor](../../../../assets/images/3d%20print/follower_3dprint_layout.png) | ![Garra e base do seguidor](../../../../assets/images/3d%20print/gripper_3dprint.png) |
+| ![Layout do líder no slicer](../../../../assets/images/3d%20print/leader_3dprint_layout.png) | ![Elos do seguidor](../../../../assets/images/3d%20print/follower_3dprint_layout.png) | ![Garra e base do seguidor](../../../../assets/images/3d%20print/gripper_3dprint.png) |
 
-<a id="test-arm-slicer-settings"></a>
-## Configurações do slicer de braço robótico de teste
+Para a engrenagem e as cremalheiras da garra use 100 % de preenchimento.
 
-Os 3MF projetos fornecidos acima usam perfis diferentes; corte-os novamente usando o slicer de impressão 3D para obter estimativas do filamento e do tempo de impressão.
+**Mais preenchimento deixa o seguidor mais rígido.** Com 100 % de preenchimento em todos os elos e 35 % na base, a deflexão da garra sob 300 g caiu de 3.4 mm para 2.34 mm. O custo é filamento e tempo: cerca de 720 g e 27 h em vez de 500 g e 21 h, sem a garra. No líder, mantenha o preenchimento baixo: ele só precisa ser leve e rápido de imprimir.
 
-| Configuração | Valor |
-|---|---|
-| Paredes | 4 |
-| Camadas superiores e inferiores | 4 |
-| Preenchimento | 25 % de giroide |
-| Suportes | Sim, conforme necessário |
-
-Para a engrenagem da pinça e as cremalheiras de engrenagens, use 100 % de preenchimento.
-
-**Mais preenchimento torna o braço do robô seguidor mais rígido.** Com 100% de preenchimento em todos os links e 35% na base, a deflexão da pinça sob 300 g caiu de 3.4 mm para 2.34 mm. O custo é filamento e tempo: cerca de 720 g e 27 h em vez de 500 g e 21 h, pinça não incluída. Para o braço do robô líder, mantenha o preenchimento baixo. Ele só precisa ser leve e rápido para imprimir.
-
-**A orientação é importante.** Os braços superiores do robô imprimem melhor inclinados, para que a superfície saia limpa e a seção fina não rache. Coloque peças longas de modo que as linhas das camadas percorram o comprimento da peça.
+**A orientação importa.** Os braços superiores imprimem melhor inclinados: a superfície sai limpa e a seção fina não racha. Disponha peças longas para que as camadas sigam o comprimento.
 
 <a id="part-list"></a>
 ## Lista de peças
 
-As quantidades são para um kit completo: um braço de robô seguidor e um braço de robô líder.
+As quantidades são para um kit completo: um seguidor e um líder.
 
-<a id="common-parts-both-arms"></a>
-### Peças comuns, ambos os braços do robô
+<a id="follower-arm"></a>
+### Braço seguidor
 
-| Código da peça | Nome | Qtd. |
+| Número da peça | Nome | Qtd. |
 |---|---|:-:|
-| SO102.02.010 | Base | 2 |
-| SO102.02.020 | Anel da base | 2 |
-| SO102.02.030 | Arruela da base | 2 |
-| SO102.02.040 | Placa superior da base | 2 |
-| SO102.02.050 | Anel inferior | 2 |
-| SO102.02.060 | Suporte inferior do servo | 2 |
-| SO102.02.070 | Elo inferior | 4 |
-| SO102.02.080 | Elo superior esquerdo | 2 |
-| SO102.02.080-01 | Elo superior direito | 2 |
-| SO102.02.090 | Suporte do punho | 2 |
-| SO102.02.110 | Suporte da placa do líder | 2 |
-| SO102.02.110-01 | Tampa da placa do líder | 2 |
-| SO102.02.130 | Presilha de cabo | 4 |
-
-<a id="follower-only"></a>
-### Braço de robô seguidor apenas
-
-| Código da peça | Nome | Qtd. |
-|---|---|:-:|
+| SO102.02.010 | Base | 1 |
+| SO102.02.020 | Anel da base | 1 |
+| SO102.02.030 | Arruela da base | 1 |
+| SO102.02.040 | Placa superior inferior | 1 |
+| SO102.02.050 | Anel inferior | 1 |
+| SO102.02.060 | Suporte inferior do servo | 1 |
+| SO102.02.070 | Braço inferior esquerdo | 1 |
+| SO102.02.070-01 | Braço inferior direito | 1 |
+| SO102.02.080 | Braço superior esquerdo | 1 |
+| SO102.02.080-01 | Braço superior direito | 1 |
+| SO102.02.090 | Suporte do punho | 1 |
+| SO102.02.101 | Suporte da placa | 1 |
+| SO102.02.101-01 | Tampa da placa | 1 |
+| SO102.02.130 | Presilha de cabo | 1 |
 | RB9.01.062.012 | Estrutura principal (D6.1) | 1 |
-| RB9.01.062.025 | Mandíbula (D6.1) | 2 |
+| RB9.01.062.025 | Garra (D6.0, D6.1 ou D6.2) | 2 |
 | RB9.01.062.030 | Cremalheira | 2 |
 | RB9.01.062.040 | Engrenagem da garra | 1 |
 | RB9.01.062.050 | Arruela | 2 |
-| RB9.01.062.100 | Pino | 2 |
 | RB9.01.062.075 | Suporte da câmera | 1 |
 | RB9.01.062.090 | Espaçador da câmera | 1 |
+| RB9.01.062.100 | Pino | 2 |
 
-`(D6.1)` significa que os orifícios da haste são dimensionados para 6.1 mm Veja os problemas conhecidos no README principal se a pinça estiver apertada.
+`D6.0`, `D6.1` e `D6.2` significam furos de haste de 6.0 mm, 6.1 mm ou 6.2 mm. Escolha o tamanho com a placa de teste. O STL da estrutura principal fornecido agora é D6.1.
 
-<a id="leader-only"></a>
-### Braço de robô líder apenas
+<a id="leader-arm"></a>
+### Braço líder
 
-| Código da peça | Nome | Qtd. |
+| Número da peça | Nome | Qtd. |
 |---|---|:-:|
-| — | Manipulador SO102 | 1 |
-| — | Acionador SO102 | 1 |
-| — | SO102 Rolo de pulso | 1 |
+| — | Punho SO102 | 1 |
+| — | Gatilho SO102 | 1 |
+| — | Arruela SO102 | 1 |
+| — | Rotação do punho SO102 | 1 |
+| SO102.02.010 | Base | 1 |
+| SO102.02.020 | Anel da base | 1 |
+| SO102.02.030 | Arruela da base | 1 |
+| SO102.02.040 | Placa superior inferior | 1 |
+| SO102.02.050 | Anel inferior | 1 |
+| SO102.02.060 | Suporte inferior do servo | 1 |
+| SO102.02.070 | Braço inferior esquerdo | 1 |
+| SO102.02.070-01 | Braço inferior direito | 1 |
+| SO102.02.080 | Braço superior esquerdo | 1 |
+| SO102.02.080-01 | Braço superior direito | 1 |
+| SO102.02.090 | Suporte do punho | 1 |
+| SO102.02.101 | Suporte da placa | 1 |
+| SO102.02.101-01 | Tampa da placa | 1 |
+| SO102.02.130 | Presilha de cabo | 1 |
 
 <a id="about-the-stl-files"></a>
 ## Sobre os arquivos STL
 
-Os STL arquivos foram exportados das STEP fontes com uma tolerância de acordes de 0.02 mm Se você alterar uma parte, edite o STEP e exporte um novo STL com o mesmo nome.
+Os arquivos STL foram exportados das fontes STEP com tolerância de corda de 0.02 mm. Se alterar uma peça, edite o STEP e exporte um novo STL com o mesmo nome.
 <!-- /translated-content -->

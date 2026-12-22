@@ -104,7 +104,8 @@
 
 单个零件适合 180 × 180 mm 3D 打印机构造板,最大的部件长度为 160 mm。 所提供的 3MF 板布局使用 256 × 256 mm 3D 打印机构造板。
 
-- 3MF 切片机项目,带有保存的方向和支撑设置:[`models/3mf/` ](../../../models/3mf) — [领导机器人臂 ](../../../models/3mf/SO102_leader.3mf) , [跟随机器人臂 ](../../../models/3mf/SO102_follower_arms.3mf) , [从动臂夹爪与底座](../../../models/3mf/SO102_follower_gripper_base.3mf)
+- 3MF 切片机项目,带有保存的方向和支撑设置:[`models/3mf/` ](../../../models/3mf) — [领导机器人臂 ](../../../models/3mf/SO102.3.01_Leader_table_PLA+.3mf) , [跟随机器人臂 ](../../../models/3mf/SO102.1.01_Follower_table_arm_links_PET-CF.3mf) , [从动臂夹爪与底座 D6.0](../../../models/3mf/SO102.2.01_Follower_table_base_PETG-CF_%28D6.0%29.3mf), [D6.1](../../../models/3mf/SO102.2.01_Follower_table_base_PETG-CF_%28D6.1%29.3mf), [D6.2](../../../models/3mf/SO102.2.01_Follower_table_base_PETG-CF_%28D6.2%29.3mf)
+- 打印[导杆配合测试板](../../../models/stl/test/Gripper%20rods%20test%20plate%20D6.0-D6.2.STL)后选择 D6.0、D6.1 或 D6.2。主动臂使用 PLA+ 打印。
 - 项目内容和打印机配置文件: [models/README.md ](models/README.md)
 - STL文件,准备切片:[`models/stl/` ](../../../models/stl)
 - STEP来源：[`models/step/`](../../../models/step)
@@ -181,12 +182,12 @@
 
 ```
 ├── models/
-│   ├── 3mf/                 # 切片机项目:领导者机器人臂,跟随者机器人臂,抓具和板箱
-│   ├── stl/                 # 打印準備網格
-│   │   ├── common/          # 共用零件，包括控制器外壳
-│   │   ├── follower/        # 平行夹爪和相机支架
-│   │   └── leader/          # 手柄、扳机和腕部旋转件
-│   └── step/                # CAD 源代码,与 stl / 相同的布局
+│   ├── 3mf/                 # 切片项目：主动臂、从动臂连杆、夹爪与底座
+│   ├── stl/                 # 打印网格
+│   │   ├── follower/        # 从动臂的全部零件
+│   │   ├── leader/          # 主动臂的全部零件
+│   │   └── test/            # 夹爪导杆配合测试板
+│   └── step/                # CAD 源文件，follower/ 和 leader/
 ├── docs/
 │   ├── printing.md          # 材料、切片机设置、数量
 │   ├── bom.md               # 物料清单
@@ -210,7 +211,7 @@
 
 1. **请使用 v0.9 手册。** 旧版手册展示 HAT 控制器和旧版夹爪零件。v0.9 为两只机械臂均安装 Bus Servo Adapter。
 2. **M2 螺丝在几个地方很难触及。** 预计会与其中一些人战斗。
-3. **夹持器夹具在碳棒上运行时紧固。** 夹持孔尺寸为 6.1 mm。 杆直径因供应商而异,因此在装配前检查适合性。
+3. **夹持器夹具在碳棒上运行时紧固。** 打印[导杆配合测试板](../../../models/stl/test/Gripper%20rods%20test%20plate%20D6.0-D6.2.STL)，并选择 D6.0、D6.1 或 D6.2 夹爪套件。杆直径因供应商而异，因此在装配前检查配合。
 4. ** 在关闭每个接头之前检查伺服电机的电缆长度,特别是从底座到肩部。
 5. ** 装配顺序在小册子的两个地方有些不对劲。 在固定前请提前阅读两步。
 6. **主臂关节可能感觉偏松。** 在每个舵机与舵盘之间加入 8 × 2 mm 橡胶 O 形圈，可使主臂产生平滑、安静的摩擦。关节 1–4 每个舵机使用两个，关节 5–6 每个使用一个。

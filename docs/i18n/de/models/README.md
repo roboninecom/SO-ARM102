@@ -14,32 +14,42 @@
 
 | Ordner | Inhalt |
 |---|---|
-| `3mf/` | Bambu Studio Projekte mit gespeicherten Plattenlayouts, Ausrichtung und Stützeinstellungen |
-| `stl/` | Druckfertige Netze, binär STL, Millimeter |
-| `step/` | CAD-Einzelteile und Baugruppen |
+| `3mf/` | Bambu-Studio-Projekte mit gespeicherten Layouts, Ausrichtung und Stützen |
+| `stl/` | Druckfertige Netze, binäres STL, Millimeter |
+| `step/` | CAD-Teile und Baugruppen |
 
-Die Ordner `stl/` und `step/` verwenden die gleiche Aufteilung:
+Die Ordner `stl/` und `step/` verwenden dieselbe Aufteilung:
 
-- `common/` — Gemeinsame Teile einschließlich Controllergehäuse.
-- `follower/` — Parallelgreifer und Kamerahalterung.
-- `leader/` — Griff, Abzug und Handgelenkrotation.
+- `follower/` — Alle Teile des Follower-Arms.
+- `leader/` — Alle Teile des Leader-Arms.
+
+`stl/test/` enthält die Prüfplatte für die Greiferstangen.
 
 <a id="3mf-slicer-projects"></a>
-## 3MF Slicer-Projekte
+## 3MF-Slicer-Projekte
 
 | Projekt | Inhalt | Gespeichertes Filamentprofil |
 |---|---|---|
-| [SO102_leader.3mf](../../../../models/3mf/SO102_leader.3mf) | Ein Führer Roboterarm: Roboterarmteile, Griff, Abzug, Handgelenkrolle und Brettfall | Bambu PETG-CF |
-| [SO102_follower_arms.3mf](../../../../models/3mf/SO102_follower_arms.3mf) | Roboterarmteile eines Anhängerroboterarms | Fiberon PET-CF17 |
-| [SO102_follower_gripper_base.3mf](../../../../models/3mf/SO102_follower_gripper_base.3mf) | Greifer und Basis des Followers; Gemeinsame Teile einschließlich Controllergehäuse | Bambu PETG-CF |
+| [SO102.1.01_Follower_table_arm_links_PET-CF.3mf](../../../../models/3mf/SO102.1.01_Follower_table_arm_links_PET-CF.3mf) | Follower-Armglieder und Basishalter | Fiberon PET-CF17 |
+| [Greifer und Basis D6.0](../../../../models/3mf/SO102.2.01_Follower_table_base_PETG-CF_%28D6.0%29.3mf) | Follower-Greifer und Basis, 6.0 mm Bohrungen | Bambu PETG-CF |
+| [Greifer und Basis D6.1](../../../../models/3mf/SO102.2.01_Follower_table_base_PETG-CF_%28D6.1%29.3mf) | Follower-Greifer und Basis, 6.1 mm Bohrungen | Bambu PETG-CF |
+| [Greifer und Basis D6.2](../../../../models/3mf/SO102.2.01_Follower_table_base_PETG-CF_%28D6.2%29.3mf) | Follower-Greifer und Basis, 6.2 mm Bohrungen | Bambu PETG-CF |
+| [SO102.3.01_Leader_table_PLA+.3mf](../../../../models/3mf/SO102.3.01_Leader_table_PLA+.3mf) | Vollständiger Leader-Arm | Bambu PLA Basic |
+| [aruco_cube.3mf](../../../../models/3mf/aruco_cube.3mf) | Aruco-Würfelteile | Bambu PLA |
+| [colored_figures.3mf](../../../../models/3mf/colored_figures.3mf) | Figuren in 3 Farben und 4 Typen | Bambu PLA |
 
-Öffnen Sie diese Dateien als Projekte in **Bambu Studio**, um die gespeicherten Einstellungen beizubehalten. Alle drei verwenden das Düsenprofil **Bambu Lab A1, 0.4 mm und jeweils eine Platte **256 × 256 mm**. Wählen Sie vor dem Schneiden Drucker, Düse und Filament aus. Für eine kleinere 3D-Druckerbauplatte teilen Sie die Teile auf zusätzliche Platten auf, wobei ihre Orientierungen und Stützeinstellungen beibehalten werden.
+Öffnen Sie diese Dateien als Projekte in **Bambu Studio**, um die Einstellungen zu behalten. Die Armprojekte verwenden das Profil **Bambu Lab A1, 0.4 mm Düse** auf einem Bett von **256 × 256 mm**. Wählen Sie Drucker, Düse und Filament vor dem Slicen. Für ein kleineres Bett verteilen Sie die Teile auf weitere Platten und behalten Ausrichtung und Stützen.
 
-Für einen Leader-Roboterarm + einen Follower-Roboterarm drucken Sie alle drei Projekte einmal aus. Die Roboterarmprojekte enthalten jeweils die gemeinsamen Teile für einen Roboterarm. Es ist nicht erforderlich, ein separates gemeinsames Set zu drucken.
+Drucken Sie den Leader aus **PLA+**. Das gespeicherte Leader-Projekt verwendet das Preset **Bambu PLA Basic**; wählen Sie PLA+ im Slicer, wenn Sie dieses Filament laden.
 
-Gespeicherte Einstellungen und Layout-Vorschauen sind in [docs/printing.md](../docs/printing.md#3mf-slicer-projects).
+Für einen Leader und einen Follower drucken Sie das Leader-Projekt, das Follower-Armglieder-Projekt und ein Greifer-und-Basis-Projekt.
 
-Teilenummern, Mengen und Druckeinstellungen finden Sie in [docs/printing.md](../docs/printing.md).
+Gespeicherte Einstellungen, Layouts, Teilenummern, Mengen und Druckdaten stehen in [docs/printing.md](../docs/printing.md).
 
-Drucken Sie die [Prüfplatte für Führungsstangen](../../../../models/stl/test/Gripper%20test%20plate%20star%20holes%206.0-6.3.STL) mit demselben Material und denselben Einstellungen wie die Greifbacken. Prüfen Sie die Bohrungen von 6.0–6.3 mm von groß nach klein auf leichtgängigen Sitz mit minimalem Spiel. Enthalten sind nur D6.1-Greifbacken; andere Ergebnisse erfordern vor dem Druck eine passende Version. Die Prüfplatte ist kein Bausatzteil.
+<a id="test-plate-for-gripper-rods"></a>
+## Prüfplatte für Greiferstangen
+
+![Prüfplatte für die Greiferstangen](../../../../assets/images/3d%20print/rod-test-plate.png)
+
+Damit der Follower-Greifer leicht läuft, passen Sie die Klemmbohrung an den Stangendurchmesser an. Drucken Sie die [Prüfplatte](../../../../models/stl/test/Gripper%20rods%20test%20plate%20D6.0-D6.2.STL) mit demselben Material und denselben Einstellungen wie die Klemmbacken (PETG-CF). Stecken Sie eine 6 mm Stange von groß nach klein in die Löcher 6.0–6.2 mm und wählen Sie das Loch mit leichtgängigem Sitz und minimalem Spiel. Drucken Sie danach das passende 3MF für Greifer und Basis **D6.0**, **D6.1** oder **D6.2**.
 <!-- /translated-content -->
