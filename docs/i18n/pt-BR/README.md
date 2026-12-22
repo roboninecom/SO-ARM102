@@ -104,7 +104,8 @@ Prefere um kit pronto? **[Comprar o SO-ARM 102 kit](https://robonine.com/shop/so
 
 As peças individuais se encaixam em uma placa de construção de impressora 3D 180 × 180 mm. A maior parte tem 160 mm comprimento. Os layouts de placa 3MF fornecidos usam uma placa de construção de impressora 3D 256 × 256 mm.
 
-- 3MF projetos de slicer com configurações salvas de orientação e suporte: [`models/3mf/`](../../../models/3mf) — [braço robótico líder](../../../models/3mf/SO102_leader.3mf), [braço robótico seguidor](../../../models/3mf/SO102_follower_arms.3mf), [Garra e base do seguidor](../../../models/3mf/SO102_follower_gripper_base.3mf)
+- 3MF projetos de slicer com configurações salvas de orientação e suporte: [`models/3mf/`](../../../models/3mf) — [braço robótico líder](../../../models/3mf/SO102.3.01_Leader_table_PLA+.3mf), [braço robótico seguidor](../../../models/3mf/SO102.1.01_Follower_table_arm_links_PET-CF.3mf), [Garra e base do seguidor D6.0](../../../models/3mf/SO102.2.01_Follower_table_base_PETG-CF_%28D6.0%29.3mf), [D6.1](../../../models/3mf/SO102.2.01_Follower_table_base_PETG-CF_%28D6.1%29.3mf), [D6.2](../../../models/3mf/SO102.2.01_Follower_table_base_PETG-CF_%28D6.2%29.3mf)
+- Escolha D6.0, D6.1 ou D6.2 depois de imprimir a [placa de teste das hastes](../../../models/stl/test/Gripper%20rods%20test%20plate%20D6.0-D6.2.STL). Imprima o líder em PLA+.
 - Conteúdo do projeto e perfis de impressora: [models/README.md](models/README.md)
 - STL arquivos, prontos para cortar: [`models/stl/`](../../../models/stl)
 - STEP fontes: [`models/step/`](../../../models/step)
@@ -181,12 +182,12 @@ A exportação autônoma atual está em [`simulation/urdf/`](../../../simulation
 
 ```
 ├── models/
-│   ├── 3mf/                 # Projetos do cortador: braço de robô líder, braço de robô seguidor, garra e caixa da placa
+│   ├── 3mf/                 # Projetos de slicer: líder, elos do seguidor, garra e base
 │   ├── stl/                 # Malhas prontas para impressão
-│   │   ├── common/          # Peças comuns, incluindo caixas dos controladores
-│   │   ├── follower/        # Garra paralela e suporte da câmera
-│   │   └── leader/          # Punho, gatilho e rotação do pulso
-│   └── step/                # CAD fontes, mesmo layout que stl/
+│   │   ├── follower/        # Todas as peças do braço seguidor
+│   │   ├── leader/          # Todas as peças do braço líder
+│   │   └── test/            # Placa de teste das hastes
+│   └── step/                # Fontes CAD, follower/ e leader/
 ├── docs/
 │   ├── printing.md          # Material, configurações do slicer, quantidades
 │   ├── bom.md               # Lista de materiais
@@ -210,7 +211,7 @@ Notas de montagem de testes independentes; confira durante a montagem.
 
 1. **Use o livreto v0.9.** Os anteriores mostram o controlador HAT e peças antigas da garra. A v0.9 instala um Bus Servo Adapter nos dois braços.
 2. **M2 parafusos são difíceis de alcançar em vários lugares.** Espere lutar contra alguns deles.
-3. **As braçadeiras da pinça funcionam firmemente em hastes de carbono.** Os orifícios das braçadeiras são dimensionados para 6.1 mm.Os diâmetros das hastes variam entre fornecedores, portanto verifique o ajuste antes da montagem.
+3. **As braçadeiras da pinça funcionam firmemente em hastes de carbono.** Imprima a [placa de teste das hastes](../../../models/stl/test/Gripper%20rods%20test%20plate%20D6.0-D6.2.STL) e escolha o conjunto de garras D6.0, D6.1 ou D6.2. Os diâmetros das hastes variam entre fornecedores, portanto verifique o ajuste antes da montagem.
 4. **Verifique os comprimentos dos cabos do servomotor** antes de fechar cada junta, especialmente da base para o ombro.
 5. **A ordem de montagem é estranha em dois lugares** do livreto.Leia dois passos antes de fixar.
 6. **As articulações do braço do robô líder podem parecer soltas.** A adição de 8 × 2 mm anéis de borracha entre cada servomotor e sua buzina dá ao braço do robô líder um atrito suave e silencioso. Use dois por servomotor nas articulações 1–4 e um nas articulações 5–6.

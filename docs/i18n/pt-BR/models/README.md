@@ -14,32 +14,42 @@
 
 | Pasta | Conteúdo |
 |---|---|
-| `3mf/` | Bambu Studio projetos com layouts de placa salvos, orientação e configurações de suporte |
-| `stl/` | Malhas prontas para impressão, binário STL, milímetros |
-| `step/` | Peças e conjuntos CAD |
+| `3mf/` | Projetos do Bambu Studio com layouts, orientação e suportes salvos |
+| `stl/` | Malhas prontas para impressão, STL binário, milímetros |
+| `step/` | Peças e montagens CAD |
 
 As pastas `stl/` e `step/` usam a mesma divisão:
 
-- `common/` — Peças comuns, incluindo caixas dos controladores.
-- `follower/` — Garra paralela e suporte da câmera.
-- `leader/` — Punho, gatilho e rotação do pulso.
+- `follower/` — Todas as peças do braço seguidor.
+- `leader/` — Todas as peças do braço líder.
+
+`stl/test/` contém a placa de teste das hastes da garra.
 
 <a id="3mf-slicer-projects"></a>
-## 3MF projetos de slicer
+## Projetos de slicer 3MF
 
 | Projeto | Conteúdo | Perfil de filamento salvo |
 |---|---|---|
-| [SO102_leader.3mf](../../../../models/3mf/SO102_leader.3mf) | Um braço de robô líder: peças do braço do robô, punho, gatilho, rolo do pulso e caso da placa | Bambu PETG-CF |
-| [SO102_follower_arms.3mf](../../../../models/3mf/SO102_follower_arms.3mf) | Peças do braço robótico de um seguidor robot arm | Fiberon PET-CF17 |
-| [SO102_follower_gripper_base.3mf](../../../../models/3mf/SO102_follower_gripper_base.3mf) | Garra e base do seguidor; Peças comuns, incluindo caixas dos controladores | Bambu PETG-CF |
+| [SO102.1.01_Follower_table_arm_links_PET-CF.3mf](../../../../models/3mf/SO102.1.01_Follower_table_arm_links_PET-CF.3mf) | Elos do seguidor e suporte da base | Fiberon PET-CF17 |
+| [Garra e base D6.0](../../../../models/3mf/SO102.2.01_Follower_table_base_PETG-CF_%28D6.0%29.3mf) | Garra e base do seguidor, furos de 6.0 mm | Bambu PETG-CF |
+| [Garra e base D6.1](../../../../models/3mf/SO102.2.01_Follower_table_base_PETG-CF_%28D6.1%29.3mf) | Garra e base do seguidor, furos de 6.1 mm | Bambu PETG-CF |
+| [Garra e base D6.2](../../../../models/3mf/SO102.2.01_Follower_table_base_PETG-CF_%28D6.2%29.3mf) | Garra e base do seguidor, furos de 6.2 mm | Bambu PETG-CF |
+| [SO102.3.01_Leader_table_PLA+.3mf](../../../../models/3mf/SO102.3.01_Leader_table_PLA+.3mf) | Braço líder completo | Bambu PLA Basic |
+| [aruco_cube.3mf](../../../../models/3mf/aruco_cube.3mf) | Peças do cubo Aruco | Bambu PLA |
+| [colored_figures.3mf](../../../../models/3mf/colored_figures.3mf) | Figuras de 3 cores e 4 tipos | Bambu PLA |
 
-Abra esses arquivos como projetos em **Bambu Studio**para manter as configurações salvas. Todos os três usam o perfil de bico**Bambu Lab A1, 0.4 mm**e uma placa**256 × 256 mm** cada. Selecione sua impressora, bico e filamento antes de cortar. Para uma placa de construção de impressora 3D menor, divida as peças em placas adicionais, preservando suas orientações e configurações de suporte.
+Abra estes arquivos como projetos no **Bambu Studio** para manter as configurações. Os projetos dos braços usam o perfil **Bambu Lab A1, bico 0.4 mm** em uma mesa de **256 × 256 mm**. Selecione impressora, bico e filamento antes de fatiar. Para uma mesa menor, divida as peças em mesas extras preservando orientação e suportes.
 
-Para um braço de robô líder + um braço de robô seguidor, imprima todos os três projetos uma vez.Os projetos do braço de robô incluem as peças comuns para um braço de robô; não há necessidade de imprimir um conjunto comum separado.
+Imprima o braço líder em **PLA+**. O projeto salvo do líder usa o preset **Bambu PLA Basic**; selecione PLA+ no slicer se esse for o filamento carregado.
 
-Configurações salvas e visualizações de layout estão em [docs/printing.md](../docs/printing.md#3mf-slicer-projects).
+Para um líder e um seguidor, imprima o projeto do líder, o projeto dos elos do seguidor e um projeto de garra e base.
 
-Os números de peça, quantidades e configurações de impressão estão em [docs/printing.md](../docs/printing.md).
+Configurações salvas, layouts, números de peça, quantidades e impressão estão em [docs/printing.md](../docs/printing.md).
 
-Imprima a [placa de teste das hastes](../../../../models/stl/test/Gripper%20test%20plate%20star%20holes%206.0-6.3.STL) com o mesmo material e configurações das garras. Teste os furos de 6.0–6.3 mm do maior para o menor, buscando movimento suave com folga mínima. Apenas garras D6.1 estão incluídas; outro resultado exige uma versão correspondente antes da impressão. A placa é uma ferramenta de teste, não uma peça do kit.
+<a id="test-plate-for-gripper-rods"></a>
+## Placa de teste das hastes da garra
+
+![Placa de teste das hastes da garra](../../../../assets/images/3d%20print/rod-test-plate.png)
+
+Para a garra do seguidor se mover com suavidade, ajuste o furo das garras ao diâmetro da haste. Imprima a [placa de teste](../../../../models/stl/test/Gripper%20rods%20test%20plate%20D6.0-D6.2.STL) com o mesmo material e configurações das garras (PETG-CF). Insira uma haste de 6 mm nos furos de 6.0–6.2 mm do maior para o menor e escolha o furo com movimento suave e folga mínima. Depois imprima o 3MF correspondente de garra e base **D6.0**, **D6.1** ou **D6.2**.
 <!-- /translated-content -->

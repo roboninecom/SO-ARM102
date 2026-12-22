@@ -104,7 +104,8 @@ Bevorzugen Sie ein fertiges Kit? **[Kaufen Sie das SO-ARM 102-Kit](https://robon
 
 Die einzelnen Teile passen auf eine 180 × 180 mm 3D-Druckerbauplatte. Das größte Teil ist 160 mm lang, die mitgelieferten 3MF Plattenlayouts verwenden eine 256 × 256 mm 3D-Druckerbauplatte.
 
-- 3MF Slicer-Projekte mit gespeicherten Orientierungs- und Stützeinstellungen: [`models/3mf/`](../../../models/3mf) — [führender Roboterarm](../../../models/3mf/SO102_leader.3mf), [Nachfolgerroboterarm](../../../models/3mf/SO102_follower_arms.3mf), [Greifer und Basis des Followers](../../../models/3mf/SO102_follower_gripper_base.3mf)
+- 3MF Slicer-Projekte mit gespeicherten Orientierungs- und Stützeinstellungen: [`models/3mf/`](../../../models/3mf) — [führender Roboterarm](../../../models/3mf/SO102.3.01_Leader_table_PLA+.3mf), [Nachfolgerroboterarm](../../../models/3mf/SO102.1.01_Follower_table_arm_links_PET-CF.3mf), [Greifer und Basis des Followers D6.0](../../../models/3mf/SO102.2.01_Follower_table_base_PETG-CF_%28D6.0%29.3mf), [D6.1](../../../models/3mf/SO102.2.01_Follower_table_base_PETG-CF_%28D6.1%29.3mf), [D6.2](../../../models/3mf/SO102.2.01_Follower_table_base_PETG-CF_%28D6.2%29.3mf)
+- Wählen Sie D6.0, D6.1 oder D6.2 nach dem Druck der [Prüfplatte für die Stangen](../../../models/stl/test/Gripper%20rods%20test%20plate%20D6.0-D6.2.STL). Drucken Sie den Leader aus PLA+.
 - Projektinhalte und Druckerprofile: [models/README.md](models/README.md)
 - STL Dateien, bereit zum Schneiden: [`models/stl/`](../../../models/stl)
 - STEP sources: [`models/step/`](../../../models/step)
@@ -181,12 +182,12 @@ Der aktuelle Standalone-Export befindet sich in [`simulation/urdf/`](../../../si
 
 ```
 ├── models/
-│   ├── 3mf/                 # Slicer-Projekte: Leader Roboterarm, Follower Roboterarm, Greifer und Board Case
+│   ├── 3mf/                 # Slicer-Projekte: Leader, Follower-Armglieder, Greifer und Basis
 │   ├── stl/                 # Druckfertige Netze
-│   │   ├── common/          # Gemeinsame Teile einschließlich Controllergehäuse
-│   │   ├── follower/        # Parallelgreifer und Kamerahalterung
-│   │   └── leader/          # Griff, Abzug und Handgelenkrotation
-│   └── step/                # CAD Quellen, gleiches Layout wie stl/
+│   │   ├── follower/        # Alle Teile des Follower-Arms
+│   │   ├── leader/          # Alle Teile des Leader-Arms
+│   │   └── test/            # Prüfplatte für die Greiferstangen
+│   └── step/                # CAD-Quellen, follower/ und leader/
 ├── docs/
 │   ├── printing.md          # Material, Schneideinstellungen, Mengen
 │   ├── bom.md               # Stückliste
@@ -210,7 +211,7 @@ Hinweise aus unabhängigen Testaufbauten; beim Zusammenbau beachten.
 
 1. **Verwenden Sie Heft v0.9.** Frühere Hefte zeigen den HAT-Controller und alte Greiferteile. In v0.9 wird an beiden Armen ein Bus Servo Adapter montiert.
 2. **M2 Schrauben sind an mehreren Stellen schwer zu erreichen.** Erwarte, dass du gegen einige von ihnen kämpfen musst.
-3. **Die Greiferklemmen laufen fest auf Carbonstäben.** Die Klemmbohrungen sind für 6.1 mm dimensioniert.Stangendurchmesser variieren je nach Hersteller, überprüfen Sie daher vor der Montage die Passform.
+3. **Die Greiferklemmen laufen fest auf Carbonstäben.** Drucken Sie die [Prüfplatte für die Stangen](../../../models/stl/test/Gripper%20rods%20test%20plate%20D6.0-D6.2.STL) und wählen Sie den Klemmbackensatz D6.0, D6.1 oder D6.2. Stangendurchmesser variieren je nach Hersteller, überprüfen Sie daher vor der Montage die Passform.
 4. **Überprüfen Sie die Kabellängen der Servomotoren**, bevor Sie jede Verbindung schließen, insbesondere von der Basis bis zur Schulter.
 5. **Die Montagereihenfolge ist an zwei Stellen unübersichtlich** Lesen Sie vor dem Befestigen zwei Schritte voraus.
 6. **Die Gelenke des Leader-Roboterarms können sich locker anfühlen.** Durch das Hinzufügen von 8 × 2 mm Gummi-O-Ringen zwischen jedem Servomotor und seinem Horn erhält der Leader-Roboterarm eine glatte, leise Reibung. Verwenden Sie zwei pro Servomotor an den Gelenken 1–4 und einen an den Gelenken 5–6.

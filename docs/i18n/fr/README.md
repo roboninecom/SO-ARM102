@@ -104,7 +104,8 @@ Préférez-vous un kit prêt ? **[Achetez le kit SO-ARM 102](https://robonine.co
 
 Les pièces individuelles s'adaptent à une plaque de construction d'imprimante 3D 180 × 180 mm. La plus grande partie est longue de 160 mm.Les 3MF plans de plaques fournis utilisent une plaque de construction d'imprimante 3D 256 × 256 mm.
 
-- 3MF projets de trancheuse avec des paramètres d'orientation et de support enregistrés: [`models/3mf/`](../../../models/3mf) — [bras robot leader](../../../models/3mf/SO102_leader.3mf), [bras robot suiveur](../../../models/3mf/SO102_follower_arms.3mf), [Pince et base du suiveur](../../../models/3mf/SO102_follower_gripper_base.3mf)
+- 3MF projets de trancheuse avec des paramètres d'orientation et de support enregistrés: [`models/3mf/`](../../../models/3mf) — [bras robot leader](../../../models/3mf/SO102.3.01_Leader_table_PLA+.3mf), [bras robot suiveur](../../../models/3mf/SO102.1.01_Follower_table_arm_links_PET-CF.3mf), [Pince et base du suiveur D6.0](../../../models/3mf/SO102.2.01_Follower_table_base_PETG-CF_%28D6.0%29.3mf), [D6.1](../../../models/3mf/SO102.2.01_Follower_table_base_PETG-CF_%28D6.1%29.3mf), [D6.2](../../../models/3mf/SO102.2.01_Follower_table_base_PETG-CF_%28D6.2%29.3mf)
+- Choisissez D6.0, D6.1 ou D6.2 après avoir imprimé la [plaque d'essai des tiges](../../../models/stl/test/Gripper%20rods%20test%20plate%20D6.0-D6.2.STL). Imprimez le leader en PLA+.
 - Contenu du projet et profils d'imprimante: [models/README.md](models/README.md)
 - STL fichiers, prêts à trancher: [`models/stl/`](../../../models/stl)
 - STEP sources: [`models/step/`](../../../models/step)
@@ -181,12 +182,12 @@ L'exportation autonome actuelle est dans [`simulation/urdf/`](../../../simulatio
 
 ```
 ├── models/
-│   ├── 3mf/                 # Projets de trancheuse: bras robot leader, bras robot disciple, pince et boîtier
+│   ├── 3mf/                 # Projets de slicer: leader, segments du suiveur, pince et base
 │   ├── stl/                 # Maillages prêts à imprimer
-│   │   ├── common/          # Pièces communes, dont les boîtiers de contrôleur
-│   │   ├── follower/        # Pince parallèle et support de caméra
-│   │   └── leader/          # Poignée, gâchette et rotation du poignet
-│   └── step/                # CAD sources, même disposition que stl/
+│   │   ├── follower/        # Toutes les pièces du bras suiveur
+│   │   ├── leader/          # Toutes les pièces du bras leader
+│   │   └── test/            # Plaque d'essai des tiges
+│   └── step/                # Sources CAD, follower/ et leader/
 ├── docs/
 │   ├── printing.md          # Matériau, réglages de trancheuse, quantités
 │   ├── bom.md               # Nomenclature
@@ -210,7 +211,7 @@ Remarques issues de tests indépendants ; vérifiez-les au montage.
 
 1. **Utilisez le livret v0.9.** Les anciens livrets montrent le contrôleur HAT et les anciennes pièces de pince. La v0.9 installe un Bus Servo Adapter sur les deux bras.
 2. **M2 vis sont difficiles à atteindre dans plusieurs endroits.** Attendez-vous à combattre quelques-uns d'entre eux.
-3. **Les pinces de préhension sont serrées sur les tiges en carbone.** Les trous de serrage sont dimensionnés pour 6.1 mm.Le diamètre des tiges varie selon les fournisseurs, vérifiez donc l'ajustement avant le montage.
+3. **Les pinces de préhension sont serrées sur les tiges en carbone.** Imprimez la [plaque d'essai des tiges](../../../models/stl/test/Gripper%20rods%20test%20plate%20D6.0-D6.2.STL) et choisissez le jeu de mâchoires D6.0, D6.1 ou D6.2. Le diamètre des tiges varie selon les fournisseurs, vérifiez donc l'ajustement avant le montage.
 4. **Vérifiez les longueurs de câble du servomoteur** avant de fermer chaque joint, en particulier de la base à l'épaule.
 5. **L'ordre de montage est maladroit à deux endroits** du livret.Lire deux étapes avant la fixation.
 6. **Les articulations du bras robot leader peuvent sembler lâches.** En ajoutant 8 × 2 mm joints toriques en caoutchouc entre chaque servomoteur et son claxon, le bras robot leader obtient un frottement doux et silencieux. Utilisez deux par servomoteur sur les articulations 1–4 et une sur les articulations 5–6.

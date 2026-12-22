@@ -7,8 +7,9 @@
 Every printed part of the SO-ARM 102 kit is in [`../models/stl/`](../models/stl/).
 The editable CAD sources with the same names are in [`../models/step/`](../models/step/).
 
-- `follower/` — All parts for Follower arm.
-- `leader/` — All parts for Leader arm.
+- `follower/` — All parts for the follower arm.
+- `leader/` — All parts for the leader arm.
+- `test/` — Gripper rod-fit test plate.
 
 All parts fit a 180 × 180 mm bed. The largest part, the base, is 160 × 112.5 mm.
 
@@ -36,10 +37,16 @@ printer and filament, then slice and review the support preview.
 | Project | Saved filament profile | Layer height | Walls | Top / bottom layers | Infill | Weight | Time |
 |---|---|---|:-:|:-:|---|:-:|:-:|
 | [Follower arm links](../models/3mf/SO102.1.01_Follower_table_arm_links_PET-CF.3mf) | Fiberon PET-CF17 | 0.20 mm | 6 | 6 / 6 | 30 % cubic | 394 gr | 15,5 h |
-| [Follower gripper and base](../models/3mf/SO102.2.01_Follower_table_base_PETG-CF_(D6.1).3mf) | Bambu PETG-CF | 0.20 mm | 6 | 6 / 6 | 30 % cubic | 287 gr | 14 h |
-| [Leader](../models/3mf/SO102.3.01_Leader_table_PLA+.3mf) | Bambu PLA+ | 0.20 mm | 3 | 5 / 4 | 15 % gyroid | 457 gr | 23 h |
+| [Follower gripper and base D6.0](../models/3mf/SO102.2.01_Follower_table_base_PETG-CF_%28D6.0%29.3mf) | Bambu PETG-CF | 0.20 mm | 6 | 6 / 6 | 30 % cubic | 287 gr | 14 h |
+| [Follower gripper and base D6.1](../models/3mf/SO102.2.01_Follower_table_base_PETG-CF_%28D6.1%29.3mf) | Bambu PETG-CF | 0.20 mm | 6 | 6 / 6 | 30 % cubic | 287 gr | 14 h |
+| [Follower gripper and base D6.2](../models/3mf/SO102.2.01_Follower_table_base_PETG-CF_%28D6.2%29.3mf) | Bambu PETG-CF | 0.20 mm | 6 | 6 / 6 | 30 % cubic | 287 gr | 14 h |
+| [Leader](../models/3mf/SO102.3.01_Leader_table_PLA+.3mf) | Bambu PLA Basic | 0.20 mm | 3 | 5 / 4 | 15 % gyroid | 457 gr | 23 h |
 
-All three save a **Bambu Lab A1, 0.4 mm nozzle** profile on a **256 × 256 mm** bed.
+Print the leader in **PLA+**. The saved leader project uses the **Bambu PLA Basic** preset; select PLA+ in the slicer if that is the filament you load.
+
+Print the [rod-fit test plate](../models/stl/test/Gripper%20rods%20test%20plate%20D6.0-D6.2.STL) in PETG-CF with the same settings as the clamps. Insert a 6 mm rod into the 6.0, 6.1 and 6.2 mm holes from largest to smallest and choose the hole with a smooth fit and minimal play. Then print the matching **D6.0**, **D6.1** or **D6.2** follower gripper and base project.
+
+The arm projects save a **Bambu Lab A1, 0.4 mm nozzle** profile on a **256 × 256 mm** bed.
 Individual parts still fit a 180 × 180 mm bed, but the supplied layouts need to be split
 across more plates for that size. Automatic tree supports are the global default;
 some parts have support overrides, manual support settings or support blockers.
@@ -82,7 +89,7 @@ Quantities are for one complete kit: one follower and one leader.
 | SO102.02.101-01 | Board cap | 1 |
 | SO102.02.130 | Cable snap | 1 |
 | RB9.01.062.012 | Main frame (D6.1) | 1 |
-| RB9.01.062.025 | Clamp (D6.1) | 2 |
+| RB9.01.062.025 | Clamp (D6.0, D6.1 or D6.2) | 2 |
 | RB9.01.062.030 | Gear rack | 2 |
 | RB9.01.062.040 | Gear for gripper | 1 |
 | RB9.01.062.050 | Washer | 2 |
@@ -90,7 +97,7 @@ Quantities are for one complete kit: one follower and one leader.
 | RB9.01.062.090 | Camera spacer | 1 |
 | RB9.01.062.100 | Nail | 2 |
 
-`(D6.1)` means the rod bores are sized for 6.1 mm. See the known issues in the main README if the gripper runs tight.
+`D6.0`, `D6.1` and `D6.2` mean the rod bores are sized for 6.0 mm, 6.1 mm or 6.2 mm. Choose the size with the rod-fit test plate. The main frame STL currently supplied is D6.1.
 
 ### Leader arm
 

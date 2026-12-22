@@ -10,36 +10,46 @@
 
 <!-- translated-content -->
 <a id="3d-models"></a>
-# 3D模型
+# 3D 模型
 
 | 文件夹 | 内容 |
 |---|---|
-| `3mf/` | Bambu Studio 项目已保存板材布局、方向和支撑设置 |
-| `stl/` | 打印准备网格,二进制STL,毫米 |
-| `step/` | CAD 零件和装配体 |
+| `3mf/` | 保存了平台布局、方向和支撑设置的 Bambu Studio 项目 |
+| `stl/` | 可打印网格，二进制 STL，毫米 |
+| `step/` | CAD 零件和装配 |
 
-`stl/` 和 `step/` 文件夹使用相同的分割:
+`stl/` 和 `step/` 文件夹使用相同划分：
 
-- `common/` — 共用零件，包括控制器外壳.
-- `follower/` — 平行夹爪和相机支架.
-- `leader/` — 手柄、扳机和腕部旋转件.
+- `follower/` — 从动臂的全部零件。
+- `leader/` — 主动臂的全部零件。
+
+`stl/test/` 存放夹爪导杆配合测试板。
 
 <a id="3mf-slicer-projects"></a>
-## 3MF 切片器项目
+## 3MF 切片项目
 
 | 项目 | 内容 | 保存的耗材配置 |
 |---|---|---|
-| [SO102_leader.3mf](../../../../models/3mf/SO102_leader.3mf) | 机器人臂:机器人臂部件,手柄,触发器,腕轮和板箱 | Bambu PETG-CF |
-| [SO102_follower_arms.3mf](../../../../models/3mf/SO102_follower_arms.3mf) | 机器人手臂零部件 | Fiberon PET-CF17 |
-| [SO102_follower_gripper_base.3mf](../../../../models/3mf/SO102_follower_gripper_base.3mf) | 从动臂夹爪与底座; 共用零件，包括控制器外壳 | Bambu PETG-CF |
+| [SO102.1.01_Follower_table_arm_links_PET-CF.3mf](../../../../models/3mf/SO102.1.01_Follower_table_arm_links_PET-CF.3mf) | 从动臂连杆和底座支架 | Fiberon PET-CF17 |
+| [夹爪与底座 D6.0](../../../../models/3mf/SO102.2.01_Follower_table_base_PETG-CF_%28D6.0%29.3mf) | 从动臂夹爪与底座，6.0 mm 导杆孔 | Bambu PETG-CF |
+| [夹爪与底座 D6.1](../../../../models/3mf/SO102.2.01_Follower_table_base_PETG-CF_%28D6.1%29.3mf) | 从动臂夹爪与底座，6.1 mm 导杆孔 | Bambu PETG-CF |
+| [夹爪与底座 D6.2](../../../../models/3mf/SO102.2.01_Follower_table_base_PETG-CF_%28D6.2%29.3mf) | 从动臂夹爪与底座，6.2 mm 导杆孔 | Bambu PETG-CF |
+| [SO102.3.01_Leader_table_PLA+.3mf](../../../../models/3mf/SO102.3.01_Leader_table_PLA+.3mf) | 完整主动臂 | Bambu PLA Basic |
+| [aruco_cube.3mf](../../../../models/3mf/aruco_cube.3mf) | Aruco 立方体零件 | Bambu PLA |
+| [colored_figures.3mf](../../../../models/3mf/colored_figures.3mf) | 3 种颜色、4 种类型的图形 | Bambu PLA |
 
-将这些文件作为 **Bambu Studio**中的项目打开,以保留已保存的设置。 这三个文件都使用** Bambu Lab A1 、 0.4 mm喷嘴**配置文件和一个**256 × 256 mm** 板。 在切片之前选择您的打印机、喷嘴和丝材。
+请在 **Bambu Studio** 中作为项目打开这些文件以保留设置。手臂项目使用 **Bambu Lab A1、0.4 mm 喷嘴**配置和 **256 × 256 mm** 热床。切片前选择打印机、喷嘴和耗材。较小热床需把零件分到更多平台，并保持方向和支撑。
 
-对于一个领导机器人手臂+一个跟随机器人手臂,打印三个项目一次。 机器人手臂项目每个都包含一个机器人手臂的共同部件,无需单独打印共同集合。
+主动臂请使用 **PLA+** 打印。保存的主动臂项目使用 **Bambu PLA Basic** 预设；如果装入的是 PLA+，请在切片软件中改选 PLA+。
 
-保存的设置和布局预览在 [docs/printing.md ](../docs/printing.md#3mf-slicer-projects) 中。
+一台主动臂加一台从动臂时，打印主动臂项目、从动臂连杆项目，以及一个夹爪与底座项目。
 
-零件编号、数量和打印设置见[docs/printing.md ](../docs/printing.md) 。
+保存的设置、布局预览、零件编号、数量和打印参数见 [docs/printing.md](../docs/printing.md)。
 
-使用与夹爪相同的材料和设置打印[导杆配合测试板](../../../../models/stl/test/Gripper%20test%20plate%20star%20holes%206.0-6.3.STL)。从大到小测试 6.0–6.3 mm 孔，选择滑动顺畅且间隙最小的尺寸。仓库目前仅提供 D6.1 夹爪；若测试结果不同，打印前需要相应尺寸的夹爪版本。测试板是检测工具，不是套件零件。
+<a id="test-plate-for-gripper-rods"></a>
+## 夹爪导杆测试板
+
+![夹爪导杆配合测试板](../../../../assets/images/3d%20print/rod-test-plate.png)
+
+要使从动臂夹爪运动顺畅，需让夹爪孔径匹配导杆直径。用与夹爪相同的材料和设置（PETG-CF）打印[测试板](../../../../models/stl/test/Gripper%20rods%20test%20plate%20D6.0-D6.2.STL)。将 6 mm 导杆从大到小插入 6.0–6.2 mm 孔，选择滑动顺畅且间隙最小的孔。然后打印对应的夹爪与底座 3MF：**D6.0**、**D6.1** 或 **D6.2**。
 <!-- /translated-content -->

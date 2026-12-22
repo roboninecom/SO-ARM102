@@ -20,30 +20,39 @@
 
 The `stl/` and `step/` folders use the same split:
 
-- `common/` — Shared parts, including controller cases.
-- `follower/` — Parallel gripper and camera mount.
-- `leader/` — Handle, trigger and wrist roll.
+- `follower/` — All parts for the follower arm.
+- `leader/` — All parts for the leader arm.
+
+`stl/test/` holds the gripper rod-fit test plate.
 
 <a id="3mf-slicer-projects"></a>
 ## 3MF slicer projects
 
 | Project | Contents | Saved filament profile |
 |---|---|---|
-| [SO102_leader.3mf](../../../../models/3mf/SO102_leader.3mf) | One leader: arm parts, handle, trigger, wrist roll and board case | Bambu PETG-CF |
-| [SO102_follower_arms.3mf](../../../../models/3mf/SO102_follower_arms.3mf) | One follower's arm parts | Fiberon PET-CF17 |
-| [SO102_follower_gripper_base.3mf](../../../../models/3mf/SO102_follower_gripper_base.3mf) | Follower gripper and base; Shared parts, including controller cases | Bambu PETG-CF |
+| [SO102.1.01_Follower_table_arm_links_PET-CF.3mf](../../../../models/3mf/SO102.1.01_Follower_table_arm_links_PET-CF.3mf) | Follower arm links and base holder | Fiberon PET-CF17 |
+| [Follower gripper and base D6.0](../../../../models/3mf/SO102.2.01_Follower_table_base_PETG-CF_%28D6.0%29.3mf) | Follower gripper and base, 6.0 mm rod bores | Bambu PETG-CF |
+| [Follower gripper and base D6.1](../../../../models/3mf/SO102.2.01_Follower_table_base_PETG-CF_%28D6.1%29.3mf) | Follower gripper and base, 6.1 mm rod bores | Bambu PETG-CF |
+| [Follower gripper and base D6.2](../../../../models/3mf/SO102.2.01_Follower_table_base_PETG-CF_%28D6.2%29.3mf) | Follower gripper and base, 6.2 mm rod bores | Bambu PETG-CF |
+| [SO102.3.01_Leader_table_PLA+.3mf](../../../../models/3mf/SO102.3.01_Leader_table_PLA+.3mf) | Full leader arm | Bambu PLA Basic |
+| [aruco_cube.3mf](../../../../models/3mf/aruco_cube.3mf) | Aruco cube parts | Bambu PLA |
+| [colored_figures.3mf](../../../../models/3mf/colored_figures.3mf) | Figures of 3 colors and 4 types | Bambu PLA |
 
 Open these files as projects in **Bambu Studio** to retain the saved settings.
-All three use the **Bambu Lab A1, 0.4 mm nozzle** profile and one **256 × 256 mm** plate each.
+The arm projects use the **Bambu Lab A1, 0.4 mm nozzle** profile on a **256 × 256 mm** bed.
 Select your printer, nozzle and filament before slicing. For a smaller bed, split the parts
 across additional plates while preserving their orientations and support settings.
 
-For one leader + one follower, print all three projects once. The arm projects each include
-the common parts for one arm; there is no need to print a separate common set.
+Print the leader in **PLA+**. The saved leader project uses the **Bambu PLA Basic** preset; select PLA+ in the slicer if that is the filament you load.
 
-Saved settings and layout previews are in [docs/printing.md](../docs/printing.md#3mf-slicer-projects).
+For one leader + one follower print the leader project, the follower arm-links project and one gripper-and-base project.
 
-Part numbers, quantities and print settings are in [docs/printing.md](../docs/printing.md).
+Saved settings, layout previews, part numbers, quantities and print settings are in [docs/printing.md](../docs/printing.md).
 
-Print the [rod-fit test plate](../../../../models/stl/test/Gripper%20test%20plate%20star%20holes%206.0-6.3.STL) with the same material and settings as the clamps. Try the 6.0–6.3 mm holes from largest to smallest; choose a smooth fit with minimal play. This repository currently supplies D6.1 clamps only; a different test result requires a matching clamp revision before printing. This is a test tool, not a kit part.
+<a id="test-plate-for-gripper-rods"></a>
+## Test plate for Gripper Rods
+
+![Gripper rods test plate](../../../../assets/images/3d%20print/rod-test-plate.png)
+
+To make the follower gripper move smoothly, match the clamp hole size to the rod diameter. Print the [test plate](../../../../models/stl/test/Gripper%20rods%20test%20plate%20D6.0-D6.2.STL) with the same material and settings as the clamps (PETG-CF). Insert a 6 mm rod into the 6.0–6.2 mm holes from largest to smallest and choose the hole with a smooth fit and minimal play. Then print the matching **D6.0**, **D6.1** or **D6.2** follower gripper and base 3MF.
 <!-- /translated-content -->

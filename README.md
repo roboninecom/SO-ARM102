@@ -97,7 +97,10 @@ The supplied 3MF plate layouts use a 256 × 256 mm bed.
 
 - 3MF slicer projects with saved orientation and support settings: [`models/3mf/`](models/3mf/)
   — [leader](models/3mf/SO102.3.01_Leader_table_PLA+.3mf), [follower arm links](models/3mf/SO102.1.01_Follower_table_arm_links_PET-CF.3mf),
-  [follower gripper and base](models/3mf/SO102.2.01_Follower_table_base_PETG-CF.3mf)
+  [follower gripper and base D6.0](models/3mf/SO102.2.01_Follower_table_base_PETG-CF_%28D6.0%29.3mf),
+  [D6.1](models/3mf/SO102.2.01_Follower_table_base_PETG-CF_%28D6.1%29.3mf),
+  [D6.2](models/3mf/SO102.2.01_Follower_table_base_PETG-CF_%28D6.2%29.3mf)
+- Choose D6.0, D6.1 or D6.2 after printing the [rod-fit test plate](models/stl/test/Gripper%20rods%20test%20plate%20D6.0-D6.2.STL). Print the leader in PLA+.
 - Project contents and printer profiles: [models/README.md](models/README.md)
 - STL files, ready to slice: [`models/stl/`](models/stl/)
 - STEP sources: [`models/step/`](models/step/)
@@ -203,12 +206,12 @@ python -m mujoco.viewer --mjcf=simulation/mjcf/scene.xml   # mjpython on macOS
 
 ```
 ├── models/
-│   ├── 3mf/                 # Slicer projects: leader, follower, gripper and board case
+│   ├── 3mf/                 # Slicer projects: leader, follower arm links, gripper and base
 │   ├── stl/                 # Print-ready meshes
-│   │   ├── common/          # Shared parts, including controller cases
-│   │   ├── follower/        # Parallel gripper and camera mount
-│   │   └── leader/          # Handle, trigger and wrist roll
-│   └── step/                # CAD sources, same layout as stl/
+│   │   ├── follower/        # All parts for the follower arm
+│   │   ├── leader/          # All parts for the leader arm
+│   │   └── test/            # Gripper rod-fit test plate
+│   └── step/                # CAD sources, follower/ and leader/
 ├── docs/
 │   ├── printing.md          # Material, slicer settings, quantities
 │   ├── bom.md               # Bill of materials
@@ -231,7 +234,7 @@ Build notes from independent testing; check these when assembling.
 
 1. **Use booklet v0.9.** Earlier booklets show the HAT controller and older gripper parts. v0.9 fits a Bus Servo Adapter on both arms.
 2. **M2 screws are hard to reach in several places.** Expect to fight a few of them.
-3. **The gripper clamps run tight on carbon rods.** The clamp bores are sized for 6.1 mm. Rod diameters vary between suppliers, so check the fit before assembly.
+3. **The gripper clamps run tight on carbon rods.** Print the [rod-fit test plate](models/stl/test/Gripper%20rods%20test%20plate%20D6.0-D6.2.STL) and choose the D6.0, D6.1 or D6.2 clamp set. Rod diameters vary between suppliers, so check the fit before assembly.
 4. **Check the servo cable lengths** before closing each joint, especially from the base to the shoulder.
 5. **The assembly order is awkward in two places** of the booklet. Read two steps ahead before fastening.
 6. **Leader joints can feel loose.** Adding 8 × 2 mm rubber O-rings between each servo and its horn gives the leader smooth, silent friction. Use two per servo on joints 2–4 and one on joints 1, 5, 6.
