@@ -1,0 +1,5 @@
+/build/
+/runs/
+__pycache__/
+*.npz
+/recordings/
