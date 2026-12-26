@@ -23,7 +23,7 @@ Building on SO-ARM 100 and 101, it combines a stiffer PET-CF frame with a parall
 
 📩 [hello@robonine.com](mailto:hello@robonine.com)
 
-**DIY budget: ~$342 for components, or ~$388 including printing material.**
+**DIY budget: ~$342 for components, or ~$375 including printing material.**
 [BOM summary](#bill-of-materials) · [Itemised costs and purchase links](docs/bom.md#estimated-kit-cost)
 
 > Rather not source the parts and print them yourself? **[Buy the SO-ARM 102 kit](https://robonine.com/shop/so-arm102-robotic-arm-kit/)**.
@@ -110,7 +110,7 @@ The supplied 3MF plate layouts use a 256 × 256 mm bed.
 
 Source the components from the [BOM summary](#bill-of-materials) and
 [full BOM with purchase links](docs/bom.md). Budget **$342.4** for components,
-or **$388.4** including printing material, before shipping and taxes.
+or **$375.1** including printing material, before shipping and taxes.
 
 | Arm | Servos | Controller | Power |
 |---|---|---|---|
@@ -146,8 +146,8 @@ Quantities and reference costs for **one leader + one follower**:
 | [Mechanical parts](docs/bom.md#mechanical-parts) | 4 bearings, 2 steel guide rods, 4 table clamps | $40.0 |
 | [Fasteners](docs/bom.md#fasteners) | Screws and nuts; specified servo-kit screws included | $11.2 |
 | **Components subtotal** | | **$342.4** |
-| [Printing material](docs/bom.md#printing-materials) | 0.4 kg PET-CF17 + 0.3 kg PETG-CF + 0.5 kg PLA+ | $46.0 |
-| **Total with printing material** | | **$388.4** |
+| [Printing material](docs/bom.md#printing-materials) | 0.4 kg PET-CF17 + 0.3 kg PETG-CF + 0.5 kg PLA+ | $32.7 |
+| **Total with printing material** | | **$375.1** |
 
 Buying the example full packs and filament spools from scratch costs about **$430**,
 including unused spares. These are reference estimates, not new supplier quotes.
