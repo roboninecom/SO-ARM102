@@ -168,12 +168,9 @@ Comprar el ejemplo de paquetes completos y carretes de filamentos desde cero cue
 
 La exportación independiente actual está en [`simulation/urdf/`](../../../simulation/urdf): [URDF](../../../simulation/urdf/so_arm_102.urdf) · [Xacro](../../../simulation/urdf/so_arm_102.xacro). Mantenga `meshes/` junto a los archivos de descripción; las rutas de malla son relativas a esta carpeta.
 
-- **Visuales:**STL mallas.**Colisiones:** cajas rotativas independientes en los ocho enlaces.
-- **Estimación de masa:**PLA, 30% de relleno, 6 perímetros, 6 capas superior/inferior, 0.2 mm altura de capa y**0.40 mm ancho de extrusión** Estos son supuestos de simulación; utilice [la guía de impresión](docs/printing.md) para los ajustes de fabricación.
-- **Masas de hardware:**seis motores a 70 g cada uno; cojinete base a 105 g. Masa total estimada del modelo:**0.889 kg**.
-- **Gripper:** `clamp2` imita `clamp1` con multiplicador `-1`.
-
-[Configuración de exportación](../../../simulation/urdf/export_settings.json) y [Propiedades de masa](../../../simulation/urdf/mass_properties.json) registran los supuestos.La geometría y las comprobaciones de inercia se registran en [export_verification.json](../../../simulation/urdf/export_verification.json).
+- El modelo del brazo seguidor usa **mordazas D6.1**. Cada una recorre 41.5 mm y la apertura máxima es de **83 mm**. `clamp2` sigue a `clamp1` con un multiplicador de `-1`.
+- Los ocho eslabones usan mallas STL para la visualización y cajas ajustadas para detectar colisiones. El modelo incluye la carcasa del controlador, el soporte de la cámara y un clip para el cable.
+- La **masa estimada de 0.938 kg** incluye seis servos de 70 g cada uno, un rodamiento de 105 g en la base y guías macizas de acero. Para las piezas de PLA se supone un relleno del 30%, 6 perímetros, 6 capas superiores y otras tantas inferiores, una altura de capa de 0.2 mm y un ancho de extrusión de 0.4 mm. Consulta la [guía de impresión](docs/printing.md) para los ajustes de fabricación.
 
 ---
 

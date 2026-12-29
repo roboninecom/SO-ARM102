@@ -161,21 +161,16 @@ re-slice the 3MF projects to check filament consumption.
 
 ## URDF export
 
-The current standalone export is in [`simulation/urdf/`](simulation/urdf/):
-[URDF](simulation/urdf/so_arm_102.urdf) · [Xacro](simulation/urdf/so_arm_102.xacro).
-Keep `meshes/` beside the description files; mesh paths are relative to this folder.
+The [standalone export](simulation/urdf/) includes [URDF](simulation/urdf/so_arm_102.urdf) and
+[Xacro](simulation/urdf/so_arm_102.xacro) descriptions. Keep the `meshes/` folder beside both files.
 
-- **Visuals:** STL meshes. **Collisions:** fitted, independently rotated boxes on all eight links.
-- **Mass estimate:** PLA, 30% infill, 6 perimeters, 6 top/bottom layers,
-  0.2 mm layer height, and **0.4 mm extrusion width**. These are simulation
-  assumptions; use [the printing guide](docs/printing.md) for fabrication settings.
-- **Hardware masses:** six motors at 70 g each; base bearing at 105 g.
-  Total estimated model mass: **0.889 kg**.
-- **Gripper:** `clamp2` mimics `clamp1` with multiplier `-1`.
-
-[Export settings](simulation/urdf/export_settings.json) and
-[mass properties](simulation/urdf/mass_properties.json) record the assumptions.
-Geometry and inertia checks are recorded in [export_verification.json](simulation/urdf/export_verification.json).
+- The Follower model uses **D6.1 jaws**. Each jaw moves 41.5 mm for a maximum opening of **83 mm**.
+  `clamp2` follows `clamp1` with a multiplier of `-1`.
+- All eight links use STL visuals and fitted collision boxes. The model includes the
+  controller enclosure, camera holder and one cable snap.
+- The **0.938 kg** estimate includes six 70 g servos, a 105 g base bearing and solid steel guide rods.
+  The print model assumes PLA, 30% infill, 6 perimeters, 6 top and bottom layers,
+  0.2 mm layers and a 0.4 mm extrusion width. See the [printing guide](docs/printing.md) for fabrication settings.
 
 ---
 

@@ -168,12 +168,9 @@ Der Kauf der Beispiel-Vollpacks und Filament-Spulen von Grund auf neu kostet etw
 
 Der aktuelle Standalone-Export befindet sich in [`simulation/urdf/`](../../../simulation/urdf): [URDF](../../../simulation/urdf/so_arm_102.urdf) · [Xacro](../../../simulation/urdf/so_arm_102.xacro). `meshes/` neben den Beschreibungsdateien belassen; Netzpfade sind relativ zu diesem Ordner.
 
-- **Visuals:**STL Meshes.**Collisions:** angepasste, unabhängig gedrehte Boxen auf allen acht Links.
-- **Massenschätzung:**PLA, 30% Füllung, 6 Umfänge, 6 obere/untere Schichten, 0.2 mm Schichthöhe und**0.40 mm Extrusionsbreite** Dies sind Simulationsannahmen; verwenden Sie [die Druckanleitung](docs/printing.md) für die Fertigungseinstellungen.
-- **Hardware-Massen:**sechs Motoren bei je 70 g; Basislager bei 105 g. Geschätzte Gesamtmodellmasse:**0.889 kg**.
-- **Greifer:** `clamp2` imitiert `clamp1` mit Multiplikator `-1`.
-
-[Exporteinstellungen](../../../simulation/urdf/export_settings.json) und [Masseneigenschaften](../../../simulation/urdf/mass_properties.json) zeichnen die Annahmen auf, Geometrie- und Trägheitsprüfungen werden in [export_verification.json](../../../simulation/urdf/export_verification.json).
+- Das Modell des Folgearms hat **Greifbacken der Variante D6.1**. Jede Backe bewegt sich um 41.5 mm. Die maximale Öffnung beträgt **83 mm**. `clamp2` folgt `clamp1` mit dem Faktor `-1`.
+- Alle acht Glieder verwenden STL-Netze zur Darstellung und angepasste Quader zur Kollisionsprüfung. Das Modell enthält das Controllergehäuse, die Kamerahalterung und einen Kabelclip.
+- Die **geschätzte Masse von 0.938 kg** umfasst sechs Servos zu je 70 g, ein Basislager mit 105 g und massive Führungsstangen aus Stahl. Die Berechnung geht von PLA, 30 % Füllung, 6 Wandlinien, je 6 Deck- und Bodenschichten, 0.2 mm Schichthöhe und 0.4 mm Extrusionsbreite aus. Die Einstellungen zur Fertigung stehen im [Druckleitfaden](docs/printing.md).
 
 ---
 

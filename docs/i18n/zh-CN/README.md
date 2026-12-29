@@ -168,12 +168,9 @@
 
 当前的独立导出位于 [`simulation/urdf/`](../../../simulation/urdf) : [ URDF ](../../../simulation/urdf/so_arm_102.urdf) · [ Xacro ](../../../simulation/urdf/so_arm_102.xacro) 。 在描述文件旁边保留 `meshes/`；网格路径相对于此文件夹。
 
-- **视觉效果:** STL 网格。** 碰撞:** 在所有八个链条上安装了独立旋转的框架。
-- **质量估计:** PLA , 30 % 填充率, 6 周长, 6 顶部/底部层, 0.2 mm 层高度和 **0.40 mm 挤出宽度** 。 这些是模拟假设;使用[打印指南 ](docs/printing.md)进行制造设置。
-- **硬件重量:** 六个电机,每个在 70 g;基座轴承在 105 g。 估计的模型总重量: ** 0.889 kg * 。
-- **抓取器 : ** `clamp2` 模拟 `clamp1` 并具有乘数 `-1`。
-
-[导出设置 ](../../../simulation/urdf/export_settings.json)和[质量属性 ](../../../simulation/urdf/mass_properties.json)记录假设。 几何形状和惯性检查记录在 [export_verification.json](../../../simulation/urdf/export_verification.json).
+- 从臂模型采用 **D6.1 夹爪**。每侧行程为 41.5 mm，最大开口为 **83 mm**。`clamp2` 以 `-1` 的倍率跟随 `clamp1` 运动。
+- 全部八个连杆均使用 STL 网格显示外形，并使用贴合外形的长方体进行碰撞检测。模型包含控制器外壳、相机支架和一个线夹。
+- **估算总质量为 0.938 kg**，包括六个各重 70 g 的舵机、一个重 105 g 的底座轴承和实心钢导杆。打印件按 PLA、30% 填充率、6 道外壁、顶底各 6 层、层高 0.2 mm 和挤出宽度 0.4 mm 估算。实际制作参数请参阅[打印指南](docs/printing.md)。
 
 ---
 
