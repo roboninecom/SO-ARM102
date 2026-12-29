@@ -172,11 +172,6 @@ A exportação autônoma atual está em [`simulation/urdf/`](../../../simulation
 - Os oito elos usam malhas STL para visualização e caixas ajustadas para detectar colisões. O modelo inclui a caixa do controlador, o suporte da câmera e uma presilha de cabo.
 - A **massa estimada de 0.938 kg** inclui seis servos de 70 g cada, um rolamento de 105 g na base e hastes-guia maciças de aço. O cálculo considera PLA, preenchimento de 30%, 6 perímetros, 6 camadas superiores e a mesma quantidade de inferiores, altura de camada de 0.2 mm e largura de extrusão de 0.4 mm. Consulte o [guia de impressão](docs/printing.md) para os ajustes de fabricação.
 
-[Configurações de exportação](../../../simulation/urdf/export_settings.json) ·
-[Propriedades de massa](../../../simulation/urdf/mass_properties.json) ·
-[Revisão do CAD e acessórios](../../../simulation/urdf/export_metadata.json) ·
-[Resultados da verificação](../../../simulation/urdf/export_verification.json)
-
 ---
 
 <a id="-repository-structure"></a>

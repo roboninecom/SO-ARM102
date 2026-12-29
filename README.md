@@ -172,11 +172,6 @@ The [standalone export](simulation/urdf/) includes [URDF](simulation/urdf/so_arm
   The print model assumes PLA, 30% infill, 6 perimeters, 6 top and bottom layers,
   0.2 mm layers and a 0.4 mm extrusion width. See the [printing guide](docs/printing.md) for fabrication settings.
 
-[Export settings](simulation/urdf/export_settings.json) ·
-[Mass properties](simulation/urdf/mass_properties.json) ·
-[CAD revision and accessories](simulation/urdf/export_metadata.json) ·
-[Verification results](simulation/urdf/export_verification.json)
-
 ---
 
 ## MuJoCo model

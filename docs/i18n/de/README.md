@@ -172,11 +172,6 @@ Der aktuelle Standalone-Export befindet sich in [`simulation/urdf/`](../../../si
 - Alle acht Glieder verwenden STL-Netze zur Darstellung und angepasste Quader zur Kollisionsprüfung. Das Modell enthält das Controllergehäuse, die Kamerahalterung und einen Kabelclip.
 - Die **geschätzte Masse von 0.938 kg** umfasst sechs Servos zu je 70 g, ein Basislager mit 105 g und massive Führungsstangen aus Stahl. Die Berechnung geht von PLA, 30 % Füllung, 6 Wandlinien, je 6 Deck- und Bodenschichten, 0.2 mm Schichthöhe und 0.4 mm Extrusionsbreite aus. Die Einstellungen zur Fertigung stehen im [Druckleitfaden](docs/printing.md).
 
-[Exporteinstellungen](../../../simulation/urdf/export_settings.json) ·
-[Masseneigenschaften](../../../simulation/urdf/mass_properties.json) ·
-[CAD-Stand und Zubehör](../../../simulation/urdf/export_metadata.json) ·
-[Prüfergebnisse](../../../simulation/urdf/export_verification.json)
-
 ---
 
 <a id="-repository-structure"></a>

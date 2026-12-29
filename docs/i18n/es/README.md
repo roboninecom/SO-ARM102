@@ -172,11 +172,6 @@ La exportación independiente actual está en [`simulation/urdf/`](../../../simu
 - Los ocho eslabones usan mallas STL para la visualización y cajas ajustadas para detectar colisiones. El modelo incluye la carcasa del controlador, el soporte de la cámara y un clip para el cable.
 - La **masa estimada de 0.938 kg** incluye seis servos de 70 g cada uno, un rodamiento de 105 g en la base y guías macizas de acero. Para las piezas de PLA se supone un relleno del 30%, 6 perímetros, 6 capas superiores y otras tantas inferiores, una altura de capa de 0.2 mm y un ancho de extrusión de 0.4 mm. Consulta la [guía de impresión](docs/printing.md) para los ajustes de fabricación.
 
-[Ajustes de exportación](../../../simulation/urdf/export_settings.json) ·
-[Propiedades de masa](../../../simulation/urdf/mass_properties.json) ·
-[Revisión CAD y accesorios](../../../simulation/urdf/export_metadata.json) ·
-[Resultados de verificación](../../../simulation/urdf/export_verification.json)
-
 ---
 
 <a id="-repository-structure"></a>

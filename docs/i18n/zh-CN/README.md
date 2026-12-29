@@ -172,11 +172,6 @@
 - 全部八个连杆均使用 STL 网格显示外形，并使用贴合外形的长方体进行碰撞检测。模型包含控制器外壳、相机支架和一个线夹。
 - **估算总质量为 0.938 kg**，包括六个各重 70 g 的舵机、一个重 105 g 的底座轴承和实心钢导杆。打印件按 PLA、30% 填充率、6 道外壁、顶底各 6 层、层高 0.2 mm 和挤出宽度 0.4 mm 估算。实际制作参数请参阅[打印指南](docs/printing.md)。
 
-[导出设置](../../../simulation/urdf/export_settings.json) ·
-[质量属性](../../../simulation/urdf/mass_properties.json) ·
-[CAD 版本和配件](../../../simulation/urdf/export_metadata.json) ·
-[验证结果](../../../simulation/urdf/export_verification.json)
-
 ---
 
 <a id="-repository-structure"></a>

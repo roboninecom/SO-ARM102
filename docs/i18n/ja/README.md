@@ -172,11 +172,6 @@ SO-ARM 102 フォロワープラグインと標準の `so101_leader` 型を使�
 - 全八リンクの表示には STL メッシュを、衝突判定には形状に合わせた直方体を使用します。モデルにはコントローラーケース、カメラホルダー、ケーブルクリップ一個が含まれます。
 - **推定総質量 0.938 kg** には、各 70 g のサーボ六個、105 g のベースベアリング、中実の鋼製ガイドロッドが含まれます。造形部品の計算条件は PLA、インフィル率 30%、外周壁 6 周、上面と下面は各 6 層、積層ピッチ 0.2 mm、押出し幅 0.4 mm です。実際の製作条件は[造形ガイド](docs/printing.md)をご覧ください。
 
-[エクスポート設定](../../../simulation/urdf/export_settings.json) ·
-[質量特性](../../../simulation/urdf/mass_properties.json) ·
-[CAD の版と付属品](../../../simulation/urdf/export_metadata.json) ·
-[検証結果](../../../simulation/urdf/export_verification.json)
-
 ---
 
 <a id="-repository-structure"></a>
