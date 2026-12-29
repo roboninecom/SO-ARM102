@@ -168,12 +168,14 @@ SO-ARM 102 フォロワープラグインと標準の `so101_leader` 型を使�
 
 現在の単体で使用できるエクスポートは [`simulation/urdf/`](../../../simulation/urdf) にあります：[URDF](../../../simulation/urdf/so_arm_102.urdf) · [Xacro](../../../simulation/urdf/so_arm_102.xacro)。`meshes/` はロボット記述ファイルと同じフォルダ内に置いてください。メッシュのパスはこのフォルダからの相対パスです。
 
-- **表示用形状：** STL メッシュ。**衝突判定用形状：** 全8リンクに、それぞれ形状に合わせて寸法と向きを設定した直方体を使用しています。
-- **質量推定：** PLA、インフィル率 30%、外周壁 6 周、上面・下面それぞれ 6 層、積層ピッチ 0.2 mm、**押出し幅 0.40 mm** を想定しています。これらはシミュレーション上の仮定です。実際の造形設定は [造形ガイド](docs/printing.md) を参照してください。
-- **ハードウェアの質量：**モーター6個は各 70 g、ベースのベアリングは 105 g です。モデルの推定総質量は**0.889 kg** です。
-- **グリッパー：** `clamp2` は `clamp1` に倍率 `-1` で連動する mimic 関節です。
+- フォロワーのモデルには **D6.1 の爪**を使用しています。片側の移動量は 41.5 mm、最大開口幅は **83 mm** です。`clamp2` は `clamp1` に倍率 `-1` で連動します。
+- 全八リンクの表示には STL メッシュを、衝突判定には形状に合わせた直方体を使用します。モデルにはコントローラーケース、カメラホルダー、ケーブルクリップ一個が含まれます。
+- **推定総質量 0.938 kg** には、各 70 g のサーボ六個、105 g のベースベアリング、中実の鋼製ガイドロッドが含まれます。造形部品の計算条件は PLA、インフィル率 30%、外周壁 6 周、上面と下面は各 6 層、積層ピッチ 0.2 mm、押出し幅 0.4 mm です。実際の製作条件は[造形ガイド](docs/printing.md)をご覧ください。
 
-[エクスポート設定](../../../simulation/urdf/export_settings.json) と [質量特性](../../../simulation/urdf/mass_properties.json) に前提条件を記録しています。形状と慣性の検証結果は [export_verification.json](../../../simulation/urdf/export_verification.json) に記録しています。
+[エクスポート設定](../../../simulation/urdf/export_settings.json) ·
+[質量特性](../../../simulation/urdf/mass_properties.json) ·
+[CAD の版と付属品](../../../simulation/urdf/export_metadata.json) ·
+[検証結果](../../../simulation/urdf/export_verification.json)
 
 ---
 

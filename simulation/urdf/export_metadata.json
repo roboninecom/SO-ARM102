@@ -1,84 +1,40 @@
 {
-  "exported_utc": "2026-10-06T20:30:25.931462+00:00",
-  "source_document": "so-arm 102 pre for urdf v5",
-  "fusion_version": "2705.1.15",
-  "source_modified_before": false,
-  "source_modified_after": false,
-  "cad_state_unchanged": true,
-  "profiles": {
-    "metal_motor_body_count": 9,
-    "bearing_body_count": 1,
-    "printed_body_count": 29
-  },
-  "collision_geometry": "adaptive_boxes",
-  "motor_groups": [
-    {
-      "motor_group": 1,
-      "link": "link1_1",
-      "total_mass_kg": 0.07,
-      "body_masses_kg": {
-        "Body2": 0.07
-      },
-      "allocation": "proportional to CAD volume"
-    },
-    {
-      "motor_group": 2,
-      "link": "link2_1",
-      "total_mass_kg": 0.07,
-      "body_masses_kg": {
-        "Body4": 0.03478394967388114,
-        "Body5": 0.035216050326118874
-      },
-      "allocation": "proportional to CAD volume"
-    },
-    {
-      "motor_group": 3,
-      "link": "link2_1",
-      "total_mass_kg": 0.07,
-      "body_masses_kg": {
-        "Body9": 0.03521653231391063,
-        "Body12": 0.03478346768608938
-      },
-      "allocation": "proportional to CAD volume"
-    },
-    {
-      "motor_group": 4,
-      "link": "link3_1",
-      "total_mass_kg": 0.07,
-      "body_masses_kg": {
-        "Body4": 0.03530694295996929,
-        "Body7": 0.034693057040030714
-      },
-      "allocation": "proportional to CAD volume"
-    },
-    {
-      "motor_group": 5,
-      "link": "link4_1",
-      "total_mass_kg": 0.07,
-      "body_masses_kg": {
-        "Body1": 0.07
-      },
-      "allocation": "proportional to CAD volume"
-    },
-    {
-      "motor_group": 6,
-      "link": "link5_1",
-      "total_mass_kg": 0.07,
-      "body_masses_kg": {
-        "Body4": 0.07
-      },
-      "allocation": "proportional to CAD volume"
-    }
+  "exported_utc": "2026-12-28T17:51:38.222505+00:00",
+  "issue": "https://github.com/roboninecom/SO-ARM102/issues/77",
+  "source_document": "models/step/SO-ARM102_Follower.STEP",
+  "source_revision": "1e17154023adc37eb6af1244c2d746b83eae749c",
+  "assembly_change": "8999cbb9e0d36fdec635928fbe76366dccd59b09",
+  "follower_parts_change": "f8062cba6dd0f6e53fa385a1948dd142b799aae1",
+  "source_file_sha256": "7482af3b255e19a27cedc8d1f8588e4d07462fd99897e21592a9c77eaaac651b",
+  "source_selection": [
+    "The assembled Follower STEP from pull request 82 defines placements. The individual models/step/follower parts define the printed geometry.",
+    "Use individual STEP solids for SO102.02.010 Base and SO102.02.040 Bottom top plate. They differ slightly from the assembled solids.",
+    "The remaining selected printed solids agree with their individual STEP files in volume, area and face count. The export retains their assembled orientations.",
+    "Fusion tessellates each solid separately into a link STL in the zero-pose world frame, in millimetres. Use the URDF visual origin and scale."
   ],
-  "base_bearing": {
-    "link": "base_link",
-    "body": "Body2",
-    "mass_kg": 0.105,
-    "mass_source": "User estimate: 105 g",
-    "identification": "Concentric ring, OD 78 mm, bore 60 mm, width 10 mm"
-  },
-  "motor_mass_source": "User estimate: approximately 70 g per complete servo",
-  "joint_reference": "URDF zero is the current CAD pose; Fusion limits shifted by current joint value",
+  "fusion_document": "SO-ARM102 | D6.1 | Articulated export",
+  "fusion_version": "2707.1.38",
+  "exporter": "Fusion2URDF",
+  "exporter_version": "0.4.0",
+  "cad_state_unchanged": true,
+  "output_layout": "standalone",
+  "urdf_file": "so_arm_102.urdf",
+  "xacro_file": "so_arm_102.xacro",
+  "mesh_directory": "meshes",
+  "mesh_path_base": "Directory containing the URDF. For ROS use the Xacro mesh_prefix argument.",
+  "clamp_variant": "RB9.01.062.025 Clamp (D6.1) on both sides, with RB9.01.062.012 Main frame (D6.1)",
+  "included_accessories": [
+    "SO102.02.101 board holder and SO102.02.101-01 cap on base_link",
+    "One SO102.02.130 cable snap on link3_1",
+    "RB9.01.062.075 camera holder and two guide rods on link5_1",
+    "Base bearing, six servo housings and their horns and idlers. The gripper servo horn is fixed to link5_1."
+  ],
+  "excluded_accessories": [
+    "Camera module and spacer, controller PCB, electrical components and cables",
+    "Fasteners, table clamps, gripper gear, racks and small gripper hardware"
+  ],
+  "joint_reference": "Z up, fixed base, arm in the established URDF zero pose and both jaw pads meeting. Joint positions below are world coordinates in metres. Limits use radians or metres.",
+  "assembly_reference": "The STEP pose corresponds to shoulder +90 degrees, elbow -90 degrees, the other rotary joints at zero and jaws at 42 mm each. The ROS command stops 0.5 mm short per jaw.",
   "joints": [
     {
       "name": "base_to_link1",
@@ -86,19 +42,17 @@
       "parent": "base_link",
       "child": "link1_1",
       "position": [
-        -0.0059999999999999585,
-        -1.109783148508348e-16,
-        0.025000000000000012
+        -0.006,
+        0.0,
+        0.025
       ],
       "axis": [
-        -3.4892723631076165e-15,
-        -1.3885530177334776e-17,
+        0.0,
+        0.0,
         -1.0
       ],
-      "lower": -3.07177948351002,
-      "upper": 3.07177948351002,
-      "fusion_reference_value": 0.0,
-      "fusion_reference_units": "rad"
+      "lower": -3.07177948351,
+      "upper": 3.07177948351
     },
     {
       "name": "link1_to_link2",
@@ -106,19 +60,17 @@
       "parent": "link1_1",
       "child": "link2_1",
       "position": [
-        0.03399999999999851,
-        -0.018000000000000124,
-        0.09835670795203946
+        0.034,
+        -0.018,
+        0.1
       ],
       "axis": [
-        3.757677929500413e-14,
+        0.0,
         -1.0,
-        3.118488219073932e-14
+        0.0
       ],
-      "lower": -2.321287905152458,
-      "upper": 1.58824961931484,
-      "fusion_reference_value": 1.5707963267948966,
-      "fusion_reference_units": "rad"
+      "lower": -2.32128790515,
+      "upper": 1.58824961931
     },
     {
       "name": "link2_to_link3",
@@ -126,19 +78,17 @@
       "parent": "link2_1",
       "child": "link3_1",
       "position": [
-        0.03403395894587741,
-        0.01799987949095314,
-        0.21135754171364668
+        0.034,
+        0.018,
+        0.213
       ],
       "axis": [
-        5.4643524894980554e-08,
-        -0.9999999999999979,
-        3.714476739526123e-08
+        0.0,
+        -1.0,
+        0.0
       ],
-      "lower": -1.5707963267948966,
-      "upper": 2.670353755551324,
-      "fusion_reference_value": -1.3264502315156905,
-      "fusion_reference_units": "rad"
+      "lower": -1.57079632679,
+      "upper": 2.67035375555
     },
     {
       "name": "link3_to_link4",
@@ -146,19 +96,17 @@
       "parent": "link3_1",
       "child": "link4_1",
       "position": [
-        0.16909319260030733,
-        0.017999618257195628,
-        0.24499512263591797
+        0.170084476095,
+        0.01795,
+        0.24594583357
       ],
       "axis": [
-        -5.216119176289242e-08,
-        0.9999999999999981,
-        -3.4198437135401416e-08
+        0.0,
+        1.0,
+        0.0
       ],
-      "lower": -1.7278759594743862,
-      "upper": 1.6929693744344996,
-      "fusion_reference_value": 0.24434609527920614,
-      "fusion_reference_units": "rad"
+      "lower": -1.72787595947,
+      "upper": 1.69296937443
     },
     {
       "name": "link4_to_link5",
@@ -166,19 +114,17 @@
       "parent": "link4_1",
       "child": "link5_1",
       "position": [
-        0.2282877743499645,
-        -6.48704621214728e-07,
-        0.24495475885511853
+        0.229384475995,
+        -5e-05,
+        0.24594583357
       ],
       "axis": [
-        -0.9999999999999988,
-        -4.903987644505856e-08,
-        1.4048206692161662e-10
+        -1.0,
+        0.0,
+        0.0
       ],
-      "lower": -2.8797932657906435,
-      "upper": 2.8448866807507573,
-      "fusion_reference_value": 0.0,
-      "fusion_reference_units": "rad"
+      "lower": -2.87979326579,
+      "upper": 2.84488668075
     },
     {
       "name": "clamp1",
@@ -186,19 +132,17 @@
       "parent": "link5_1",
       "child": "clamp1_1",
       "position": [
-        0.29228777368851017,
-        0.016501431017537288,
-        0.26095268239140496
+        0.292384476095,
+        0.015952077341,
+        0.261943756229
       ],
       "axis": [
-        -5.216125075421792e-08,
-        0.9999999999999978,
-        4.508380781719025e-08
+        0.0,
+        1.0,
+        0.0
       ],
-      "lower": -0.0004999999999999935,
-      "upper": 0.04150000000000001,
-      "fusion_reference_value": -4.65,
-      "fusion_reference_units": "cm"
+      "lower": 0.0,
+      "upper": 0.0415
     },
     {
       "name": "clamp2",
@@ -206,33 +150,104 @@
       "parent": "link5_1",
       "child": "clamp2_1",
       "position": [
-        0.29228777511264226,
-        -0.015498568982462838,
-        0.260952680771448
+        0.292384476095,
+        -0.016047922659,
+        0.261943756229
       ],
       "axis": [
-        -4.903987349202491e-08,
-        0.9999999999999978,
-        4.734208693620548e-08
+        0.0,
+        1.0,
+        0.0
       ],
-      "lower": -0.041499999999999974,
-      "upper": 3.469446951953614e-17,
-      "fusion_reference_value": 4.649999999999997,
-      "fusion_reference_units": "cm"
+      "lower": -0.0415,
+      "upper": 0.0
     }
   ],
-  "limitations": [
-    "Motor mass is a user-supplied 70 g estimate per complete servo; inertia is uniformly scaled from CAD.",
-    "Printed parts use an affine shell/core approximation, not slicer toolpaths.",
-    "Base bearing uses user-supplied 105 g mass; its CAD COM is retained and inertia uniformly scaled.",
-    "All remaining bodies use PLA, 30% infill, 6 perimeters, and 6 top/bottom layers.",
-    "Box collisions are conservative approximations. Reapply the shoulder and forearm refits after a fresh Fusion export."
+  "joint_origin_changes_parent_frame": {
+    "link1_to_link2": {
+      "before_mm": [
+        40.0,
+        -18.0,
+        73.356708
+      ],
+      "after_mm": [
+        40.0,
+        -18.0,
+        75.0
+      ],
+      "shift_mm": 1.643292
+    },
+    "link2_to_link3": {
+      "before_mm": [
+        0.033959,
+        35.999879,
+        113.000834
+      ],
+      "after_mm": [
+        0.0,
+        36.0,
+        113.0
+      ],
+      "shift_mm": 0.033969
+    },
+    "link3_to_link4": {
+      "before_mm": [
+        135.059234,
+        -0.000261,
+        33.637581
+      ],
+      "after_mm": [
+        136.084476,
+        -0.05,
+        32.945834
+      ],
+      "shift_mm": 1.237784
+    },
+    "link4_to_link5": {
+      "before_mm": [
+        59.194582,
+        -18.000267,
+        -0.040364
+      ],
+      "after_mm": [
+        59.3,
+        -18.0,
+        0.0
+      ],
+      "shift_mm": 0.112882
+    },
+    "clamp1": {
+      "before_mm": [
+        63.999999,
+        16.50208,
+        15.997924
+      ],
+      "after_mm": [
+        63.0,
+        16.002077,
+        15.997923
+      ],
+      "shift_mm": 1.118034
+    },
+    "clamp2": {
+      "before_mm": [
+        64.000001,
+        -15.49792,
+        15.997922
+      ],
+      "after_mm": [
+        63.0,
+        -15.997923,
+        15.997923
+      ],
+      "shift_mm": 1.118036
+    }
+  },
+  "joint_settings_preserved": [
+    "Names, types and parent/child relationships",
+    "Axis directions within 1e-6",
+    "Lower and upper limits, effort, velocity and clamp2 mimic"
   ],
-  "output_layout": "standalone",
-  "urdf_file": "so_arm_102.urdf",
-  "xacro_file": "so_arm_102.xacro",
-  "mesh_directory": "meshes",
-  "mesh_path_base": "directory containing the URDF",
   "manual_joint_overrides": {
     "clamp2": {
       "mimic": {
@@ -246,1149 +261,111 @@
       "upper": 0.0415
     }
   },
-  "collision_links": {
-    "base_link": "adaptive_boxes",
-    "link1_1": "adaptive_boxes",
-    "link2_1": "adaptive_boxes",
-    "link3_1": "adaptive_boxes",
-    "link4_1": "adaptive_boxes",
-    "link5_1": "adaptive_boxes",
-    "clamp1_1": "adaptive_boxes",
-    "clamp2_1": "adaptive_boxes"
+  "profiles": {
+    "printed_body_count": 18,
+    "metal_motor_body_count": 27,
+    "bearing_body_count": 1,
+    "guide_rod_body_count": 2
   },
-  "collision_fit": {
-    "base_link": [
-      {
-        "box_count": 32,
-        "split_count": 31,
-        "solid_volume_cm3": 121.85437093397846,
-        "initial_box_volume_cm3": 360.00514690620446,
-        "fitted_box_volume_cm3": 180.73001344206446,
-        "excess_volume_reduction_fraction": 0.752779967784139,
-        "minimum_fill_fraction": 0.21933425382457436,
-        "target_fill_reached": false,
-        "box_budget_reached": true,
-        "solid_volume_conserved_within_tolerance": true,
-        "volume_check_relative_tolerance": 0.01,
-        "partition_volume_relative_difference": 6.065625107105739e-08,
-        "partition_bounds_volume_cm3": 180.725182698144,
-        "source_body_volume_cm3": 121.85437093397812,
-        "volume_measurement": "Approximate BRepBody.volume on temporary fragments; 1% sanity-check tolerance",
-        "bounds_check_tolerance_mm": 0.001,
-        "body": "Body1",
-        "method": "temporary_brep_partition",
-        "orientation": "minimum_oriented_box_per_fragment",
-        "max_boxes_per_body": 32,
-        "target_fill": 0.65,
-        "min_size_mm": 1.0,
-        "padding_mm": 0.05,
-        "limitation": "Fill is a volume criterion, not a bound on maximum surface protrusion."
-      },
-      {
-        "box_count": 32,
-        "split_count": 31,
-        "solid_volume_cm3": 17.34159144781301,
-        "initial_box_volume_cm3": 60.84000000000011,
-        "fitted_box_volume_cm3": 56.76449278312274,
-        "excess_volume_reduction_fraction": 0.09369324884582364,
-        "minimum_fill_fraction": 0.13658629549521864,
-        "target_fill_reached": false,
-        "box_budget_reached": true,
-        "solid_volume_conserved_within_tolerance": true,
-        "volume_check_relative_tolerance": 0.01,
-        "partition_volume_relative_difference": 1.5364998461178757e-13,
-        "partition_bounds_volume_cm3": 56.76449278311617,
-        "source_body_volume_cm3": 17.34159144781567,
-        "volume_measurement": "Approximate BRepBody.volume on temporary fragments; 1% sanity-check tolerance",
-        "bounds_check_tolerance_mm": 0.001,
-        "body": "Body2",
-        "method": "temporary_brep_partition",
-        "orientation": "minimum_oriented_box_per_fragment",
-        "max_boxes_per_body": 32,
-        "target_fill": 0.65,
-        "min_size_mm": 1.0,
-        "padding_mm": 0.05,
-        "limitation": "Fill is a volume criterion, not a bound on maximum surface protrusion."
-      },
-      {
-        "box_count": 8,
-        "split_count": 7,
-        "solid_volume_cm3": 0.5844116317914148,
-        "initial_box_volume_cm3": 0.9600000000000115,
-        "fitted_box_volume_cm3": 0.8253133864333233,
-        "excess_volume_reduction_fraction": 0.3586016633291611,
-        "minimum_fill_fraction": 0.6754727256776928,
-        "target_fill_reached": true,
-        "box_budget_reached": false,
-        "solid_volume_conserved_within_tolerance": true,
-        "volume_check_relative_tolerance": 0.01,
-        "partition_volume_relative_difference": -4.2553902760921816e-14,
-        "partition_bounds_volume_cm3": 0.8253133864332992,
-        "source_body_volume_cm3": 0.5844116317913826,
-        "volume_measurement": "Approximate BRepBody.volume on temporary fragments; 1% sanity-check tolerance",
-        "bounds_check_tolerance_mm": 0.001,
-        "body": "Body3",
-        "method": "temporary_brep_partition",
-        "orientation": "minimum_oriented_box_per_fragment",
-        "max_boxes_per_body": 32,
-        "target_fill": 0.65,
-        "min_size_mm": 1.0,
-        "padding_mm": 0.05,
-        "limitation": "Fill is a volume criterion, not a bound on maximum surface protrusion."
-      },
-      {
-        "box_count": 32,
-        "split_count": 31,
-        "solid_volume_cm3": 11.937456906093416,
-        "initial_box_volume_cm3": 40.14080000000021,
-        "fitted_box_volume_cm3": 34.050485158097004,
-        "excess_volume_reduction_fraction": 0.21594301149422931,
-        "minimum_fill_fraction": 0.1576684903643561,
-        "target_fill_reached": false,
-        "box_budget_reached": true,
-        "solid_volume_conserved_within_tolerance": true,
-        "volume_check_relative_tolerance": 0.01,
-        "partition_volume_relative_difference": -1.9300047228033072e-13,
-        "partition_bounds_volume_cm3": 34.05048515809308,
-        "source_body_volume_cm3": 11.937456906091255,
-        "volume_measurement": "Approximate BRepBody.volume on temporary fragments; 1% sanity-check tolerance",
-        "bounds_check_tolerance_mm": 0.001,
-        "body": "Body4",
-        "method": "temporary_brep_partition",
-        "orientation": "minimum_oriented_box_per_fragment",
-        "max_boxes_per_body": 32,
-        "target_fill": 0.65,
-        "min_size_mm": 1.0,
-        "padding_mm": 0.05,
-        "limitation": "Fill is a volume criterion, not a bound on maximum surface protrusion."
+  "motor_groups": [
+    {
+      "motor_group": 1,
+      "total_mass_kg": 0.07,
+      "link_masses_kg": {
+        "base_link": 0.0045289576,
+        "link1_1": 0.0654710424
       }
-    ],
-    "link1_1": [
-      {
-        "box_count": 32,
-        "split_count": 31,
-        "solid_volume_cm3": 0.7407132168504218,
-        "initial_box_volume_cm3": 1.790377411814276,
-        "fitted_box_volume_cm3": 1.161506527895837,
-        "excess_volume_reduction_fraction": 0.5991162573094099,
-        "minimum_fill_fraction": 0.33453984350507227,
-        "target_fill_reached": false,
-        "box_budget_reached": true,
-        "solid_volume_conserved_within_tolerance": true,
-        "volume_check_relative_tolerance": 0.01,
-        "partition_volume_relative_difference": -9.053094930922626e-14,
-        "partition_bounds_volume_cm3": 1.1615065278957606,
-        "source_body_volume_cm3": 0.7407132168503773,
-        "volume_measurement": "Approximate BRepBody.volume on temporary fragments; 1% sanity-check tolerance",
-        "bounds_check_tolerance_mm": 0.001,
-        "body": "Body1",
-        "method": "temporary_brep_partition",
-        "orientation": "minimum_oriented_box_per_fragment",
-        "max_boxes_per_body": 32,
-        "target_fill": 0.65,
-        "min_size_mm": 1.0,
-        "padding_mm": 0.05,
-        "limitation": "Fill is a volume criterion, not a bound on maximum surface protrusion."
-      },
-      {
-        "box_count": 1,
-        "split_count": 0,
-        "solid_volume_cm3": 34.08361715097276,
-        "initial_box_volume_cm3": 38.100011668285006,
-        "fitted_box_volume_cm3": 38.100011668284985,
-        "excess_volume_reduction_fraction": 5.307317789853918e-15,
-        "minimum_fill_fraction": 0.8945828533523645,
-        "target_fill_reached": true,
-        "box_budget_reached": false,
-        "solid_volume_conserved_within_tolerance": true,
-        "volume_check_relative_tolerance": 0.01,
-        "partition_volume_relative_difference": 0.0,
-        "partition_bounds_volume_cm3": 38.100011668285006,
-        "source_body_volume_cm3": 34.083617150975776,
-        "volume_measurement": "Approximate BRepBody.volume on temporary fragments; 1% sanity-check tolerance",
-        "bounds_check_tolerance_mm": 0.001,
-        "body": "Body2",
-        "method": "temporary_brep_partition",
-        "orientation": "minimum_oriented_box_per_fragment",
-        "max_boxes_per_body": 32,
-        "target_fill": 0.65,
-        "min_size_mm": 1.0,
-        "padding_mm": 0.05,
-        "limitation": "Fill is a volume criterion, not a bound on maximum surface protrusion."
-      },
-      {
-        "box_count": 32,
-        "split_count": 31,
-        "solid_volume_cm3": 24.940429246154125,
-        "initial_box_volume_cm3": 72.90003277371507,
-        "fitted_box_volume_cm3": 42.17594767550976,
-        "excess_volume_reduction_fraction": 0.6406242512106902,
-        "minimum_fill_fraction": 0.25526842266318817,
-        "target_fill_reached": false,
-        "box_budget_reached": true,
-        "solid_volume_conserved_within_tolerance": true,
-        "volume_check_relative_tolerance": 0.01,
-        "partition_volume_relative_difference": -9.960608982948014e-05,
-        "partition_bounds_volume_cm3": 44.91280637012468,
-        "source_body_volume_cm3": 24.937987961976827,
-        "volume_measurement": "Approximate BRepBody.volume on temporary fragments; 1% sanity-check tolerance",
-        "bounds_check_tolerance_mm": 0.001,
-        "body": "Body3",
-        "method": "temporary_brep_partition",
-        "orientation": "minimum_oriented_box_per_fragment",
-        "max_boxes_per_body": 32,
-        "target_fill": 0.65,
-        "min_size_mm": 1.0,
-        "padding_mm": 0.05,
-        "limitation": "Fill is a volume criterion, not a bound on maximum surface protrusion."
-      },
-      {
-        "body": "Body4",
-        "box_count": 41,
-        "method": "29 original boxes and 12 fitted to the upper shoulder STL",
-        "padding_mm": 0.05
-      },
-      {
-        "body": "Body5",
-        "box_count": 32,
-        "method": "Original boxes with two local Y sizes adjusted for STL coverage"
+    },
+    {
+      "motor_group": 2,
+      "total_mass_kg": 0.07,
+      "link_masses_kg": {
+        "link1_1": 0.0077454703,
+        "link2_1": 0.0622545297
       }
-    ],
-    "link2_1": [
-      {
-        "box_count": 32,
-        "split_count": 31,
-        "solid_volume_cm3": 28.50501177982219,
-        "initial_box_volume_cm3": 76.8726322588603,
-        "fitted_box_volume_cm3": 69.0856545933887,
-        "excess_volume_reduction_fraction": 0.1609956741379573,
-        "minimum_fill_fraction": 0.12263677522225155,
-        "target_fill_reached": false,
-        "box_budget_reached": true,
-        "solid_volume_conserved_within_tolerance": true,
-        "volume_check_relative_tolerance": 0.01,
-        "partition_volume_relative_difference": -2.1808568850879743e-05,
-        "partition_bounds_volume_cm3": 69.03429748330517,
-        "source_body_volume_cm3": 28.504663769265907,
-        "volume_measurement": "Approximate BRepBody.volume on temporary fragments; 1% sanity-check tolerance",
-        "bounds_check_tolerance_mm": 0.001,
-        "body": "Body1",
-        "method": "temporary_brep_partition",
-        "orientation": "minimum_oriented_box_per_fragment",
-        "max_boxes_per_body": 32,
-        "target_fill": 0.65,
-        "min_size_mm": 1.0,
-        "padding_mm": 0.05,
-        "limitation": "Fill is a volume criterion, not a bound on maximum surface protrusion."
-      },
-      {
-        "box_count": 32,
-        "split_count": 31,
-        "solid_volume_cm3": 0.7882193135977102,
-        "initial_box_volume_cm3": 1.7326079999870916,
-        "fitted_box_volume_cm3": 1.1183640399653851,
-        "excess_volume_reduction_fraction": 0.6504143567942398,
-        "minimum_fill_fraction": 0.25000777056492324,
-        "target_fill_reached": false,
-        "box_budget_reached": true,
-        "solid_volume_conserved_within_tolerance": true,
-        "volume_check_relative_tolerance": 0.01,
-        "partition_volume_relative_difference": 1.7183949526184582e-14,
-        "partition_bounds_volume_cm3": 1.1183637957673134,
-        "source_body_volume_cm3": 0.7882193135977096,
-        "volume_measurement": "Approximate BRepBody.volume on temporary fragments; 1% sanity-check tolerance",
-        "bounds_check_tolerance_mm": 0.001,
-        "body": "Body2",
-        "method": "temporary_brep_partition",
-        "orientation": "minimum_oriented_box_per_fragment",
-        "max_boxes_per_body": 32,
-        "target_fill": 0.65,
-        "min_size_mm": 1.0,
-        "padding_mm": 0.05,
-        "limitation": "Fill is a volume criterion, not a bound on maximum surface protrusion."
-      },
-      {
-        "box_count": 30,
-        "split_count": 29,
-        "solid_volume_cm3": 0.3734698768730616,
-        "initial_box_volume_cm3": 1.2900116007675122,
-        "fitted_box_volume_cm3": 0.5276360394247025,
-        "excess_volume_reduction_fraction": 0.8317958053272491,
-        "minimum_fill_fraction": 0.39777785502496227,
-        "target_fill_reached": false,
-        "box_budget_reached": false,
-        "solid_volume_conserved_within_tolerance": true,
-        "volume_check_relative_tolerance": 0.01,
-        "partition_volume_relative_difference": -5.03876789875413e-14,
-        "partition_bounds_volume_cm3": 0.5276360394246473,
-        "source_body_volume_cm3": 0.3734698768730402,
-        "volume_measurement": "Approximate BRepBody.volume on temporary fragments; 1% sanity-check tolerance",
-        "bounds_check_tolerance_mm": 0.001,
-        "body": "Body3",
-        "method": "temporary_brep_partition",
-        "orientation": "minimum_oriented_box_per_fragment",
-        "max_boxes_per_body": 32,
-        "target_fill": 0.65,
-        "min_size_mm": 1.0,
-        "padding_mm": 0.05,
-        "limitation": "Fill is a volume criterion, not a bound on maximum surface protrusion."
-      },
-      {
-        "box_count": 1,
-        "split_count": 0,
-        "solid_volume_cm3": 16.850811236547653,
-        "initial_box_volume_cm3": 17.982151981992555,
-        "fitted_box_volume_cm3": 17.982151981992548,
-        "excess_volume_reduction_fraction": 6.280536952469415e-15,
-        "minimum_fill_fraction": 0.9370853529334071,
-        "target_fill_reached": true,
-        "box_budget_reached": false,
-        "solid_volume_conserved_within_tolerance": true,
-        "volume_check_relative_tolerance": 0.01,
-        "partition_volume_relative_difference": 0.0,
-        "partition_bounds_volume_cm3": 17.982151981992555,
-        "source_body_volume_cm3": 16.850811236552616,
-        "volume_measurement": "Approximate BRepBody.volume on temporary fragments; 1% sanity-check tolerance",
-        "bounds_check_tolerance_mm": 0.001,
-        "body": "Body4",
-        "method": "temporary_brep_partition",
-        "orientation": "minimum_oriented_box_per_fragment",
-        "max_boxes_per_body": 32,
-        "target_fill": 0.65,
-        "min_size_mm": 1.0,
-        "padding_mm": 0.05,
-        "limitation": "Fill is a volume criterion, not a bound on maximum surface protrusion."
-      },
-      {
-        "box_count": 1,
-        "split_count": 0,
-        "solid_volume_cm3": 17.060139051001563,
-        "initial_box_volume_cm3": 20.117705827215516,
-        "fitted_box_volume_cm3": 20.117705827215513,
-        "excess_volume_reduction_fraction": 1.1619414844635596e-15,
-        "minimum_fill_fraction": 0.8480161305431939,
-        "target_fill_reached": true,
-        "box_budget_reached": false,
-        "solid_volume_conserved_within_tolerance": true,
-        "volume_check_relative_tolerance": 0.01,
-        "partition_volume_relative_difference": 0.0,
-        "partition_bounds_volume_cm3": 20.117705827215516,
-        "source_body_volume_cm3": 17.06013900393714,
-        "volume_measurement": "Approximate BRepBody.volume on temporary fragments; 1% sanity-check tolerance",
-        "bounds_check_tolerance_mm": 0.001,
-        "body": "Body5",
-        "method": "temporary_brep_partition",
-        "orientation": "minimum_oriented_box_per_fragment",
-        "max_boxes_per_body": 32,
-        "target_fill": 0.65,
-        "min_size_mm": 1.0,
-        "padding_mm": 0.05,
-        "limitation": "Fill is a volume criterion, not a bound on maximum surface protrusion."
-      },
-      {
-        "box_count": 32,
-        "split_count": 31,
-        "solid_volume_cm3": 28.505011779822183,
-        "initial_box_volume_cm3": 76.87263225886034,
-        "fitted_box_volume_cm3": 69.0856542548126,
-        "excess_volume_reduction_fraction": 0.16099568113801477,
-        "minimum_fill_fraction": 0.12263677548452548,
-        "target_fill_reached": false,
-        "box_budget_reached": true,
-        "solid_volume_conserved_within_tolerance": true,
-        "volume_check_relative_tolerance": 0.01,
-        "partition_volume_relative_difference": -2.1809850420175934e-05,
-        "partition_bounds_volume_cm3": 69.03429748330518,
-        "source_body_volume_cm3": 28.504663769265946,
-        "volume_measurement": "Approximate BRepBody.volume on temporary fragments; 1% sanity-check tolerance",
-        "bounds_check_tolerance_mm": 0.001,
-        "body": "Body6",
-        "method": "temporary_brep_partition",
-        "orientation": "minimum_oriented_box_per_fragment",
-        "max_boxes_per_body": 32,
-        "target_fill": 0.65,
-        "min_size_mm": 1.0,
-        "padding_mm": 0.05,
-        "limitation": "Fill is a volume criterion, not a bound on maximum surface protrusion."
-      },
-      {
-        "box_count": 32,
-        "split_count": 31,
-        "solid_volume_cm3": 0.3646666666666569,
-        "initial_box_volume_cm3": 1.0999999999998953,
-        "fitted_box_volume_cm3": 0.5518750000001551,
-        "excess_volume_reduction_fraction": 0.7454102447866876,
-        "minimum_fill_fraction": 0.30952380952059383,
-        "target_fill_reached": false,
-        "box_budget_reached": true,
-        "solid_volume_conserved_within_tolerance": true,
-        "volume_check_relative_tolerance": 0.01,
-        "partition_volume_relative_difference": -1.2010502281937e-13,
-        "partition_bounds_volume_cm3": 0.5518749999998281,
-        "source_body_volume_cm3": 0.3646666666666572,
-        "volume_measurement": "Approximate BRepBody.volume on temporary fragments; 1% sanity-check tolerance",
-        "bounds_check_tolerance_mm": 0.001,
-        "body": "Body7",
-        "method": "temporary_brep_partition",
-        "orientation": "minimum_oriented_box_per_fragment",
-        "max_boxes_per_body": 32,
-        "target_fill": 0.65,
-        "min_size_mm": 1.0,
-        "padding_mm": 0.05,
-        "limitation": "Fill is a volume criterion, not a bound on maximum surface protrusion."
-      },
-      {
-        "box_count": 32,
-        "split_count": 31,
-        "solid_volume_cm3": 0.3646666666666761,
-        "initial_box_volume_cm3": 1.1000000000001036,
-        "fitted_box_volume_cm3": 0.5518749999998468,
-        "excess_volume_reduction_fraction": 0.7454102447871984,
-        "minimum_fill_fraction": 0.30952380952059383,
-        "target_fill_reached": false,
-        "box_budget_reached": true,
-        "solid_volume_conserved_within_tolerance": true,
-        "volume_check_relative_tolerance": 0.01,
-        "partition_volume_relative_difference": 1.2193171518163538e-13,
-        "partition_bounds_volume_cm3": 0.551874999999699,
-        "source_body_volume_cm3": 0.364666666666676,
-        "volume_measurement": "Approximate BRepBody.volume on temporary fragments; 1% sanity-check tolerance",
-        "bounds_check_tolerance_mm": 0.001,
-        "body": "Body8",
-        "method": "temporary_brep_partition",
-        "orientation": "minimum_oriented_box_per_fragment",
-        "max_boxes_per_body": 32,
-        "target_fill": 0.65,
-        "min_size_mm": 1.0,
-        "padding_mm": 0.05,
-        "limitation": "Fill is a volume criterion, not a bound on maximum surface protrusion."
-      },
-      {
-        "box_count": 1,
-        "split_count": 0,
-        "solid_volume_cm3": 17.060473612719516,
-        "initial_box_volume_cm3": 20.11770433775841,
-        "fitted_box_volume_cm3": 20.117704337758408,
-        "excess_volume_reduction_fraction": 1.162069205213585e-15,
-        "minimum_fill_fraction": 0.8480328235413593,
-        "target_fill_reached": true,
-        "box_budget_reached": false,
-        "solid_volume_conserved_within_tolerance": true,
-        "volume_check_relative_tolerance": 0.01,
-        "partition_volume_relative_difference": 0.0,
-        "partition_bounds_volume_cm3": 20.11770433775841,
-        "source_body_volume_cm3": 17.060473612732057,
-        "volume_measurement": "Approximate BRepBody.volume on temporary fragments; 1% sanity-check tolerance",
-        "bounds_check_tolerance_mm": 0.001,
-        "body": "Body9",
-        "method": "temporary_brep_partition",
-        "orientation": "minimum_oriented_box_per_fragment",
-        "max_boxes_per_body": 32,
-        "target_fill": 0.65,
-        "min_size_mm": 1.0,
-        "padding_mm": 0.05,
-        "limitation": "Fill is a volume criterion, not a bound on maximum surface protrusion."
-      },
-      {
-        "box_count": 32,
-        "split_count": 31,
-        "solid_volume_cm3": 0.7882193331736516,
-        "initial_box_volume_cm3": 1.7326082326525383,
-        "fitted_box_volume_cm3": 1.1267145855203735,
-        "excess_volume_reduction_fraction": 0.6415721822508678,
-        "minimum_fill_fraction": 0.2536058059275145,
-        "target_fill_reached": false,
-        "box_budget_reached": true,
-        "solid_volume_conserved_within_tolerance": true,
-        "volume_check_relative_tolerance": 0.01,
-        "partition_volume_relative_difference": -2.183206647875859e-14,
-        "partition_bounds_volume_cm3": 1.1267144218913074,
-        "source_body_volume_cm3": 0.7882193331736513,
-        "volume_measurement": "Approximate BRepBody.volume on temporary fragments; 1% sanity-check tolerance",
-        "bounds_check_tolerance_mm": 0.001,
-        "body": "Body10",
-        "method": "temporary_brep_partition",
-        "orientation": "minimum_oriented_box_per_fragment",
-        "max_boxes_per_body": 32,
-        "target_fill": 0.65,
-        "min_size_mm": 1.0,
-        "padding_mm": 0.05,
-        "limitation": "Fill is a volume criterion, not a bound on maximum surface protrusion."
-      },
-      {
-        "box_count": 32,
-        "split_count": 31,
-        "solid_volume_cm3": 0.3735255364482978,
-        "initial_box_volume_cm3": 1.2904225847037867,
-        "fitted_box_volume_cm3": 0.5338596952312255,
-        "excess_volume_reduction_fraction": 0.8251339568733661,
-        "minimum_fill_fraction": 0.4305567825169591,
-        "target_fill_reached": false,
-        "box_budget_reached": true,
-        "solid_volume_conserved_within_tolerance": true,
-        "volume_check_relative_tolerance": 0.01,
-        "partition_volume_relative_difference": 5.260938173790774e-14,
-        "partition_bounds_volume_cm3": 0.5338595273472425,
-        "source_body_volume_cm3": 0.37352553644830905,
-        "volume_measurement": "Approximate BRepBody.volume on temporary fragments; 1% sanity-check tolerance",
-        "bounds_check_tolerance_mm": 0.001,
-        "body": "Body11",
-        "method": "temporary_brep_partition",
-        "orientation": "minimum_oriented_box_per_fragment",
-        "max_boxes_per_body": 32,
-        "target_fill": 0.65,
-        "min_size_mm": 1.0,
-        "padding_mm": 0.05,
-        "limitation": "Fill is a volume criterion, not a bound on maximum surface protrusion."
-      },
-      {
-        "box_count": 1,
-        "split_count": 0,
-        "solid_volume_cm3": 16.850677578394674,
-        "initial_box_volume_cm3": 17.98284745203759,
-        "fitted_box_volume_cm3": 17.98284745203758,
-        "excess_volume_reduction_fraction": 9.413906238387563e-15,
-        "minimum_fill_fraction": 0.9370416794858246,
-        "target_fill_reached": true,
-        "box_budget_reached": false,
-        "solid_volume_conserved_within_tolerance": true,
-        "volume_check_relative_tolerance": 0.01,
-        "partition_volume_relative_difference": 0.0,
-        "partition_bounds_volume_cm3": 17.98284745203759,
-        "source_body_volume_cm3": 16.850677611533108,
-        "volume_measurement": "Approximate BRepBody.volume on temporary fragments; 1% sanity-check tolerance",
-        "bounds_check_tolerance_mm": 0.001,
-        "body": "Body12",
-        "method": "temporary_brep_partition",
-        "orientation": "minimum_oriented_box_per_fragment",
-        "max_boxes_per_body": 32,
-        "target_fill": 0.65,
-        "min_size_mm": 1.0,
-        "padding_mm": 0.05,
-        "limitation": "Fill is a volume criterion, not a bound on maximum surface protrusion."
+    },
+    {
+      "motor_group": 3,
+      "total_mass_kg": 0.07,
+      "link_masses_kg": {
+        "link2_1": 0.06225453,
+        "link3_1": 0.00774547
       }
-    ],
-    "link3_1": [
-      {
-        "bodies": [
-          "Body1",
-          "Body2",
-          "Body3"
-        ],
-        "box_count": 56,
-        "method": "Oriented STL sections along the forearm",
-        "padding_mm": 0.05
-      },
-      {
-        "box_count": 1,
-        "split_count": 0,
-        "solid_volume_cm3": 17.148982589768682,
-        "initial_box_volume_cm3": 20.117706257788196,
-        "fitted_box_volume_cm3": 20.11770625778817,
-        "excess_volume_reduction_fraction": 8.376999186385722e-15,
-        "minimum_fill_fraction": 0.8524322986935846,
-        "target_fill_reached": true,
-        "box_budget_reached": false,
-        "solid_volume_conserved_within_tolerance": true,
-        "volume_check_relative_tolerance": 0.01,
-        "partition_volume_relative_difference": 0.0,
-        "partition_bounds_volume_cm3": 20.117706257788196,
-        "source_body_volume_cm3": 17.148982589768455,
-        "volume_measurement": "Approximate BRepBody.volume on temporary fragments; 1% sanity-check tolerance",
-        "bounds_check_tolerance_mm": 0.001,
-        "body": "Body4",
-        "method": "temporary_brep_partition",
-        "orientation": "minimum_oriented_box_per_fragment",
-        "max_boxes_per_body": 32,
-        "target_fill": 0.65,
-        "min_size_mm": 1.0,
-        "padding_mm": 0.05,
-        "limitation": "Fill is a volume criterion, not a bound on maximum surface protrusion."
-      },
-      {
-        "box_count": 32,
-        "split_count": 31,
-        "solid_volume_cm3": 0.788219358971544,
-        "initial_box_volume_cm3": 1.7326084547517597,
-        "fitted_box_volume_cm3": 1.1182491637687573,
-        "excess_volume_reduction_fraction": 0.6505361971332843,
-        "minimum_fill_fraction": 0.24980596501349878,
-        "target_fill_reached": false,
-        "box_budget_reached": true,
-        "solid_volume_conserved_within_tolerance": true,
-        "volume_check_relative_tolerance": 0.01,
-        "partition_volume_relative_difference": 1.9719285206382913e-14,
-        "partition_bounds_volume_cm3": 1.1182490225098431,
-        "source_body_volume_cm3": 0.7882193589715436,
-        "volume_measurement": "Approximate BRepBody.volume on temporary fragments; 1% sanity-check tolerance",
-        "bounds_check_tolerance_mm": 0.001,
-        "body": "Body5",
-        "method": "temporary_brep_partition",
-        "orientation": "minimum_oriented_box_per_fragment",
-        "max_boxes_per_body": 32,
-        "target_fill": 0.65,
-        "min_size_mm": 1.0,
-        "padding_mm": 0.05,
-        "limitation": "Fill is a volume criterion, not a bound on maximum surface protrusion."
-      },
-      {
-        "box_count": 26,
-        "split_count": 25,
-        "solid_volume_cm3": 0.6045284360712498,
-        "initial_box_volume_cm3": 1.2349448740852187,
-        "fitted_box_volume_cm3": 0.828993184546918,
-        "excess_volume_reduction_fraction": 0.6439421072476946,
-        "minimum_fill_fraction": 0.40106718112742545,
-        "target_fill_reached": false,
-        "box_budget_reached": false,
-        "solid_volume_conserved_within_tolerance": true,
-        "volume_check_relative_tolerance": 0.01,
-        "partition_volume_relative_difference": -2.4510610306962e-07,
-        "partition_bounds_volume_cm3": 0.8289931505913813,
-        "source_body_volume_cm3": 0.6045284360712498,
-        "volume_measurement": "Approximate BRepBody.volume on temporary fragments; 1% sanity-check tolerance",
-        "bounds_check_tolerance_mm": 0.001,
-        "body": "Body6",
-        "method": "temporary_brep_partition",
-        "orientation": "minimum_oriented_box_per_fragment",
-        "max_boxes_per_body": 32,
-        "target_fill": 0.65,
-        "min_size_mm": 1.0,
-        "padding_mm": 0.05,
-        "limitation": "Fill is a volume criterion, not a bound on maximum surface protrusion."
-      },
-      {
-        "box_count": 1,
-        "split_count": 0,
-        "solid_volume_cm3": 16.850811236532035,
-        "initial_box_volume_cm3": 17.98215278002758,
-        "fitted_box_volume_cm3": 17.982152780027604,
-        "excess_volume_reduction_fraction": -2.198186382758024e-14,
-        "minimum_fill_fraction": 0.937085311345362,
-        "target_fill_reached": true,
-        "box_budget_reached": false,
-        "solid_volume_conserved_within_tolerance": true,
-        "volume_check_relative_tolerance": 0.01,
-        "partition_volume_relative_difference": 0.0,
-        "partition_bounds_volume_cm3": 17.98215278002758,
-        "source_body_volume_cm3": 16.850811236755344,
-        "volume_measurement": "Approximate BRepBody.volume on temporary fragments; 1% sanity-check tolerance",
-        "bounds_check_tolerance_mm": 0.001,
-        "body": "Body7",
-        "method": "temporary_brep_partition",
-        "orientation": "minimum_oriented_box_per_fragment",
-        "max_boxes_per_body": 32,
-        "target_fill": 0.65,
-        "min_size_mm": 1.0,
-        "padding_mm": 0.05,
-        "limitation": "Fill is a volume criterion, not a bound on maximum surface protrusion."
+    },
+    {
+      "motor_group": 4,
+      "total_mass_kg": 0.07,
+      "link_masses_kg": {
+        "link3_1": 0.06225453,
+        "link4_1": 0.00774547
       }
-    ],
-    "link4_1": [
-      {
-        "box_count": 1,
-        "split_count": 0,
-        "solid_volume_cm3": 33.57601931472997,
-        "initial_box_volume_cm3": 37.49054829652097,
-        "fitted_box_volume_cm3": 37.490548296521,
-        "excess_volume_reduction_fraction": -7.260569422939953e-15,
-        "minimum_fill_fraction": 0.8955862434758181,
-        "target_fill_reached": true,
-        "box_budget_reached": false,
-        "solid_volume_conserved_within_tolerance": true,
-        "volume_check_relative_tolerance": 0.01,
-        "partition_volume_relative_difference": 0.0,
-        "partition_bounds_volume_cm3": 37.49054829652097,
-        "source_body_volume_cm3": 33.57601930573432,
-        "volume_measurement": "Approximate BRepBody.volume on temporary fragments; 1% sanity-check tolerance",
-        "bounds_check_tolerance_mm": 0.001,
-        "body": "Body1",
-        "method": "temporary_brep_partition",
-        "orientation": "minimum_oriented_box_per_fragment",
-        "max_boxes_per_body": 32,
-        "target_fill": 0.65,
-        "min_size_mm": 1.0,
-        "padding_mm": 0.05,
-        "limitation": "Fill is a volume criterion, not a bound on maximum surface protrusion."
-      },
-      {
-        "box_count": 32,
-        "split_count": 31,
-        "solid_volume_cm3": 25.88822071766912,
-        "initial_box_volume_cm3": 158.80821548423953,
-        "fitted_box_volume_cm3": 51.12849280437503,
-        "excess_volume_reduction_fraction": 0.8101092906975206,
-        "minimum_fill_fraction": 0.18078956163708726,
-        "target_fill_reached": false,
-        "box_budget_reached": true,
-        "solid_volume_conserved_within_tolerance": true,
-        "volume_check_relative_tolerance": 0.01,
-        "partition_volume_relative_difference": -0.00013081908954781823,
-        "partition_bounds_volume_cm3": 51.159738000579146,
-        "source_body_volume_cm3": 25.888509713172873,
-        "volume_measurement": "Approximate BRepBody.volume on temporary fragments; 1% sanity-check tolerance",
-        "bounds_check_tolerance_mm": 0.001,
-        "body": "Body2",
-        "method": "temporary_brep_partition",
-        "orientation": "minimum_oriented_box_per_fragment",
-        "max_boxes_per_body": 32,
-        "target_fill": 0.65,
-        "min_size_mm": 1.0,
-        "padding_mm": 0.05,
-        "limitation": "Fill is a volume criterion, not a bound on maximum surface protrusion."
-      },
-      {
-        "box_count": 32,
-        "split_count": 31,
-        "solid_volume_cm3": 0.8098177630938699,
-        "initial_box_volume_cm3": 1.7326080068909662,
-        "fitted_box_volume_cm3": 1.124451694602859,
-        "excess_volume_reduction_fraction": 0.6590406827294425,
-        "minimum_fill_fraction": 0.2566743766422588,
-        "target_fill_reached": false,
-        "box_budget_reached": true,
-        "solid_volume_conserved_within_tolerance": true,
-        "volume_check_relative_tolerance": 0.01,
-        "partition_volume_relative_difference": 5.302850659688886e-12,
-        "partition_bounds_volume_cm3": 1.1244516862107379,
-        "source_body_volume_cm3": 0.8098177630938374,
-        "volume_measurement": "Approximate BRepBody.volume on temporary fragments; 1% sanity-check tolerance",
-        "bounds_check_tolerance_mm": 0.001,
-        "body": "Body3",
-        "method": "temporary_brep_partition",
-        "orientation": "minimum_oriented_box_per_fragment",
-        "max_boxes_per_body": 32,
-        "target_fill": 0.65,
-        "min_size_mm": 1.0,
-        "padding_mm": 0.05,
-        "limitation": "Fill is a volume criterion, not a bound on maximum surface protrusion."
+    },
+    {
+      "motor_group": 5,
+      "total_mass_kg": 0.07,
+      "link_masses_kg": {
+        "link4_1": 0.0654710421,
+        "link5_1": 0.0045289579
       }
-    ],
-    "link5_1": [
-      {
-        "box_count": 1,
-        "split_count": 0,
-        "solid_volume_cm3": 3.534291735288737,
-        "initial_box_volume_cm3": 4.5000000000000755,
-        "fitted_box_volume_cm3": 4.5000000000000435,
-        "excess_volume_reduction_fraction": 3.310981616043437e-14,
-        "minimum_fill_fraction": 0.7853981633974896,
-        "target_fill_reached": true,
-        "box_budget_reached": false,
-        "solid_volume_conserved_within_tolerance": true,
-        "volume_check_relative_tolerance": 0.01,
-        "partition_volume_relative_difference": 0.0,
-        "partition_bounds_volume_cm3": 4.5000000000000755,
-        "source_body_volume_cm3": 3.5342917352887064,
-        "volume_measurement": "Approximate BRepBody.volume on temporary fragments; 1% sanity-check tolerance",
-        "bounds_check_tolerance_mm": 0.001,
-        "body": "Body1",
-        "method": "temporary_brep_partition",
-        "orientation": "minimum_oriented_box_per_fragment",
-        "max_boxes_per_body": 32,
-        "target_fill": 0.65,
-        "min_size_mm": 1.0,
-        "padding_mm": 0.05,
-        "limitation": "Fill is a volume criterion, not a bound on maximum surface protrusion."
-      },
-      {
-        "box_count": 1,
-        "split_count": 0,
-        "solid_volume_cm3": 3.5342917352886962,
-        "initial_box_volume_cm3": 4.499999999999941,
-        "fitted_box_volume_cm3": 4.499999999999989,
-        "excess_volume_reduction_fraction": -4.966472424065636e-14,
-        "minimum_fill_fraction": 0.7853981633974899,
-        "target_fill_reached": true,
-        "box_budget_reached": false,
-        "solid_volume_conserved_within_tolerance": true,
-        "volume_check_relative_tolerance": 0.01,
-        "partition_volume_relative_difference": 0.0,
-        "partition_bounds_volume_cm3": 4.499999999999941,
-        "source_body_volume_cm3": 3.5342917352886536,
-        "volume_measurement": "Approximate BRepBody.volume on temporary fragments; 1% sanity-check tolerance",
-        "bounds_check_tolerance_mm": 0.001,
-        "body": "Body2",
-        "method": "temporary_brep_partition",
-        "orientation": "minimum_oriented_box_per_fragment",
-        "max_boxes_per_body": 32,
-        "target_fill": 0.65,
-        "min_size_mm": 1.0,
-        "padding_mm": 0.05,
-        "limitation": "Fill is a volume criterion, not a bound on maximum surface protrusion."
-      },
-      {
-        "box_count": 32,
-        "split_count": 31,
-        "solid_volume_cm3": 0.8086197991819941,
-        "initial_box_volume_cm3": 1.7326080379231026,
-        "fitted_box_volume_cm3": 1.2273369338255582,
-        "excess_volume_reduction_fraction": 0.546837159730467,
-        "minimum_fill_fraction": 0.2686625438424248,
-        "target_fill_reached": false,
-        "box_budget_reached": true,
-        "solid_volume_conserved_within_tolerance": true,
-        "volume_check_relative_tolerance": 0.01,
-        "partition_volume_relative_difference": -4.4360520418016406e-08,
-        "partition_bounds_volume_cm3": 1.2273369337785276,
-        "source_body_volume_cm3": 0.8086197991820789,
-        "volume_measurement": "Approximate BRepBody.volume on temporary fragments; 1% sanity-check tolerance",
-        "bounds_check_tolerance_mm": 0.001,
-        "body": "Body3",
-        "method": "temporary_brep_partition",
-        "orientation": "minimum_oriented_box_per_fragment",
-        "max_boxes_per_body": 32,
-        "target_fill": 0.65,
-        "min_size_mm": 1.0,
-        "padding_mm": 0.05,
-        "limitation": "Fill is a volume criterion, not a bound on maximum surface protrusion."
-      },
-      {
-        "box_count": 1,
-        "split_count": 0,
-        "solid_volume_cm3": 33.57681814397386,
-        "initial_box_volume_cm3": 37.49054830180682,
-        "fitted_box_volume_cm3": 37.49054830180682,
-        "excess_volume_reduction_fraction": 0.0,
-        "minimum_fill_fraction": 0.8956075508331699,
-        "target_fill_reached": true,
-        "box_budget_reached": false,
-        "solid_volume_conserved_within_tolerance": true,
-        "volume_check_relative_tolerance": 0.01,
-        "partition_volume_relative_difference": 0.0,
-        "partition_bounds_volume_cm3": 37.49054830180682,
-        "source_body_volume_cm3": 33.576818144093366,
-        "volume_measurement": "Approximate BRepBody.volume on temporary fragments; 1% sanity-check tolerance",
-        "bounds_check_tolerance_mm": 0.001,
-        "body": "Body4",
-        "method": "temporary_brep_partition",
-        "orientation": "minimum_oriented_box_per_fragment",
-        "max_boxes_per_body": 32,
-        "target_fill": 0.65,
-        "min_size_mm": 1.0,
-        "padding_mm": 0.05,
-        "limitation": "Fill is a volume criterion, not a bound on maximum surface protrusion."
-      },
-      {
-        "box_count": 32,
-        "split_count": 31,
-        "solid_volume_cm3": 29.56781641060122,
-        "initial_box_volume_cm3": 182.78399892576692,
-        "fitted_box_volume_cm3": 63.50361600736955,
-        "excess_volume_reduction_fraction": 0.7785103437529565,
-        "minimum_fill_fraction": 0.10055997666753784,
-        "target_fill_reached": false,
-        "box_budget_reached": true,
-        "solid_volume_conserved_within_tolerance": true,
-        "volume_check_relative_tolerance": 0.01,
-        "partition_volume_relative_difference": -8.721512051674662e-10,
-        "partition_bounds_volume_cm3": 63.50361236530526,
-        "source_body_volume_cm3": 29.56781641060116,
-        "volume_measurement": "Approximate BRepBody.volume on temporary fragments; 1% sanity-check tolerance",
-        "bounds_check_tolerance_mm": 0.001,
-        "body": "Body5",
-        "method": "temporary_brep_partition",
-        "orientation": "minimum_oriented_box_per_fragment",
-        "max_boxes_per_body": 32,
-        "target_fill": 0.65,
-        "min_size_mm": 1.0,
-        "padding_mm": 0.05,
-        "limitation": "Fill is a volume criterion, not a bound on maximum surface protrusion."
-      },
-      {
-        "box_count": 32,
-        "split_count": 31,
-        "solid_volume_cm3": 17.494266858551732,
-        "initial_box_volume_cm3": 116.40037794148695,
-        "fitted_box_volume_cm3": 36.26288796097053,
-        "excess_volume_reduction_fraction": 0.8102380035275997,
-        "minimum_fill_fraction": 0.13169479824975291,
-        "target_fill_reached": false,
-        "box_budget_reached": true,
-        "solid_volume_conserved_within_tolerance": true,
-        "volume_check_relative_tolerance": 0.01,
-        "partition_volume_relative_difference": -5.1736213603079523e-08,
-        "partition_bounds_volume_cm3": 38.58420533034759,
-        "source_body_volume_cm3": 17.49426653542768,
-        "volume_measurement": "Approximate BRepBody.volume on temporary fragments; 1% sanity-check tolerance",
-        "bounds_check_tolerance_mm": 0.001,
-        "body": "Body6",
-        "method": "temporary_brep_partition",
-        "orientation": "minimum_oriented_box_per_fragment",
-        "max_boxes_per_body": 32,
-        "target_fill": 0.65,
-        "min_size_mm": 1.0,
-        "padding_mm": 0.05,
-        "limitation": "Fill is a volume criterion, not a bound on maximum surface protrusion."
+    },
+    {
+      "motor_group": 6,
+      "total_mass_kg": 0.07,
+      "link_masses_kg": {
+        "link5_1": 0.07
       }
-    ],
-    "clamp1_1": [
-      {
-        "box_count": 32,
-        "split_count": 31,
-        "solid_volume_cm3": 10.54167566465795,
-        "initial_box_volume_cm3": 59.24863740201137,
-        "fitted_box_volume_cm3": 16.89200535541182,
-        "excess_volume_reduction_fraction": 0.8696217242003869,
-        "minimum_fill_fraction": 0.3084960654003625,
-        "target_fill_reached": false,
-        "box_budget_reached": true,
-        "solid_volume_conserved_within_tolerance": true,
-        "volume_check_relative_tolerance": 0.01,
-        "partition_volume_relative_difference": -3.768166134032501e-05,
-        "partition_bounds_volume_cm3": 18.051638340989353,
-        "source_body_volume_cm3": 10.541296701022992,
-        "volume_measurement": "Approximate BRepBody.volume on temporary fragments; 1% sanity-check tolerance",
-        "bounds_check_tolerance_mm": 0.001,
-        "body": "Body1",
-        "method": "temporary_brep_partition",
-        "orientation": "minimum_oriented_box_per_fragment",
-        "max_boxes_per_body": 32,
-        "target_fill": 0.65,
-        "min_size_mm": 1.0,
-        "padding_mm": 0.05,
-        "limitation": "Fill is a volume criterion, not a bound on maximum surface protrusion."
-      }
-    ],
-    "clamp2_1": [
-      {
-        "box_count": 32,
-        "split_count": 31,
-        "solid_volume_cm3": 10.541675542366022,
-        "initial_box_volume_cm3": 59.24862637368923,
-        "fitted_box_volume_cm3": 18.032601454305446,
-        "excess_volume_reduction_fraction": 0.8462041703681841,
-        "minimum_fill_fraction": 0.34677412853148837,
-        "target_fill_reached": false,
-        "box_budget_reached": true,
-        "solid_volume_conserved_within_tolerance": true,
-        "volume_check_relative_tolerance": 0.01,
-        "partition_volume_relative_difference": -4.003908764341771e-05,
-        "partition_bounds_volume_cm3": 19.341178557009737,
-        "source_body_volume_cm3": 10.541296578740434,
-        "volume_measurement": "Approximate BRepBody.volume on temporary fragments; 1% sanity-check tolerance",
-        "bounds_check_tolerance_mm": 0.001,
-        "body": "Body1",
-        "method": "temporary_brep_partition",
-        "orientation": "minimum_oriented_box_per_fragment",
-        "max_boxes_per_body": 32,
-        "target_fill": 0.65,
-        "min_size_mm": 1.0,
-        "padding_mm": 0.05,
-        "limitation": "Fill is a volume criterion, not a bound on maximum surface protrusion."
-      }
-    ]
-  },
-  "collision_coverage_checks": [
-    {
-      "link": "base_link",
-      "body": "Body1",
-      "sample_count": 23236,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "base_link",
-      "body": "Body2",
-      "sample_count": 6832,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "base_link",
-      "body": "Body3",
-      "sample_count": 3916,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "base_link",
-      "body": "Body4",
-      "sample_count": 11498,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link2_1",
-      "body": "Body1",
-      "sample_count": 27737,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link2_1",
-      "body": "Body2",
-      "sample_count": 4658,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link2_1",
-      "body": "Body3",
-      "sample_count": 4578,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link2_1",
-      "body": "Body4",
-      "sample_count": 2738,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link2_1",
-      "body": "Body5",
-      "sample_count": 4088,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link2_1",
-      "body": "Body6",
-      "sample_count": 27737,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link2_1",
-      "body": "Body7",
-      "sample_count": 608,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link2_1",
-      "body": "Body8",
-      "sample_count": 608,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link2_1",
-      "body": "Body9",
-      "sample_count": 2824,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link2_1",
-      "body": "Body10",
-      "sample_count": 4658,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link2_1",
-      "body": "Body11",
-      "sample_count": 4578,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link2_1",
-      "body": "Body12",
-      "sample_count": 3422,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link4_1",
-      "body": "Body1",
-      "sample_count": 4544,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link4_1",
-      "body": "Body2",
-      "sample_count": 17795,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link4_1",
-      "body": "Body3",
-      "sample_count": 4498,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link5_1",
-      "body": "Body1",
-      "sample_count": 306,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link5_1",
-      "body": "Body2",
-      "sample_count": 306,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link5_1",
-      "body": "Body3",
-      "sample_count": 5090,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link5_1",
-      "body": "Body4",
-      "sample_count": 4160,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link5_1",
-      "body": "Body5",
-      "sample_count": 9974,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link5_1",
-      "body": "Body6",
-      "sample_count": 12576,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "clamp1_1",
-      "body": "Body1",
-      "sample_count": 7134,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "clamp2_1",
-      "body": "Body1",
-      "sample_count": 7134,
-      "uncovered_samples": 0
     }
   ],
-  "collision_refit": {
-    "source": "Post-export fit to the original STL surfaces in link-local coordinates. Lengths in mm. Clip triangles at each cut, then pad the bounds of every nonempty cell by 0.05 on each face.",
-    "link1_1": {
-      "region": "Upper shoulder on Body4 above z = 67.106708. Split at y = 0.",
-      "z_cuts_mm": [
-        73,
-        78,
-        82,
-        85,
-        87
-      ],
-      "base_seam": "Increase the local Y size of the two Body5 boxes at (x, y) = ±(26.7203, -30.9457) by 0.1 mm."
+  "base_bearing": {
+    "link": "base_link",
+    "body": "Base bearing",
+    "mass_kg": 0.105
+  },
+  "mass_assumptions": {
+    "print_defaults": {
+      "material": "PLA",
+      "density_kg_m3": 1240,
+      "infill": 0.3,
+      "perimeters": 6,
+      "extrusion_width_mm": 0.4,
+      "layer_height_mm": 0.2,
+      "top_layers": 6,
+      "bottom_layers": 6,
+      "print_axis": "z"
     },
-    "link3_1": {
-      "region": "Connected printed forearm (Body1–Body3), excluding the motor and horn. Use axes rotated about Y by -0.6 degrees.",
-      "x_cuts_mm": [
-        -11,
-        -7,
-        -3,
-        1,
-        5,
-        9,
-        13,
-        17,
-        21,
-        25,
-        29,
-        33,
-        34,
-        38,
-        42,
-        46,
-        50,
-        52,
-        60,
-        68,
-        76,
-        84,
-        92,
-        100,
-        108
-      ],
-      "y_cuts_mm": [
-        -24,
-        -12
-      ]
-    }
-  }
+    "method": "Affine shell and core approximation. The body centre stays at the CAD centroid.",
+    "motors": "70 g per complete servo, apportioned by solid volume among the housing, horn and idler bodies, including bodies on different links.",
+    "guide_rods": {
+      "count": 2,
+      "diameter_mm": 6,
+      "length_mm": 125,
+      "material": "solid steel",
+      "density_kg_m3": 7850,
+      "mass_kg_each": 0.02774419
+    },
+    "estimated_mass_by_group_kg": {
+      "printed": 0.357404162,
+      "bearing": 0.105,
+      "servo": 0.42,
+      "rod": 0.05548838
+    },
+    "estimated_total_kg": 0.937892542126295
+  },
+  "collision_geometry": "adaptive_boxes",
+  "collision_refit": {
+    "initial_fusion_boxes": 613,
+    "final_boxes": 840,
+    "initial_fit": "Adaptive partitions on printed bodies and the bearing, with up to 32 padded boxes per body. Other hardware starts with one oriented box per body.",
+    "method": "Clip STL triangles in link-local coordinates and fit padded boxes to the resulting sections. Use oriented strips for the rounded enclosure and upper arm. The 32 Fusion boxes on each jaw are retained.",
+    "padding_mm": 0.05,
+    "retained_hardware": "Unpartitioned Fusion hardware boxes retain their original bounds.",
+    "validation": "The refit was checked against the current geometry and joint frames. Recheck collision coverage and clearance after any change to the geometry, frames or tessellation."
+  },
+  "limitations": [
+    "Mass and inertia are estimates. Recalculate for actual prints, measured hardware, electronics, camera, cables or hollow guide tubes.",
+    "The STEP assembly has no calibrated travel limits. The ROS limits and joint signs follow the existing robot interface. No hardware was driven.",
+    "The model uses prismatic joints for jaw motion and omits the rack and pinion mechanism. The 83 mm ROS span differs from the 84 mm STEP pose and the nominal 85 mm in docs/specifications.md.",
+    "Fitted boxes can report false contacts. The sampled results in export_verification.json do not guarantee clearance at every pose.",
+    "Regenerate derived models separately before comparing physics with this URDF."
+  ]
 }

@@ -4,17 +4,26 @@
   "links": {
     "base_link": {
       "bodies": {
-        "Body1": {
+        "SO102.02.010 Base": {
           "mode": "printed"
         },
-        "Body2": {
+        "SO102.02.020 Base ring": {
+          "mode": "printed"
+        },
+        "SO102.02.030 Base washer": {
+          "mode": "printed"
+        },
+        "SO102.02.101 Board holder": {
+          "mode": "printed"
+        },
+        "SO102.02.101-01 Board cap": {
+          "mode": "printed"
+        },
+        "Base bearing": {
           "mass_kg": 0.105
         },
-        "Body3": {
-          "mode": "printed"
-        },
-        "Body4": {
-          "mode": "printed"
+        "Servo 1 horn": {
+          "mass_kg": 0.0045289575606536825
         }
       },
       "collision": "adaptive_boxes",
@@ -23,25 +32,41 @@
         "target_fill": 0.65,
         "min_size_mm": 1,
         "padding_mm": 0.05,
-        "body_names": []
+        "body_names": [
+          "SO102.02.010 Base",
+          "SO102.02.020 Base ring",
+          "SO102.02.030 Base washer",
+          "SO102.02.101 Board holder",
+          "SO102.02.101-01 Board cap",
+          "Base bearing"
+        ]
       }
     },
     "link1_1": {
       "bodies": {
-        "Body1": {
+        "SO102.02.040 Bottom top plate": {
           "mode": "printed"
         },
-        "Body2": {
-          "mass_kg": 0.07
-        },
-        "Body3": {
+        "SO102.02.050 Bottom ring": {
           "mode": "printed"
         },
-        "Body4": {
+        "SO102.02.060 Bottom servo holder": {
           "mode": "printed"
         },
-        "Body5": {
-          "mode": "printed"
+        "Servo 1 case": {
+          "mass_kg": 0.02164113243026836
+        },
+        "Servo 1 front": {
+          "mass_kg": 0.02055063190446039
+        },
+        "Servo 1 back": {
+          "mass_kg": 0.02327927810461757
+        },
+        "Servo 2 horn": {
+          "mass_kg": 0.004306455771639791
+        },
+        "Servo 2 idler": {
+          "mass_kg": 0.0034390145505604095
         }
       },
       "collision": "adaptive_boxes",
@@ -50,46 +75,38 @@
         "target_fill": 0.65,
         "min_size_mm": 1,
         "padding_mm": 0.05,
-        "body_names": []
+        "body_names": [
+          "SO102.02.040 Bottom top plate",
+          "SO102.02.050 Bottom ring",
+          "SO102.02.060 Bottom servo holder"
+        ]
       }
     },
     "link2_1": {
       "bodies": {
-        "Body1": {
+        "SO102.02.070 Bottom arm left": {
           "mode": "printed"
         },
-        "Body2": {
+        "SO102.02.070-01 Bottom arm right": {
           "mode": "printed"
         },
-        "Body3": {
-          "mode": "printed"
+        "Servo 2 case": {
+          "mass_kg": 0.020577929870279742
         },
-        "Body4": {
-          "mass_kg": 0.03478394967388114
+        "Servo 2 front": {
+          "mass_kg": 0.019541004389874377
         },
-        "Body5": {
-          "mass_kg": 0.035216050326118874
+        "Servo 2 back": {
+          "mass_kg": 0.022135595417645683
         },
-        "Body6": {
-          "mode": "printed"
+        "Servo 3 case": {
+          "mass_kg": 0.020577930004501078
         },
-        "Body7": {
-          "mode": "printed"
+        "Servo 3 front": {
+          "mass_kg": 0.019541004438695216
         },
-        "Body8": {
-          "mode": "printed"
-        },
-        "Body9": {
-          "mass_kg": 0.03521653231391063
-        },
-        "Body10": {
-          "mode": "printed"
-        },
-        "Body11": {
-          "mode": "printed"
-        },
-        "Body12": {
-          "mass_kg": 0.03478346768608938
+        "Servo 3 back": {
+          "mass_kg": 0.022135595581037153
         }
       },
       "collision": "adaptive_boxes",
@@ -98,31 +115,37 @@
         "target_fill": 0.65,
         "min_size_mm": 1,
         "padding_mm": 0.05,
-        "body_names": []
+        "body_names": [
+          "SO102.02.070 Bottom arm left",
+          "SO102.02.070-01 Bottom arm right"
+        ]
       }
     },
     "link3_1": {
       "bodies": {
-        "Body1": {
+        "SO102.02.080 Upper arm left": {
           "mode": "printed"
         },
-        "Body2": {
+        "SO102.02.080-01 Upper arm right": {
           "mode": "printed"
         },
-        "Body3": {
+        "SO102.02.130 Cable snap": {
           "mode": "printed"
         },
-        "Body4": {
-          "mass_kg": 0.03530694295996929
+        "Servo 3 horn": {
+          "mass_kg": 0.004306455402774468
         },
-        "Body5": {
-          "mode": "printed"
+        "Servo 3 idler": {
+          "mass_kg": 0.0034390145729920885
         },
-        "Body6": {
-          "mode": "printed"
+        "Servo 4 case": {
+          "mass_kg": 0.02057793000440687
         },
-        "Body7": {
-          "mass_kg": 0.034693057040030714
+        "Servo 4 front": {
+          "mass_kg": 0.019541004438605496
+        },
+        "Servo 4 back": {
+          "mass_kg": 0.02213559558125656
         }
       },
       "collision": "adaptive_boxes",
@@ -131,19 +154,32 @@
         "target_fill": 0.65,
         "min_size_mm": 1,
         "padding_mm": 0.05,
-        "body_names": []
+        "body_names": [
+          "SO102.02.080 Upper arm left",
+          "SO102.02.080-01 Upper arm right",
+          "SO102.02.130 Cable snap"
+        ]
       }
     },
     "link4_1": {
       "bodies": {
-        "Body1": {
-          "mass_kg": 0.07
-        },
-        "Body2": {
+        "SO102.02.090 Wrist holder": {
           "mode": "printed"
         },
-        "Body3": {
-          "mode": "printed"
+        "Servo 4 horn": {
+          "mass_kg": 0.004306455402754746
+        },
+        "Servo 4 idler": {
+          "mass_kg": 0.0034390145729763385
+        },
+        "Servo 5 case": {
+          "mass_kg": 0.021641132281917268
+        },
+        "Servo 5 front": {
+          "mass_kg": 0.020550631846285524
+        },
+        "Servo 5 back": {
+          "mass_kg": 0.023279277924725714
         }
       },
       "collision": "adaptive_boxes",
@@ -152,28 +188,41 @@
         "target_fill": 0.65,
         "min_size_mm": 1,
         "padding_mm": 0.05,
-        "body_names": []
+        "body_names": [
+          "SO102.02.090 Wrist holder"
+        ]
       }
     },
     "link5_1": {
       "bodies": {
-        "Body1": {
+        "RB9.01.062.012 Main frame (D6.1)": {
           "mode": "printed"
         },
-        "Body2": {
+        "RB9.01.062.075 Camera holder": {
           "mode": "printed"
         },
-        "Body3": {
-          "mode": "printed"
+        "Guide rod upper": {
+          "mode": "cad",
+          "density_kg_m3": 7850
         },
-        "Body4": {
-          "mass_kg": 0.07
+        "Guide rod lower": {
+          "mode": "cad",
+          "density_kg_m3": 7850
         },
-        "Body5": {
-          "mode": "printed"
+        "Servo 5 horn": {
+          "mass_kg": 0.0045289579470714995
         },
-        "Body6": {
-          "mode": "printed"
+        "Servo 6 case": {
+          "mass_kg": 0.021641132282021584
+        },
+        "Servo 6 front": {
+          "mass_kg": 0.020550631846384625
+        },
+        "Servo 6 back": {
+          "mass_kg": 0.0232792779245005
+        },
+        "Servo 6 horn": {
+          "mass_kg": 0.0045289579470933015
         }
       },
       "collision": "adaptive_boxes",
@@ -182,12 +231,15 @@
         "target_fill": 0.65,
         "min_size_mm": 1,
         "padding_mm": 0.05,
-        "body_names": []
+        "body_names": [
+          "RB9.01.062.012 Main frame (D6.1)",
+          "RB9.01.062.075 Camera holder"
+        ]
       }
     },
     "clamp1_1": {
       "bodies": {
-        "Body1": {
+        "RB9.01.062.025 Clamp (D6.1)": {
           "mode": "printed"
         }
       },
@@ -197,12 +249,14 @@
         "target_fill": 0.65,
         "min_size_mm": 1,
         "padding_mm": 0.05,
-        "body_names": []
+        "body_names": [
+          "RB9.01.062.025 Clamp (D6.1)"
+        ]
       }
     },
     "clamp2_1": {
       "bodies": {
-        "Body1": {
+        "RB9.01.062.025 Clamp (D6.1)": {
           "mode": "printed"
         }
       },
@@ -212,7 +266,9 @@
         "target_fill": 0.65,
         "min_size_mm": 1,
         "padding_mm": 0.05,
-        "body_names": []
+        "body_names": [
+          "RB9.01.062.025 Clamp (D6.1)"
+        ]
       }
     }
   },
@@ -226,5 +282,6 @@
     "top_layers": 6,
     "bottom_layers": 6,
     "print_axis": "z"
-  }
+  },
+  "output_layout": "standalone"
 }

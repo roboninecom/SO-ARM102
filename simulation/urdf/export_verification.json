@@ -1,276 +1,581 @@
 {
+  "source_revision": "1e17154023adc37eb6af1244c2d746b83eae749c",
   "links": 8,
   "joints": 7,
   "meshes": 8,
-  "total_triangles": 62064,
-  "total_export_mass_kg": 0.8885166973035256,
-  "printed_bodies": 29,
-  "base_bearing_mass_kg": 0.105,
-  "print_perimeters": 6,
-  "print_top_layers": 6,
-  "print_bottom_layers": 6,
-  "motor_bodies": 9,
-  "motors": 6,
-  "motor_mass_kg_each": 0.07,
-  "total_motor_mass_kg": 0.42,
-  "inertial_tensors_positive_and_physical": true,
+  "total_triangles": 101702,
   "CAD_unchanged": true,
-  "joint_zero_within_limits": true,
-  "world_mesh_alignment_checked": true,
-  "mesh_bounds": [
-    {
-      "link": "base_link",
-      "triangles": 8956,
-      "cad_mesh_bounds_max_error_mm": 3.8146973774244586e-07
-    },
-    {
-      "link": "link1_1",
-      "triangles": 10578,
-      "cad_mesh_bounds_max_error_mm": 0.029594421386613945
-    },
-    {
-      "link": "link2_1",
-      "triangles": 17612,
-      "cad_mesh_bounds_max_error_mm": 0.0002773284917025054
-    },
-    {
-      "link": "link3_1",
-      "triangles": 10592,
-      "cad_mesh_bounds_max_error_mm": 0.004730289746616989
-    },
-    {
-      "link": "link4_1",
-      "triangles": 5304,
-      "cad_mesh_bounds_max_error_mm": 1.0255029547767691e-05
-    },
-    {
-      "link": "link5_1",
-      "triangles": 6318,
-      "cad_mesh_bounds_max_error_mm": 8.36195260256467e-06
-    },
-    {
-      "link": "clamp1_1",
-      "triangles": 1352,
-      "cad_mesh_bounds_max_error_mm": 1.442831443210224e-05
-    },
-    {
-      "link": "clamp2_1",
-      "triangles": 1352,
-      "cad_mesh_bounds_max_error_mm": 1.3687082522917393e-05
-    }
-  ],
-  "collision_geometry": "adaptive_boxes",
-  "collision_meshes": 0,
   "output_layout": "standalone",
   "mesh_references_resolve": true,
+  "world_mesh_alignment_checked": true,
+  "mesh_bounds": {
+    "base_link": {
+      "triangles": 13126,
+      "min_mm": [
+        -94.0,
+        -80.0,
+        0.0
+      ],
+      "max_mm": [
+        44.0,
+        80.0,
+        61.0
+      ],
+      "max_bounds_error_mm": 0.0
+    },
+    "link1_1": {
+      "triangles": 19876,
+      "min_mm": [
+        -51.0,
+        -45.0,
+        11.0
+      ],
+      "max_mm": [
+        48.97041,
+        45.0,
+        115.0
+      ],
+      "max_bounds_error_mm": 0.029594
+    },
+    "link2_1": {
+      "triangles": 18036,
+      "min_mm": [
+        17.0,
+        -20.0,
+        89.89207
+      ],
+      "max_mm": [
+        51.0,
+        20.0,
+        223.11002
+      ],
+      "max_bounds_error_mm": 1.6e-05
+    },
+    "link3_1": {
+      "triangles": 18816,
+      "min_mm": [
+        20.67697,
+        -37.02637,
+        199.73711
+      ],
+      "max_mm": [
+        180.19447,
+        37.0309,
+        266.94583
+      ],
+      "max_bounds_error_mm": 0.004731
+    },
+    "link4_1": {
+      "triangles": 12980,
+      "min_mm": [
+        157.13303,
+        -27.55,
+        227.64584
+      ],
+      "max_mm": [
+        234.08447,
+        35.06548,
+        261.24585
+      ],
+      "max_bounds_error_mm": 0.04855
+    },
+    "link5_1": {
+      "triangles": 15732,
+      "min_mm": [
+        224.88448,
+        -64.04792,
+        221.94376
+      ],
+      "max_mm": [
+        297.38446,
+        63.95208,
+        330.69904
+      ],
+      "max_bounds_error_mm": 1.6e-05
+    },
+    "clamp1_1": {
+      "triangles": 1568,
+      "min_mm": [
+        279.88446,
+        -0.04792,
+        222.94376
+      ],
+      "max_mm": [
+        359.88449,
+        15.95208,
+        268.94376
+      ],
+      "max_bounds_error_mm": 1.6e-05
+    },
+    "clamp2_1": {
+      "triangles": 1568,
+      "min_mm": [
+        279.88446,
+        -16.04792,
+        222.94376
+      ],
+      "max_mm": [
+        359.88449,
+        -0.04792,
+        268.94376
+      ],
+      "max_bounds_error_mm": 1.6e-05
+    }
+  },
+  "fusion_archive_round_trip": {
+    "method": "Reopen the F3D in a separate Fusion document, drive clamp1, export with the saved settings, merge reviewed settings and rerun the collision refit.",
+    "native_links": 8,
+    "native_joints": 7,
+    "native_motion_links": 1,
+    "clamp2_mm_by_clamp1_mm": {
+      "0": 0.0,
+      "18": -18.0,
+      "34": -34.0,
+      "41.5": -41.5
+    },
+    "same_mass_and_initial_box_count": true,
+    "max_per_vertex_difference_mm_after_triangle_matching": 3.05176e-05,
+    "surface_coverage_passed": true,
+    "matches_one_degree_grid_and_seed_77_sample": true
+  },
+  "visual_geometry": {
+    "method": "Match each binary link STL to the concatenated Fusion body tessellations. Compare each world-space bounding box to the union of the corresponding Fusion solid bounds.",
+    "body_tessellations_matched": 48,
+    "watertight_consistently_wound_bodies": 48,
+    "assembly_mesh_note": "Each link STL is a collection of solids. Shared edges and coincident faces can make the combined mesh non-manifold when welded.",
+    "max_bounds_difference_mm": 0.04855,
+    "distinct_print_STLs_compared_to_STEP": 17,
+    "max_relative_print_volume_difference": 0.000153243,
+    "max_relative_print_principal_inertia_difference": 0.000368307,
+    "print_mesh_note": "The SO102.02.090 wrist holder print STL contains a degenerate facet. The exported wrist was tessellated from the solid.",
+    "individual_part_replacements_symmetric_difference_mm3": {
+      "SO102.02.010 Base": 0.0747601935,
+      "SO102.02.040 Bottom top plate": 1.973548505
+    }
+  },
+  "total_export_mass_kg": 0.937892542126295,
+  "previous_mass_kg": 0.8885166973035256,
+  "mass_change_kg": 0.049375845,
+  "link_mass_comparison": {
+    "base_link": {
+      "before_kg": 0.17849923,
+      "after_kg": 0.198649903
+    },
+    "link1_1": {
+      "before_kg": 0.201603776,
+      "after_kg": 0.200036792
+    },
+    "link2_1": {
+      "before_kg": 0.180993298,
+      "after_kg": 0.159552577
+    },
+    "link3_1": {
+      "before_kg": 0.1210364,
+      "after_kg": 0.120120164
+    },
+    "link4_1": {
+      "before_kg": 0.085068451,
+      "after_kg": 0.08686226
+    },
+    "link5_1": {
+      "before_kg": 0.106616468,
+      "after_kg": 0.156876788
+    },
+    "clamp1_1": {
+      "before_kg": 0.007349537,
+      "after_kg": 0.007897029
+    },
+    "clamp2_1": {
+      "before_kg": 0.007349538,
+      "after_kg": 0.007897029
+    }
+  },
+  "printed_bodies": 18,
+  "motors": 6,
+  "motor_bodies": 27,
+  "motor_mass_kg_each": 0.07,
+  "total_motor_mass_kg": 0.42,
+  "base_bearing_mass_kg": 0.105,
+  "guide_rods_mass_kg": 0.05548838,
+  "inertial_tensors_positive_and_physical": true,
+  "physics_check": {
+    "method": "Open Cascade integration of the STEP solids. Apply the same print approximation, dimensions and mass assumptions independently, then combine using the parallel axis theorem. Check URDF centre of mass, eigenvalues and principal moment triangle inequalities.",
+    "unique_valid_solids": 48,
+    "max_link_mass_difference_kg": 8.073e-07,
+    "max_link_com_difference_mm": 0.000219462,
+    "max_relative_link_inertia_frobenius_error": 2.80899e-05,
+    "shoulder_gravity_moment": {
+      "method": "Absolute static moment under gravity at 9.80665 m/s², no payload, unlisted commands at zero. Effort is a simulation parameter. This is not a hardware rating.",
+      "urdf_effort_Nm": 4.903,
+      "rest": {
+        "shoulder_elbow_wrist_degrees": [
+          0,
+          0,
+          0
+        ],
+        "previous_Nm": 0.528603,
+        "updated_Nm": 0.649751
+      },
+      "extended": {
+        "shoulder_elbow_wrist_degrees": [
+          -90,
+          76,
+          -14
+        ],
+        "previous_Nm": 1.005839,
+        "updated_Nm": 1.174359
+      }
+    }
+  },
+  "joint_zero_within_limits": true,
   "manual_clamp_mimic_preserved": true,
   "mimic_travel_limits_compatible": true,
-  "collision_boxes": 844,
+  "joint_checks": {
+    "names_topology_limits_efforts_velocities_preserved": true,
+    "axes_match_baseline_within": 1e-06,
+    "pivot_check": "Perpendicular distance to STEP bearing and servo horn or idler centre lines, or the upper guide rod. The assembled mount centres have small offsets.",
+    "max_offset_per_axis_mm": {
+      "base_to_link1": 0.0,
+      "link1_to_link2": 0.002938,
+      "link2_to_link3": 0.002938,
+      "link3_to_link4": 0.002938,
+      "link4_to_link5": 0.0,
+      "clamp1": 0.0,
+      "clamp2": 0.0
+    },
+    "urdf_ranges_degrees_or_mm": {
+      "base_to_link1": [
+        -176.0,
+        176.0
+      ],
+      "link1_to_link2": [
+        -133.0,
+        91.0
+      ],
+      "link2_to_link3": [
+        -90.0,
+        153.0
+      ],
+      "link3_to_link4": [
+        -99.0,
+        97.0
+      ],
+      "link4_to_link5": [
+        -165.0,
+        163.0
+      ],
+      "clamp1": [
+        0.0,
+        41.5
+      ],
+      "clamp2": [
+        -41.5,
+        0.0
+      ]
+    },
+    "previous_cad_zero_reference_degrees": {
+      "base_to_link1": 0.0,
+      "link1_to_link2": 90.0,
+      "link2_to_link3": -76.0,
+      "link3_to_link4": 14.0,
+      "link4_to_link5": 0.0
+    },
+    "rotary_ranges_with_reference_degrees": {
+      "base_to_link1": [
+        -176.0,
+        176.0
+      ],
+      "link1_to_link2": [
+        -43.0,
+        181.0
+      ],
+      "link2_to_link3": [
+        -166.0,
+        77.0
+      ],
+      "link3_to_link4": [
+        -85.0,
+        111.0
+      ],
+      "link4_to_link5": [
+        -165.0,
+        163.0
+      ]
+    },
+    "rotary_ranges_match": "docs/specifications.md",
+    "reference_check": "The folded URDF pose reproduces STEP placements with both pads 0.5 mm inboard of the STEP end stops. Fusion occurrence transforms are compared to URDF forward kinematics including visual origins.",
+    "fusion_poses": {
+      "rest": {
+        "max_position_error_mm": 3e-10,
+        "max_rotation_error_rad": 0.0
+      },
+      "elbow_45": {
+        "max_position_error_mm": 3e-10,
+        "max_rotation_error_rad": 0.0
+      },
+      "folded": {
+        "max_position_error_mm": 1.14e-09,
+        "max_rotation_error_rad": 5e-12
+      },
+      "reset": {
+        "max_position_error_mm": 3e-10,
+        "max_rotation_error_rad": 0.0
+      },
+      "jaw_0.0": {
+        "max_position_error_mm": 3e-10,
+        "max_rotation_error_rad": 0.0
+      },
+      "jaw_18.0": {
+        "max_position_error_mm": 3e-10,
+        "max_rotation_error_rad": 0.0
+      },
+      "jaw_34.0": {
+        "max_position_error_mm": 3e-10,
+        "max_rotation_error_rad": 0.0
+      },
+      "jaw_41.5": {
+        "max_position_error_mm": 3e-10,
+        "max_rotation_error_rad": 0.0
+      }
+    }
+  },
+  "gripper": {
+    "variant": "D6.1",
+    "bore_radius_mm": 3.05,
+    "guide_spacing_mm": 32,
+    "step_jaw_volumes_mm3": [
+      11303.214723,
+      11303.214723
+    ],
+    "radial_clearance_to_each_guide_mm": 0.05,
+    "gap_method": "Signed separation along the common jaw axis using all visual vertices or all oriented box extents. Negative values indicate projected overlap. STEP distances use exact solids.",
+    "samples": [
+      {
+        "clamp1_mm": 0.0,
+        "previous": {
+          "visual_gap_mm": -0.20001,
+          "box_gap_mm": -0.3
+        },
+        "updated": {
+          "visual_gap_mm": 0.0,
+          "box_gap_mm": -0.1
+        },
+        "step_gap_mm": 0.0,
+        "frame_clearance_mm": 0.5
+      },
+      {
+        "clamp1_mm": 18.0,
+        "previous": {
+          "visual_gap_mm": 35.79999,
+          "box_gap_mm": 35.7
+        },
+        "updated": {
+          "visual_gap_mm": 36.0,
+          "box_gap_mm": 35.9
+        },
+        "step_gap_mm": 36.0,
+        "frame_clearance_mm": 0.5
+      },
+      {
+        "clamp1_mm": 34.0,
+        "previous": {
+          "visual_gap_mm": 67.79999,
+          "box_gap_mm": 67.7
+        },
+        "updated": {
+          "visual_gap_mm": 68.0,
+          "box_gap_mm": 67.9
+        },
+        "step_gap_mm": 68.0,
+        "frame_clearance_mm": 0.5
+      },
+      {
+        "clamp1_mm": 41.5,
+        "previous": {
+          "visual_gap_mm": 82.79999,
+          "box_gap_mm": 82.7
+        },
+        "updated": {
+          "visual_gap_mm": 83.0,
+          "box_gap_mm": 82.9
+        },
+        "step_gap_mm": 83.0,
+        "frame_clearance_mm": 0.5
+      }
+    ],
+    "closed_step_intersection_volume_mm3": 0.0,
+    "contact_note": "The two 0.05 mm pads overlap by 0.10 mm in the collision model at closure. The existing MoveIt SRDF excludes that pair. The visual and STEP jaws meet at zero.",
+    "clearance_check": "Both STEP jaws were checked against both guides, the frame, servo front and horn at each sample and at 42 mm per jaw. No positive overlap volume was found. At 42 mm the jaws touch the frame.",
+    "maximum_commanded_span_mm": 83,
+    "step_stop_span_mm": 84,
+    "nominal_specification_mm": 85
+  },
+  "collision_geometry": "adaptive_boxes",
+  "collision_meshes": 0,
+  "previous_boxes": 844,
+  "fusion_boxes": 613,
+  "collision_boxes": 840,
   "collision_box_links": {
-    "base_link": 104,
-    "link1_1": 138,
-    "link2_1": 258,
-    "link3_1": 116,
-    "link4_1": 65,
-    "link5_1": 99,
+    "base_link": 118,
+    "link1_1": 258,
+    "link2_1": 63,
+    "link3_1": 127,
+    "link4_1": 100,
+    "link5_1": 110,
     "clamp1_1": 32,
     "clamp2_1": 32
   },
-  "collision_coverage_checks": [
-    {
-      "link": "base_link",
-      "body": "Body1",
-      "sample_count": 23236,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "base_link",
-      "body": "Body2",
-      "sample_count": 6832,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "base_link",
-      "body": "Body3",
-      "sample_count": 3916,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "base_link",
-      "body": "Body4",
-      "sample_count": 11498,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link2_1",
-      "body": "Body1",
-      "sample_count": 27737,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link2_1",
-      "body": "Body2",
-      "sample_count": 4658,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link2_1",
-      "body": "Body3",
-      "sample_count": 4578,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link2_1",
-      "body": "Body4",
-      "sample_count": 2738,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link2_1",
-      "body": "Body5",
-      "sample_count": 4088,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link2_1",
-      "body": "Body6",
-      "sample_count": 27737,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link2_1",
-      "body": "Body7",
-      "sample_count": 608,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link2_1",
-      "body": "Body8",
-      "sample_count": 608,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link2_1",
-      "body": "Body9",
-      "sample_count": 2824,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link2_1",
-      "body": "Body10",
-      "sample_count": 4658,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link2_1",
-      "body": "Body11",
-      "sample_count": 4578,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link2_1",
-      "body": "Body12",
-      "sample_count": 3422,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link4_1",
-      "body": "Body1",
-      "sample_count": 4544,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link4_1",
-      "body": "Body2",
-      "sample_count": 17795,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link4_1",
-      "body": "Body3",
-      "sample_count": 4498,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link5_1",
-      "body": "Body1",
-      "sample_count": 306,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link5_1",
-      "body": "Body2",
-      "sample_count": 306,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link5_1",
-      "body": "Body3",
-      "sample_count": 5090,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link5_1",
-      "body": "Body4",
-      "sample_count": 4160,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link5_1",
-      "body": "Body5",
-      "sample_count": 9974,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "link5_1",
-      "body": "Body6",
-      "sample_count": 12576,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "clamp1_1",
-      "body": "Body1",
-      "sample_count": 7134,
-      "uncovered_samples": 0
-    },
-    {
-      "link": "clamp2_1",
-      "body": "Body1",
-      "sample_count": 7134,
-      "uncovered_samples": 0
-    }
-  ],
-  "source_body_partitions_checked": true,
   "adaptive_box_padding_mm": 0.05,
-  "serialized_boxes_match_fusion": false,
-  "export_descriptions_synchronized": true,
-  "independently_oriented_fragments": true,
-  "refitted_links": {
-    "method": "Clip each STL triangle against the union of collision boxes. See collision_refit in export_metadata.json.",
-    "link1_1": {
-      "triangles": 10578,
-      "incompletely_covered": 0
-    },
-    "link3_1": {
-      "triangles": 10592,
-      "incompletely_covered": 0
-    }
+  "refitted_links": [
+    "base_link",
+    "link1_1",
+    "link2_1",
+    "link3_1",
+    "link4_1",
+    "link5_1"
+  ],
+  "collision_coverage_checks": {
+    "method": "Clip each STL triangle against the union of its link boxes and check for uncovered surface. Tolerance is per box face.",
+    "distance_tolerance_mm": 0.0001,
+    "area_threshold_mm2": 1e-16,
+    "triangles_checked": 101702,
+    "partially_uncovered_before": 28,
+    "partially_uncovered_after": 0
   },
   "shoulder_forearm_collision_check": {
-    "method": "FCL 0.7.0, link1_1 against link3_1 only. Compare fitted boxes with STL triangle contacts.",
-    "grid_degrees": "Shoulder -133 to 91, elbow -90 to 153, inclusive at 1 degree intervals.",
+    "method": "FCL 0.7.0, link1_1 against link3_1. Compare oriented boxes with STL triangle contacts. Before and after use the new meshes and differ only in the box fit.",
+    "grid_degrees": "Shoulder -133 to 91 and elbow -90 to 153 inclusive at 1 degree intervals, plus the extra pose.",
     "extra_pose_degrees": [
       90.52734375,
       -89.6484375
     ],
+    "previous_release_on_previous_meshes": {
+      "poses": 54901,
+      "mesh_contacts": 2432,
+      "box_contacts": 2553,
+      "missed_mesh_contacts": 0,
+      "extra_box_contacts": 121
+    },
     "poses": 54901,
-    "mesh_contacts": 2432,
-    "missed_mesh_contacts": 0,
-    "extra_box_contacts_before": 486,
-    "extra_box_contacts_after": 121,
+    "mesh_contacts": 2485,
+    "extra_box_contacts_before": 441,
+    "extra_box_contacts_after": 14,
+    "missed_mesh_contacts_before": 0,
+    "missed_mesh_contacts_after": 0,
+    "max_mesh_clearance_at_extra_box_contacts_mm": 0.255,
     "folded_region_degrees": "Shoulder 75 to 91, elbow -90 to -80, including the extra pose.",
-    "folded_region_poses": 188,
-    "folded_region_contacts_before": 34,
-    "folded_region_contacts_after": 0
+    "folded_region": {
+      "poses": 188,
+      "mesh_contacts": 0,
+      "extra_box_contacts_before": 20,
+      "extra_box_contacts_after": 0,
+      "missed_mesh_contacts_before": 0,
+      "missed_mesh_contacts_after": 0
+    },
+    "quarter_degree_grid": {
+      "poses": 872782,
+      "mesh_contacts": 38910,
+      "extra_box_contacts_before": 5971,
+      "extra_box_contacts_after": 209,
+      "missed_mesh_contacts_before": 0,
+      "missed_mesh_contacts_after": 0
+    },
+    "quarter_degree_folded_region": {
+      "poses": 2666,
+      "mesh_contacts": 0,
+      "extra_box_contacts_before": 170,
+      "extra_box_contacts_after": 0,
+      "missed_mesh_contacts_before": 0,
+      "missed_mesh_contacts_after": 0
+    }
+  },
+  "whole_arm_collision_check": {
+    "method": "FCL 0.7.0 OBB overlap versus triangle BVH contacts for all 20 enabled link pairs in the MoveIt SRDF. Use joint limits, uniform independent samples and clamp2 = -clamp1. A whole-arm false alarm requires no mesh contacts on any enabled pair.",
+    "generator": "C++ mt19937_64, six draws in URDF order per pose, use the high 53 bits of each draw divided by 2^53.",
+    "srdf": "simulation/ros2/so_arm_102_moveit_config/config/so_arm_102.srdf",
+    "srdf_sha256": "412bc692aa0b71a4ba8f139ca2328aad3c63733c95760750475017a394992eff",
+    "random_samples": [
+      {
+        "seed": 77,
+        "whole_arm": {
+          "poses": 100000,
+          "mesh_contacts": 13873,
+          "extra_box_contacts_before": 866,
+          "extra_box_contacts_after": 233,
+          "missed_mesh_contacts_before": 0,
+          "missed_mesh_contacts_after": 0
+        },
+        "by_link_pair": {
+          "comparisons": 2000000,
+          "mesh_contacts": 49838,
+          "extra_box_contacts_before": 4755,
+          "extra_box_contacts_after": 2170,
+          "missed_mesh_contacts_before": 0,
+          "missed_mesh_contacts_after": 0
+        }
+      },
+      {
+        "seed": 20261228,
+        "whole_arm": {
+          "poses": 200000,
+          "mesh_contacts": 27995,
+          "extra_box_contacts_before": 1782,
+          "extra_box_contacts_after": 443,
+          "missed_mesh_contacts_before": 0,
+          "missed_mesh_contacts_after": 0
+        },
+        "by_link_pair": {
+          "comparisons": 4000000,
+          "mesh_contacts": 100509,
+          "extra_box_contacts_before": 9790,
+          "extra_box_contacts_after": 4581,
+          "missed_mesh_contacts_before": 0,
+          "missed_mesh_contacts_after": 0
+        }
+      }
+    ],
+    "named_poses_without_contacts": [
+      "rest",
+      "ready with clamp1 at 34 mm",
+      "elbow +45 degrees",
+      "elbow +45 degrees with clamp1 at 18 mm",
+      "clamp1 at 18 mm",
+      "clamp1 at 34 mm",
+      "open",
+      "folded, open",
+      "extra shoulder and elbow pose, open"
+    ],
+    "scope": "Self-collision sampling only. No change to disabled pairs. No table, external obstacles or payload. Conservative box contacts remain."
+  },
+  "expanded_xacro_matches_urdf": true,
+  "export_descriptions_synchronized": true,
+  "check_urdf": {
+    "urdfdom": "6.0.2",
+    "xacro": "2.1.1",
+    "standalone": "passed",
+    "expanded_xacro": "passed",
+    "installed_ros_package_xacro": "passed",
+    "comparison": "Canonical XML with comments and formatting omitted and the ROS package mesh prefix normalized. All installed meshes match the standalone files."
+  },
+  "rviz_motion_check": {
+    "ros": "ROS 2 Jazzy",
+    "rviz": "14.1.24",
+    "robot_state_publisher": "3.3.4",
+    "package": "so_arm_102_description",
+    "method": "Run the installed package description with robot_state_publisher and RViz VisualizerApp. Publish six independent joint positions. Verify all seven TF transforms against the URDF and inspect the RobotModel at each pose.",
+    "visual_checks": [
+      "rest",
+      "elbow +45 degrees",
+      "closed",
+      "18 mm per jaw",
+      "34 mm per jaw",
+      "open",
+      "ready with jaws at 34 mm",
+      "folded, open"
+    ],
+    "screenshots_checked": 10,
+    "collision_only_rest_checked": true,
+    "rviz_robot_model_status": "URDF parsed OK and all eight link transforms OK. No visible mesh misalignment in the inspected views.",
+    "warning": "KDL ignores inertia on the fixed root link base_link. It is retained for other consumers and the existing link tree is unchanged."
   }
 }

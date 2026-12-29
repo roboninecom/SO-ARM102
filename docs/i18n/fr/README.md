@@ -168,12 +168,14 @@ L'achat de l'exemple des paquets complets et des bobines de filament à partir d
 
 L'exportation autonome actuelle est dans [`simulation/urdf/`](../../../simulation/urdf): [URDF](../../../simulation/urdf/so_arm_102.urdf) · [Xacro](../../../simulation/urdf/so_arm_102.xacro). Gardez `meshes/` à côté des fichiers de description; les chemins de maillage sont relatifs à ce dossier.
 
-- **Visuals:**STL**Collisions:** boîtes ajustées, indépendamment tournées sur les huit maillons.
-- ** Estimation de la masse:**PLA, remplissage à 30%, périmètres à 6, couches supérieures/inférieures à 6, hauteur des couches à 0.2 mm et largeur d'extrusion à**0.40 mm**. Ce sont des hypothèses de simulation. Utilisez [le guide d'impression](docs/printing.md) pour les paramètres de fabrication.
-- **Mases matérielles:**six moteurs à 70 g chacun; roulement de base à 105 g. Masse totale estimée du modèle:**0.889 kg**.
-- **Gripper:** `clamp2` imite `clamp1` avec multiplicateur `-1`.
+- Le modèle du bras suiveur utilise des **mors D6.1**. La course de chaque mors est de 41.5 mm, pour une ouverture maximale de **83 mm**. `clamp2` suit `clamp1` avec un multiplicateur de `-1`.
+- Les huit maillons utilisent des maillages STL pour l’affichage et des boîtes ajustées pour la détection des collisions. Le modèle comprend le boîtier du contrôleur, le support de caméra et un clip de câble.
+- La **masse estimée de 0.938 kg** comprend six servomoteurs de 70 g chacun, un roulement de base de 105 g et des tiges de guidage en acier plein. Le calcul suppose du PLA, un remplissage de 30 %, 6 périmètres, 6 couches en haut et autant en bas, une hauteur de couche de 0.2 mm et une largeur d’extrusion de 0.4 mm. Les réglages de fabrication figurent dans le [guide d’impression](docs/printing.md).
 
-[Paramètres d'exportation](../../../simulation/urdf/export_settings.json) et [propriétés de masse](../../../simulation/urdf/mass_properties.json) enregistrent les hypothèses. Les vérifications de géométrie et d'inertie sont enregistrées dans [export_verification.json](../../../simulation/urdf/export_verification.json).
+[Paramètres d’exportation](../../../simulation/urdf/export_settings.json) ·
+[Propriétés de masse](../../../simulation/urdf/mass_properties.json) ·
+[Révision CAO et accessoires](../../../simulation/urdf/export_metadata.json) ·
+[Résultats des vérifications](../../../simulation/urdf/export_verification.json)
 
 ---
 

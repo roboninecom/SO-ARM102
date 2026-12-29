@@ -7,3 +7,6 @@ Thumbs.db
 # Slicer output
 *.gcode
 *.bgcode
+
+# Local CAD export and verification tools
+/tools/
