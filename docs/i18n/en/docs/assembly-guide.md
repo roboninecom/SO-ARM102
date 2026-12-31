@@ -13,9 +13,10 @@
 # Assembly guide
 
 This guide follows the printed booklet
-[SO-ARM102_assembly_A5_v0.11.pdf](../../../SO-ARM102_assembly_A5_v0.11.pdf) page by page.
+[SO-ARM102_assembly_A5_v0.12.pdf](../../../SO-ARM102_assembly_A5_v0.12.pdf) page by page.
 Print the booklet on A5 landscape if you prefer paper.
 The follower arm has its own booklet, [SO-ARM102_Follower_assembly_A5_v0.1.pdf](../../../SO-ARM102_Follower_assembly_A5_v0.1.pdf).
+Assembly clarifications and known quality issues: [SO-ARM102_Known_issues_v0.1.pdf](../../../SO-ARM102_Known_issues_v0.1.pdf).
 
 Before you start:
 
@@ -70,31 +71,30 @@ Set each servo ID before it goes into the arm. Tools for setting IDs and calibra
 
 Leader servos are STS3215-C066. On the follower, ID 1 and ID 4 are STS3235, ID 2 and ID 3 are STS3250, and ID 5 and ID 6 are STS3215-C049.
 
-Mount one horn with an M3 × 6 servo-kit screw on servo ID 1.
-Servos ID 2, 3 and 4 get a horn on both sides. Horn screws come with the servos. Screws marked “servo kit” on a step are from the servo pack, not the loose fastener bag.
+Mount one servo horn disk with an M3 × 6 servo-kit screw on servos ID 1, ID 2, ID 3 and ID 4. Horn screws come with the servos. Screws marked “servo kit” on a step are from the servo pack, not the loose fastener bag.
 
-On the leader, put one O-ring between the servo and the horn on ID 1, ID 2, ID 3 and ID 4 now. ID 5 and ID 6 get their O-rings at leader steps 9 and 15. Getting this order wrong can jam the ring between the servo shell and the horn.
+On the leader, put one O-ring between the servo and the horn disk on ID 1, ID 2, ID 3 and ID 4 now. ID 5 and ID 6 get their horn disks at later steps; on the leader those two servos also get an O-ring then. Getting this order wrong can jam the ring between the servo shell and the horn.
 
 <a id="1-13-arm-body-follower-and-leader"></a>
 ## 1–13. Arm body, follower and leader
 
-Build the follower first, then repeat these steps for the leader. Printed part names match [printing.md](printing.md). On the leader, step 9 uses STS3215-C066 and one O-ring.
+Build the follower first, then repeat these steps for the leader. Printed part names match [printing.md](printing.md). On the leader, steps 3, 6, 7 and 8 use 2×6 servo-kit screws instead of M2×6, and step 9 uses STS3215-C066 and one O-ring. Use the black short and long servo cables from the separate package, not the multicoloured cables that come with the servos.
 
 | Step | Parts | Fasteners |
 |:-:|---|---|
 | 1 | SO102.02.060 Bottom servo holder, SO102.02.040 Bottom top plate | 3 × M3×16, 3 × M3 nut |
 | 2 | — | 3 × M3×16, 3 × M3 nut |
-| 3 | Servo ID 1 | 4 × M2×6 |
+| 3 | Servo ID 1 | Follower: 4 × M2×6. Leader: 4 × 2×6 servo kit |
 | 4 | SO102.02.020 Base ring, bearing 6812, SO102.02.050 Bottom ring, SO102.02.010 Base | 6 × M3 nut, 6 × M3×16 |
 | 5 | SO102.02.030 Base washer | 4 × M3×10, 6 × M3×16, 6 × M3 nut |
-| 6 | Servos ID 2 and ID 3, SO102.02.070 Bottom arm left, SO102.02.070-01 Bottom arm right, 2 × Short Wire, 1 × Long Wire | 16 × M2×6 |
-| 7 | Servo ID 4, SO102.02.080-01 Upper arm right, 1 × Short Wire | 4 × M2×6 |
-| 8 | SO102.02.080 Upper arm left | 4 × M2×6, 8 × M3×10 |
-| 9 | Servo ID 5, SO102.02.090 Wrist holder, servo horn. Leader also takes one O-ring | 1 × M3×6 servo kit, 4 × 2×6 servo kit |
-| 10 | 1 × Short Wire | 8 × M3×10 |
-| 11 | — | 8 × M3×10 |
+| 6 | Servos ID 2 and ID 3, SO102.02.070 Bottom arm left, SO102.02.070-01 Bottom arm right, 2 × Short servo cable, 1 × Long servo cable | Follower: 16 × M2×6. Leader: 16 × 2×6 servo kit |
+| 7 | Servo ID 4, SO102.02.080-01 Upper arm right, 1 × Short servo cable | Follower: 4 × M2×6. Leader: 4 × 2×6 servo kit |
+| 8 | SO102.02.080 Upper arm left, servo disk | Follower: 4 × M2×6, 8 × M3×10. Leader: 4 × 2×6 servo kit, 8 × M3×10 |
+| 9 | Servo ID 5, SO102.02.090 Wrist holder, servo horn disk. Leader also takes one O-ring | 1 × M3×6 servo kit, 4 × 2×6 servo kit |
+| 10 | 1 × Short servo cable, servo disk | 8 × M3×10 |
+| 11 | Servo disk | 8 × M3×10 |
 | 12 | SO102.02.101 Board holder, Bus Servo Adapter | 4 × M2 nut, 4 × M2×8 |
-| 13 | SO102.02.101-01 Board cap, 1 × Long Wire | — |
+| 13 | SO102.02.101-01 Board cap, 1 × Long servo cable | — |
 
 | | | |
 |:-:|:-:|:-:|
@@ -104,7 +104,7 @@ Build the follower first, then repeat these steps for the leader. Printed part n
 | ![Step 10](../../../../assets/images/assembly/steps/shared-10.jpg) | ![Step 11](../../../../assets/images/assembly/steps/shared-11.jpg) | ![Step 12](../../../../assets/images/assembly/steps/shared-12.jpg) |
 | ![Step 13](../../../../assets/images/assembly/steps/shared-13.jpg) | | |
 
-Check that each servo cable reaches the next joint with some slack before you close the joint.
+Use the black short and long servo cables from the separate package. Use the black short and long servo cables from the separate package. Check that each servo cable reaches the next joint with some slack before you close the joint.
 
 <a id="14-camera-holder-follower-only"></a>
 ## 14. Camera holder, follower only
@@ -122,7 +122,7 @@ Check that each servo cable reaches the next joint with some slack before you cl
 
 | Step | Parts | Fasteners |
 |:-:|---|---|
-| 1 | RB9.01.062.040 Gear for gripper on the servo horn, servo ID 6 | 4 × M3×4 set screw, 1 × M3×6 servo kit |
+| 1 | RB9.01.062.040 Gear for gripper on the servo horn disk, servo ID 6 | 4 × M3×4 set screw, 1 × M3×6 servo kit |
 | 2 | 2 × RB9.01.062.025 Clamp (D6.1), 2 × RB9.01.062.030 Gear rack, 2 × RB9.01.062.100 Nail | — |
 | 3 | 2 × rod Ø6 × 125 mm | — |
 | 4 | RB9.01.062.012 Main frame (D6.1), 2 × bearing MF106, 2 × RB9.01.062.050 Washer | 2 × M3×10 |
@@ -156,8 +156,8 @@ Slide both clamps along the rods by hand before closing up. They should move fre
 
 | Step | Parts | Fasteners |
 |:-:|---|---|
-| 14 | SO102 Handle, SO102 Wrist roll, SO102.02.130 Cable snap, SO102 Washer | 4 × M3×6 servo kit, 1 × 2×6 servo kit, 1 × M3×10 |
-| 15 | SO102 Trigger, servo ID 6, one O-ring | 5 × M3×6 servo kit, 4 × 2×6 servo kit |
+| 14 | SO102 Handle, SO102 Wrist roll, SO102.02.130 Cable snap, SO102 Washer, plastic part | 4 × M3×6 servo kit, 1 × 2×6 servo kit, 1 × M3×10 |
+| 15 | SO102 Trigger, servo ID 6, one O-ring, servo horn disk | 5 × M3×6 servo kit, 4 × 2×6 servo kit |
 
 | | |
 |:-:|:-:|

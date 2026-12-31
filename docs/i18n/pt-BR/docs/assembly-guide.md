@@ -12,8 +12,9 @@
 <a id="assembly-guide"></a>
 # Guia de montagem
 
-Este guia segue o livreto impresso [SO-ARM102_assembly_A5_v0.11.pdf](../../../SO-ARM102_assembly_A5_v0.11.pdf) página por página.Imprima o livreto em A5 horizontal se preferir papel.
+Este guia segue o livreto impresso [SO-ARM102_assembly_A5_v0.12.pdf](../../../SO-ARM102_assembly_A5_v0.12.pdf) página por página.Imprima o livreto em A5 horizontal se preferir papel.
 O braço seguidor tem um livreto próprio, [SO-ARM102_Follower_assembly_A5_v0.1.pdf](../../../SO-ARM102_Follower_assembly_A5_v0.1.pdf).
+Esclarecimentos de montagem e problemas de qualidade conhecidos: [SO-ARM102_Known_issues_v0.1.pdf](../../../SO-ARM102_Known_issues_v0.1.pdf).
 
 Antes de começar:
 
@@ -65,31 +66,31 @@ Configure o ID de cada servomotor antes que ele entre no braço do robô. Ferram
 
 Os servos do líder são STS3215-C066. No seguidor, ID 1 e ID 4 são STS3235, ID 2 e ID 3 são STS3250, e ID 5 e ID 6 são STS3215-C049.
 
-Monte um braço de servo com um parafuso M3 × 6 do kit do servo no servo ID 1. Os servos ID 2, 3 e 4 recebem um braço em cada lado. Os parafusos dos braços acompanham os servos. Os parafusos marcados como “servo kit” em uma etapa vêm da embalagem do servo, não do saco separado de fixadores.
+Monte um disco de buzina com um parafuso M3 × 6 do kit do servo nos servos ID 1, ID 2, ID 3 e ID 4. Os parafusos das buzinas acompanham os servos. Os parafusos marcados como “servo kit” em uma etapa vêm da embalagem do servo, não do saco separado de fixadores.
 
-No líder, coloque agora um anel entre o servo e a buzina nos ID 1, ID 2, ID 3 e ID 4. ID 5 e ID 6 recebem os anéis nas etapas 9 e 15 do líder. A ordem errada pode prender o anel entre a carcaça do servo e a buzina.
+No líder, coloque agora um anel entre o servo e o disco de buzina nos ID 1, ID 2, ID 3 e ID 4. ID 5 e ID 6 recebem os discos de buzina em etapas posteriores; no líder esses dois servos também recebem então um anel. A ordem errada pode prender o anel entre a carcaça do servo e a buzina.
 
 <a id="111-arm-body-follower-and-leader"></a>
 <a id="113-arm-body-follower-and-leader"></a>
 ## 1–13. Corpo do braço: seguidor e líder
 
-Monte primeiro o seguidor e depois repita estas etapas para o líder. Os nomes das peças impressas correspondem a [printing.md](printing.md). No líder, a etapa 9 usa STS3215-C066 e um anel.
+Monte primeiro o seguidor e depois repita estas etapas para o líder. Os nomes das peças impressas correspondem a [printing.md](printing.md). No líder, as etapas 3, 6, 7 e 8 usam parafusos 2×6 do kit do servo em vez de M2×6, e a etapa 9 usa STS3215-C066 e um anel. Use os cabos pretos curtos e longos do pacote separado, não os cabos multicoloridos que acompanham os servos.
 
 | Etapa | Peças | Fixadores |
 |:-:|---|---|
 | 1 | SO102.02.060 Suporte inferior do servomotor, SO102.02.040 Placa superior inferior | Porca 3 × M3×16, 3 × M3 |
 | 2 | — | Porca 3 × M3×16, 3 × M3 |
-| 3 | ID do Serviço 1 | 4 × M2×6 |
+| 3 | ID do Serviço 1 | Seguidor: 4 × M2×6. Líder: 4 × 2×6 do kit do servo |
 | 4 | SO102.02.020 anel de base, rolamento 6812, SO102.02.050 anel inferior, SO102.02.010 Base | Porca 6 × M3×16, 6 × M3 |
 | 5 | SO102.02.030 Arruela de base | 4 × M3×10, 6 × M3×16, 6 × porca M3 |
-| 6 | Servos ID 2 e ID 3, SO102.02.070 Braço inferior esquerdo, SO102.02.070-01 Braço inferior direito, 2 cabos curtos, 1 cabo longo | 16 × M2×6 |
-| 7 | Servo ID 4, SO102.02.080-01 braço superior direito do robô, 1 cabo curto | 4 × M2×6 |
-| 8 | SO102.02.080 Braço superior esquerdo | 4 × M2×6, 8 × M3×10 |
-| 9 | Servo ID 5, SO102.02.090 Suporte do punho, buzina. O líder também leva um anel | 1 × M3×6 (do kit do servo), 4 × 2×6 (do kit do servo) |
-| 10 | 1 cabo curto | 8 × M3×10 |
-| 11 | — | 8 × M3×10 |
+| 6 | Servos ID 2 e ID 3, SO102.02.070 Braço inferior esquerdo, SO102.02.070-01 Braço inferior direito, 2 cabos curtos de servo, 1 cabo longo de servo | Seguidor: 16 × M2×6. Líder: 16 × 2×6 do kit do servo |
+| 7 | Servo ID 4, SO102.02.080-01 braço superior direito do robô, 1 cabo curto de servo | Seguidor: 4 × M2×6. Líder: 4 × 2×6 do kit do servo |
+| 8 | SO102.02.080 Braço superior esquerdo, disco de servo | Seguidor: 4 × M2×6, 8 × M3×10. Líder: 4 × 2×6 do kit do servo, 8 × M3×10 |
+| 9 | Servo ID 5, SO102.02.090 Suporte do punho, disco de buzina. O líder também leva um anel | 1 × M3×6 (do kit do servo), 4 × 2×6 (do kit do servo) |
+| 10 | 1 cabo curto de servo, disco de servo | 8 × M3×10 |
+| 11 | Disco de servo | 8 × M3×10 |
 | 12 | SO102.02.101 Suporte da placa, Bus Servo Adapter | 4 × porca M2, 4 × M2×8 |
-| 13 | SO102.02.101-01 Tampa da placa, 1 × cabo longo | — |
+| 13 | SO102.02.101-01 Tampa da placa, 1 × cabo longo de servo | — |
 
 | | | |
 |:-:|:-:|:-:|
@@ -99,7 +100,7 @@ Monte primeiro o seguidor e depois repita estas etapas para o líder. Os nomes d
 | ![Passo 10](../../../../assets/images/assembly/steps/shared-10.jpg) | ![Passo 11](../../../../assets/images/assembly/steps/shared-11.jpg) | ![Passo 12](../../../../assets/images/assembly/steps/shared-12.jpg) |
 | ![Passo 13](../../../../assets/images/assembly/steps/shared-13.jpg) | | |
 
-Verifique se cada cabo do servomotor atinge a próxima junta com alguma folga antes de fechar a junta.
+Use os cabos pretos curtos e longos do pacote separado. Verifique se cada cabo do servomotor atinge a próxima junta com alguma folga antes de fechar a junta.
 
 <a id="14-camera-holder-follower-only"></a>
 ## 14. Suporte da câmera, somente braço seguidor
@@ -117,7 +118,7 @@ Verifique se cada cabo do servomotor atinge a próxima junta com alguma folga an
 
 | Etapa | Peças | Fixadores |
 |:-:|---|---|
-| 1 | RB9.01.062.040 Engrenagem para garra no chifre do servomotor, ID do servomotor 6 | 4 × M3×4 parafuso de fixação, 1 × M3×6 (do kit do servo) |
+| 1 | RB9.01.062.040 Engrenagem para garra no disco de buzina, ID do servomotor 6 | 4 × M3×4 parafuso de fixação, 1 × M3×6 (do kit do servo) |
 | 2 | 2 × RB9.01.062.025 (D6.1) braçadeira, 2 × RB9.01.062.030 cremalheira de engrenagem, 2 × RB9.01.062.100 prego | — |
 | 3 | 2 × haste Ø6 × 125 mm | — |
 | 4 | RB9.01.062.012 Quadro principal (D6.1), 2 × rolamento MF106, 2 × RB9.01.062.050 Arruela | 2 × M3×10 |
@@ -150,8 +151,8 @@ Aperte os parafusos de fixação do lado do braço do servo em direção à engr
 
 | Etapa | Peças | Fixadores |
 |:-:|---|---|
-| 14 | SO102 Punho, SO102 Rotação do pulso, SO102.02.130 Clipe de cabo, SO102 Arruela | 4 × M3×6 (do kit do servo), 1 × 2×6 (do kit do servo), 1 × M3×10 |
-| 15 | Gatilho SO102, servo ID 6, um anel | 5 × M3×6 (do kit do servo), 4 × 2×6 (do kit do servo) |
+| 14 | SO102 Punho, SO102 Rotação do pulso, SO102.02.130 Clipe de cabo, SO102 Arruela, peça plástica | 4 × M3×6 (do kit do servo), 1 × 2×6 (do kit do servo), 1 × M3×10 |
+| 15 | Gatilho SO102, servo ID 6, um anel, disco de buzina | 5 × M3×6 (do kit do servo), 4 × 2×6 (do kit do servo) |
 
 | | |
 |:-:|:-:|

@@ -127,8 +127,9 @@ Obtenha os componentes do [resumo da lista de materiais](#bill-of-materials) e [
 <a id="3-assemble"></a>
 ### 3. Assemble
 
-- Livro imprimível, 48 páginas A5: [docs/SO-ARM102_assembly_A5_v0.11.pdf](../../SO-ARM102_assembly_A5_v0.11.pdf)
+- Livro imprimível, 48 páginas A5: [docs/SO-ARM102_assembly_A5_v0.12.pdf](../../SO-ARM102_assembly_A5_v0.12.pdf)
 - Livreto de montagem do braço seguidor, 31 páginas A5: [docs/SO-ARM102_Follower_assembly_A5_v0.1.pdf](../../SO-ARM102_Follower_assembly_A5_v0.1.pdf)
+- Esclarecimentos de montagem e problemas de qualidade conhecidos, 5 páginas: [docs/SO-ARM102_Known_issues_v0.1.pdf](../../SO-ARM102_Known_issues_v0.1.pdf)
 - Lista de passos com peças e fixadores: [docs/assembly-guide.md](docs/assembly-guide.md)
 
 Ferramentas: chaves hexagonais 1.5 mm (M2 parafusos) e 2 mm (M3 parafusos) e uma chave Phillips PH1 para os parafusos das buzinas.
@@ -190,8 +191,9 @@ A exportação autônoma atual está em [`simulation/urdf/`](../../../simulation
 │   ├── bom.md               # Lista de materiais
 │   ├── assembly-guide.md    # Lista de passos com peças e fixadores
 │   ├── specifications.md    # Geometria, servomotores, resultados medidos vs SO-ARM 101
-│   ├── SO-ARM102_assembly_A5_v0.11.pdf
-│   └── SO-ARM102_Follower_assembly_A5_v0.1.pdf
+│   ├── SO-ARM102_assembly_A5_v0.12.pdf
+│   ├── SO-ARM102_Follower_assembly_A5_v0.1.pdf
+│   └── SO-ARM102_Known_issues_v0.1.pdf
 ├── assets/
 │   ├── images/              # Fotos, renderizações, páginas de livreto, fotos de teste
 │   └── video/               # Visualização de vídeo e GIF
@@ -206,10 +208,10 @@ A exportação autônoma atual está em [`simulation/urdf/`](../../../simulation
 
 Notas de montagem de testes independentes; confira durante a montagem.
 
-1. **Use o livreto v0.11.** Os anteriores mostram o controlador HAT e peças antigas da garra. A v0.11 instala um Bus Servo Adapter nos dois braços.
+1. **Use o livreto v0.12.** Os anteriores mostram o controlador HAT e peças antigas da garra. A v0.12 instala um Bus Servo Adapter nos dois braços. Os esclarecimentos de montagem estão em [docs/SO-ARM102_Known_issues_v0.1.pdf](../../SO-ARM102_Known_issues_v0.1.pdf).
 2. **M2 parafusos são difíceis de alcançar em vários lugares.** Espere lutar contra alguns deles.
 3. **As braçadeiras da pinça funcionam firmemente em hastes de carbono.** Imprima a [placa de teste das hastes](../../../models/stl/test/Gripper%20rods%20test%20plate%20D6.0-D6.2.STL) e escolha o conjunto de garras D6.0, D6.1 ou D6.2. Os diâmetros das hastes variam entre fornecedores, portanto verifique o ajuste antes da montagem.
-4. **Verifique os comprimentos dos cabos do servomotor** antes de fechar cada junta, especialmente da base para o ombro.
+4. **Use os cabos pretos de servo** do pacote separado, não os cabos multicoloridos que acompanham os servos. Verifique os comprimentos dos cabos antes de fechar cada junta, especialmente da base para o ombro.
 5. **A ordem de montagem é estranha em dois lugares** do livreto.Leia dois passos antes de fixar.
 6. **As articulações do braço líder podem parecer soltas.** O livreto coloca um anel de borracha de 8 × 2 mm entre cada servo do líder e sua buzina.
 

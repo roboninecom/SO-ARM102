@@ -61,6 +61,15 @@
 - **लीडर रोबोट आर्म, 5V.**लीडर रोबोट आर्म सर्वोमोटर सिर्फ पढ़ा जाता है, कभी लोड नहीं होता है. आप एक निष्क्रिय ST-3215-C066 का प्रयोग कर सकते हैं बिना मोटर और गियरबॉक्स के** केवल** लीडर रोबोट आर्म के लिए
 - सर्वो हॉर्न और M3 × 6 हॉर्न स्क्रू सर्वोमोटर के साथ आते हैं.
 
+<a id="servo-cables"></a>
+## सर्वो केबल
+
+असेंबली पुस्तिका में 4 लंबे सर्वो केबल और 8 छोटे सर्वो केबल हैं। सर्वो के साथ आने वाले रंगीन केबल नहीं, अलग पैकेट के काले केबल इस्तेमाल करें। STS3250 सर्वो के साथ 22 cm केबल और STS3215 सर्वो के साथ 17 cm केबल आते हैं; पैक वाले ये केबल असेंबली में इस्तेमाल नहीं होते। लंबे केबल सर्वो ID1 को ID2 से और ID3 को ID4 से जोड़ते हैं ([assembly-guide.md](assembly-guide.md))।
+
+5264 3p Wire Double Head Reverse 300 mm [Aliexpress](https://www.aliexpress.us/item/3256809219214030.html) [Amazon](https://www.amazon.com/waveshare-5264-3PIN-Servo-Compatible-servos/dp/B0GVDPPF72/)
+
+![केबल लंबाई](../../../../assets/images/assembly/cables-length.jpg)
+
 <a id="electronics"></a>
 ## इलेक्ट्रॉनिक्स
 
@@ -84,7 +93,7 @@
 | एल्युमिनियम गाइड ट्यूब, विकल्प | Ø6 × 4 × 125 mm; 1 × 300 mm से 2 × 125 mm काटें; बर्र हटाएँ | 2 | स्टील ग्रिपर गाइड रॉड्स के लिए विकल्प | [Amazon](https://www.amazon.com/dp/B0DRG94GJB/) | $9.99 / 3 नग | [Aliexpress](https://www.aliexpress.us/item/3256804988048256.html) | $4.05 / 1 नग | [Amazon EU](https://www.amazon.de/dp/B0D266J2NF/) | €14.89 / 3 नग | $3.33 (विकल्प) |
 | कार्बन ट्यूब (कार्बन ट्यूब, 6mm x 4mm x 125mm), वैकल्पिक | Ø6 × 4 × 125 mm | 2 | स्टील ग्रिपर गाइड रॉड्स के लिए विकल्प | [Amazon](https://www.amazon.com/MECCANIXITY-Carbon-Pultruded-Airplane-Quadcopter/dp/B0CZDCW2NL/) | $5.60 / 2 | [Aliexpress](https://www.aliexpress.us/item/3256812851232051.html) | $5.90 / 2 | [Amazon EU](https://www.amazon.fr/-/en/QUARKZMAN-Carbon-Fiber-Tubes-Aircraft/dp/B0CZQVN7JB/) | €8.10 / 2 | $5.60 (वैकल्पिक) |
 | सी-क्लैंप | 3 इंच, 0 -75 mm खोलना | 4 | प्रत्येक रोबोट हाथ में दो, आधार को टेबल पर ठीक करने के लिये | [Amazon](https://www.amazon.com/Inch-Clamp-Woodworking-Precision-Carpentry/dp/B0FLHZVM7G/) | $10.00 / 2 | [Aliexpress](https://www.aliexpress.us/item/3256813098676278.html) | $9.70 | [Amazon EU](https://www.amazon.fr/Performance-75mm-Adjustable-Stainless-Metalworking/dp/B0GSQL9BCN/) | €17.40 / 2 | $20.00 |
-| रबर O-रिंग | 8 × 2 mm | 10 | 6 उपयोग होते हैं, प्रत्येक लीडर सर्वो पर एक, सर्वो और उसके हॉर्न के बीच। अतिरिक्त के साथ 10 खरीदें। | [Amazon](https://www.amazon.com/uxcell-Rings-Nitrile-Rubber-Diameter/dp/B07F329SW1/) | $6.0 / 50 | [Aliexpress](https://www.aliexpress.us/item/3256812453064283.html) | $2.3 / 30 | [Amazon EU] | € | $2.3 |
+| रबर O-रिंग | 8 × 2 mm | 10 | 6 उपयोग होते हैं, प्रत्येक लीडर सर्वो पर एक, सर्वो और उसके हॉर्न के बीच। पुस्तिका में 6 और अतिरिक्त पुर्जे लिखे हैं। अतिरिक्त के साथ 10 खरीदें। | [Amazon](https://www.amazon.com/uxcell-Rings-Nitrile-Rubber-Diameter/dp/B07F329SW1/) | $6.0 / 50 | [Aliexpress](https://www.aliexpress.us/item/3256812453064283.html) | $2.3 / 30 | [Amazon EU] | € | $2.3 |
 | **कुल** |  |  |  |  |  |  |  |  |  | **$40.0** |
 
 <a id="fasteners"></a>

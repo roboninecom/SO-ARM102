@@ -61,6 +61,15 @@ Totais: 6 × STS3215 7.4V, 2 × STS3215 12V, 2 × STS3235 12V, 2 × STS3250 12V.
 - **Braço do robô líder, 5V.**Os servomotores do braço do robô líder são apenas lidos, nunca carregados. Você pode usar um passivo ST-3215-C066 sem motor e caixa de engrenagens**somente** para o braço do robô líder.
 - Servo chifres e os M3 × 6 parafusos de chifre vêm com os servomotores.
 
+<a id="servo-cables"></a>
+## Cabos de servo
+
+O livreto de montagem inclui 4 cabos longos de servo e 8 cabos curtos. Use os cabos pretos do pacote separado, não os cabos multicoloridos que acompanham os servos. Os servos STS3250 vêm com cabos de 22 cm e os STS3215 com cabos de 17 cm; esses cabos da embalagem não são usados na montagem. Os cabos longos ligam os servos ID1 a ID2 e ID3 a ID4 ([assembly-guide.md](assembly-guide.md)).
+
+5264 3p Wire Double Head Reverse 300 mm [Aliexpress](https://www.aliexpress.us/item/3256809219214030.html) [Amazon](https://www.amazon.com/waveshare-5264-3PIN-Servo-Compatible-servos/dp/B0GVDPPF72/)
+
+![Comprimento dos cabos](../../../../assets/images/assembly/cables-length.jpg)
+
 <a id="electronics"></a>
 ## Eletrônica
 
@@ -84,7 +93,7 @@ Totais: 6 × STS3215 7.4V, 2 × STS3215 12V, 2 × STS3235 12V, 2 × STS3250 12V.
 | Tubo guia de alumínio, alternativa | Ø6 × 4 × 125 mm; cortar 1 × 300 mm em 2 × 125 mm; remover rebarbas | 2 | Alternativa às hastes de guia de aço do prendedor | [Amazon](https://www.amazon.com/dp/B0DRG94GJB/) | $9.99 / 3 un. | [Aliexpress](https://www.aliexpress.us/item/3256804988048256.html) | $4.05 / 1 un. | [Amazon EU](https://www.amazon.de/dp/B0D266J2NF/) | €14.89 / 3 un. | $3.33 (alternativa) |
 | Tubo de carbono (Tubo de carbono, 6mm x 4mm x 125mm), alternativa | Ø6 × 4 × 125 mm | 2 | Alternativa às hastes de guia de aço do prendedor | [Amazon](https://www.amazon.com/MECCANIXITY-Carbon-Pultruded-Airplane-Quadcopter/dp/B0CZDCW2NL/) | $5.60 / 2 | [Aliexpress](https://www.aliexpress.us/item/3256812851232051.html) | $5.90 / 2 | [Amazon EU](https://www.amazon.fr/-/en/QUARKZMAN-Carbon-Fiber-Tubes-Aircraft/dp/B0CZQVN7JB/) | €8.10 / 2 | $5.60 (alternativa) |
 | Grampo tipo C | 3 polegadas, abertura 0–75 mm | 4 | Dois por braço de robô, para fixar a base à mesa | [Amazon](https://www.amazon.com/Inch-Clamp-Woodworking-Precision-Carpentry/dp/B0FLHZVM7G/) | $10.00 / 2 | [Aliexpress](https://www.aliexpress.us/item/3256813098676278.html) | $9.70 | [Amazon EU](https://www.amazon.fr/Performance-75mm-Adjustable-Stainless-Metalworking/dp/B0GSQL9BCN/) | €17.40 / 2 | $20.00 |
-| Anel de borracha | 8 × 2 mm | 10 | 6 são usados, um por servo do líder, entre o servo e sua buzina. Compre 10 com reserva. | [Amazon](https://www.amazon.com/uxcell-Rings-Nitrile-Rubber-Diameter/dp/B07F329SW1/) | $6.0 / 50 | [Aliexpress](https://www.aliexpress.us/item/3256812453064283.html) | $2.3 / 30 | [Amazon EU] | € | $2.3 |
+| Anel de borracha | 8 × 2 mm | 10 | 6 são usados, um por servo do líder, entre o servo e sua buzina. O livreto indica 6 mais peças sobressalentes. Compre 10 com reserva. | [Amazon](https://www.amazon.com/uxcell-Rings-Nitrile-Rubber-Diameter/dp/B07F329SW1/) | $6.0 / 50 | [Aliexpress](https://www.aliexpress.us/item/3256812453064283.html) | $2.3 / 30 | [Amazon EU] | € | $2.3 |
 | **Total** |  |  |  |  |  |  |  |  |  | **$40.0** |
 
 <a id="fasteners"></a>

@@ -12,8 +12,9 @@
 <a id="assembly-guide"></a>
 # Guía de montaje
 
-Esta guía sigue el folleto impreso [SO-ARM102_assembly_A5_v0.11.pdf](../../../SO-ARM102_assembly_A5_v0.11.pdf) página por página, imprimiéndolo en A5 horizontal si prefiere papel.
+Esta guía sigue el folleto impreso [SO-ARM102_assembly_A5_v0.12.pdf](../../../SO-ARM102_assembly_A5_v0.12.pdf) página por página, imprimiéndolo en A5 horizontal si prefiere papel.
 El brazo seguidor tiene su propio folleto, [SO-ARM102_Follower_assembly_A5_v0.1.pdf](../../../SO-ARM102_Follower_assembly_A5_v0.1.pdf).
+Aclaraciones de montaje y problemas de calidad conocidos: [SO-ARM102_Known_issues_v0.1.pdf](../../../SO-ARM102_Known_issues_v0.1.pdf).
 
 Antes de empezar:
 
@@ -65,31 +66,31 @@ Establezca el ID de cada servomotor antes de que entre en el brazo del robot.Las
 
 Los servos del líder son STS3215-C066. En el seguidor, ID 1 e ID 4 son STS3235, ID 2 e ID 3 son STS3250, e ID 5 e ID 6 son STS3215-C049.
 
-Monte un brazo de servo con un tornillo M3 × 6 del kit del servo en el servo ID 1. Los servos ID 2, 3 y 4 llevan un brazo en ambos lados. Los tornillos de los brazos vienen con los servos. Los tornillos marcados «servo kit» en un paso proceden del paquete del servo, no de la bolsa de tornillería suelta.
+Monte un disco de bocina con un tornillo M3 × 6 del kit del servo en los servos ID 1, ID 2, ID 3 e ID 4. Los tornillos de las bocinas vienen con los servos. Los tornillos marcados «servo kit» en un paso proceden del paquete del servo, no de la bolsa de tornillería suelta.
 
-En el líder, coloque ahora una junta tórica entre el servo y la bocina en ID 1, ID 2, ID 3 e ID 4. ID 5 e ID 6 reciben sus juntas en los pasos 9 y 15 del líder. Un orden incorrecto puede atascar el anillo entre la carcasa del servo y la bocina.
+En el líder, coloque ahora una junta tórica entre el servo y el disco de bocina en ID 1, ID 2, ID 3 e ID 4. ID 5 e ID 6 reciben sus discos de bocina en pasos posteriores; en el líder esos dos servos también reciben entonces una junta tórica. Un orden incorrecto puede atascar el anillo entre la carcasa del servo y la bocina.
 
 <a id="111-arm-body-follower-and-leader"></a>
 <a id="113-arm-body-follower-and-leader"></a>
 ## 1–13. Cuerpo del brazo: seguidor y líder
 
-Monte primero el seguidor y después repita estos pasos para el líder. Los nombres de las piezas impresas coinciden con [printing.md](printing.md). En el líder, el paso 9 usa STS3215-C066 y una junta tórica.
+Monte primero el seguidor y después repita estos pasos para el líder. Los nombres de las piezas impresas coinciden con [printing.md](printing.md). En el líder, los pasos 3, 6, 7 y 8 usan tornillos 2×6 del kit del servo en lugar de M2×6, y el paso 9 usa STS3215-C066 y una junta tórica. Use los cables negros cortos y largos del paquete separado, no los cables multicolores que vienen con los servos.
 
 | Paso | Piezas | Elementos de fijación |
 |:-:|---|---|
 | 1 | SO102.02.060 Soporte inferior del servomotor, SO102.02.040 Placa superior inferior | Tuerca 3 × M3×16, 3 × M3 |
 | 2 | — | Tuerca 3 × M3×16, 3 × M3 |
-| 3 | ID de servicio 1 | 4 × M2×6 |
+| 3 | ID de servicio 1 | Seguidor: 4 × M2×6. Líder: 4 × 2×6 del kit del servo |
 | 4 | SO102.02.020 Anillo base, cojinete 6812, SO102.02.050 Anillo inferior, SO102.02.010 Base | Tuerca 6 × M3×16, 6 × M3 |
 | 5 | SO102.02.030 Arandela de base | 4 × M3×10, 6 × M3×16, 6 × tuerca M3 |
-| 6 | Servos ID 2 e ID 3, SO102.02.070 Brazo inferior izquierdo, SO102.02.070-01 Brazo inferior derecho, 2 cables cortos, 1 cable largo | 16 × M2×6 |
-| 7 | Servo ID 4, SO102.02.080-01 brazo robot superior derecho, 1 cable corto | 4 × M2×6 |
-| 8 | SO102.02.080 Brazo superior izquierdo | 4 × M2×6, 8 × M3×10 |
-| 9 | Servo ID 5, SO102.02.090 Soporte de muñeca, bocina. El líder también lleva una junta tórica | 1 × M3×6 (del kit del servo), 4 × 2×6 (del kit del servo) |
-| 10 | 1 cable corto | 8 × M3×10 |
-| 11 | — | 8 × M3×10 |
+| 6 | Servos ID 2 e ID 3, SO102.02.070 Brazo inferior izquierdo, SO102.02.070-01 Brazo inferior derecho, 2 cables cortos de servo, 1 cable largo de servo | Seguidor: 16 × M2×6. Líder: 16 × 2×6 del kit del servo |
+| 7 | Servo ID 4, SO102.02.080-01 brazo robot superior derecho, 1 cable corto de servo | Seguidor: 4 × M2×6. Líder: 4 × 2×6 del kit del servo |
+| 8 | SO102.02.080 Brazo superior izquierdo, disco de servo | Seguidor: 4 × M2×6, 8 × M3×10. Líder: 4 × 2×6 del kit del servo, 8 × M3×10 |
+| 9 | Servo ID 5, SO102.02.090 Soporte de muñeca, disco de bocina. El líder también lleva una junta tórica | 1 × M3×6 (del kit del servo), 4 × 2×6 (del kit del servo) |
+| 10 | 1 cable corto de servo, disco de servo | 8 × M3×10 |
+| 11 | Disco de servo | 8 × M3×10 |
 | 12 | SO102.02.101 Soporte de placa, Bus Servo Adapter | 4 × tuerca M2, 4 × M2×8 |
-| 13 | SO102.02.101-01 Tapa de placa, 1 × cable largo | — |
+| 13 | SO102.02.101-01 Tapa de placa, 1 × cable largo de servo | — |
 
 | | | |
 |:-:|:-:|:-:|
@@ -99,7 +100,7 @@ Monte primero el seguidor y después repita estos pasos para el líder. Los nomb
 | ![Paso 10](../../../../assets/images/assembly/steps/shared-10.jpg) | ![Paso 11](../../../../assets/images/assembly/steps/shared-11.jpg) | ![Paso 12](../../../../assets/images/assembly/steps/shared-12.jpg) |
 | ![Paso 13](../../../../assets/images/assembly/steps/shared-13.jpg) | | |
 
-Compruebe que cada cable del servomotor llegue a la siguiente junta con algo de holgura antes de cerrar la junta.
+Use los cables negros cortos y largos del paquete separado. Compruebe que cada cable del servomotor llegue a la siguiente junta con algo de holgura antes de cerrar la junta.
 
 <a id="14-camera-holder-follower-only"></a>
 ## 14. Soporte de cámara, solo brazo seguidor
@@ -117,7 +118,7 @@ Compruebe que cada cable del servomotor llegue a la siguiente junta con algo de 
 
 | Paso | Piezas | Elementos de fijación |
 |:-:|---|---|
-| 1 | RB9.01.062.040 Engranaje para pinza en el cuerno del servomotor, ID del servomotor 6 | 4 × M3×4 tornillo de fijación, 1 × M3×6 (del kit del servo) |
+| 1 | RB9.01.062.040 Engranaje para pinza en el disco de bocina, ID del servomotor 6 | 4 × M3×4 tornillo de fijación, 1 × M3×6 (del kit del servo) |
 | 2 | 2 × RB9.01.062.025 (D6.1) Abrazadera, 2 × RB9.01.062.030 Cremallera, 2 × RB9.01.062.100 Clavo | — |
 | 3 | 2 × barra Ø6 × 125 mm | — |
 | 4 | RB9.01.062.012 Marco principal (D6.1), 2 × cojinete MF106, 2 × RB9.01.062.050 Arandela | 2 × M3×10 |
@@ -150,8 +151,8 @@ Apriete los tornillos prisioneros desde el lado del brazo del servo hacia el eng
 
 | Paso | Piezas | Elementos de fijación |
 |:-:|---|---|
-| 14 | SO102 Mango, SO102 Giro de muñeca, SO102.02.130 Clip de cable, SO102 Arandela | 4 × M3×6 (del kit del servo), 1 × 2×6 (del kit del servo), 1 × M3×10 |
-| 15 | Gatillo SO102, servo ID 6, una junta tórica | 5 × M3×6 (del kit del servo), 4 × 2×6 (del kit del servo) |
+| 14 | SO102 Mango, SO102 Giro de muñeca, SO102.02.130 Clip de cable, SO102 Arandela, pieza de plástico | 4 × M3×6 (del kit del servo), 1 × 2×6 (del kit del servo), 1 × M3×10 |
+| 15 | Gatillo SO102, servo ID 6, una junta tórica, disco de bocina | 5 × M3×6 (del kit del servo), 4 × 2×6 (del kit del servo) |
 
 | | |
 |:-:|:-:|

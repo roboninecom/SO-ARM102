@@ -61,6 +61,15 @@ Totales: 6 × STS3215 7.4V, 2 × STS3215 12V, 2 × STS3235 12V, 2 × STS3250 12V
 - **Brazo de robot líder, 5V.**Los servomotores del brazo de robot líder solo se leen, nunca se cargan Puede usar un pasivo ST-3215-C066 sin motor y caja de engranajes**solo** para el brazo de robot líder.
 - Los servocuernos y los tornillos de cuerno M3 × 6 vienen con los servomotores.
 
+<a id="servo-cables"></a>
+## Cables de servo
+
+El folleto de montaje incluye 4 cables largos de servo y 8 cables cortos. Use los cables negros del paquete separado, no los cables multicolores que vienen con los servos. Los servos STS3250 vienen con cables de 22 cm y los STS3215 con cables de 17 cm; esos cables del paquete no se usan en el montaje. Los cables largos unen los servos ID1 con ID2 e ID3 con ID4 ([assembly-guide.md](assembly-guide.md)).
+
+5264 3p Wire Double Head Reverse 300 mm [Aliexpress](https://www.aliexpress.us/item/3256809219214030.html) [Amazon](https://www.amazon.com/waveshare-5264-3PIN-Servo-Compatible-servos/dp/B0GVDPPF72/)
+
+![Longitud de cables](../../../../assets/images/assembly/cables-length.jpg)
+
 <a id="electronics"></a>
 ## Electrónica
 
@@ -84,7 +93,7 @@ Totales: 6 × STS3215 7.4V, 2 × STS3215 12V, 2 × STS3235 12V, 2 × STS3250 12V
 | Tubo guía de aluminio, alternativa | Ø6 × 4 × 125 mm; cortar 1 × 300 mm en 2 × 125 mm; desbarbar | 2 | Alternativa a las barras guía de acero | [Amazon](https://www.amazon.com/dp/B0DRG94GJB/) | $9.99 / 3 uds. | [Aliexpress](https://www.aliexpress.us/item/3256804988048256.html) | $4.05 / 1 ud. | [Amazon EU](https://www.amazon.de/dp/B0D266J2NF/) | €14.89 / 3 uds. | $3.33 (alternativa) |
 | Tubo de carbono (Tubo de carbono, 6mm x 4mm x 125mm), alternativa | Ø6 × 4 × 125 mm | 2 | Alternativa a las barras guía de acero | [Amazon](https://www.amazon.com/MECCANIXITY-Carbon-Pultruded-Airplane-Quadcopter/dp/B0CZDCW2NL/) | $5.60 / 2 | [Aliexpress](https://www.aliexpress.us/item/3256812851232051.html) | $5.90 / 2 | [Amazon EU](https://www.amazon.fr/-/en/QUARKZMAN-Carbon-Fiber-Tubes-Aircraft/dp/B0CZQVN7JB/) | €8.10 / 2 | $5.60 (alternativa) |
 | Abrazadera en C | 3 pulgadas, 0–75 mm apertura | 4 | Dos por brazo robot, para fijar la base a la mesa | [Amazon](https://www.amazon.com/Inch-Clamp-Woodworking-Precision-Carpentry/dp/B0FLHZVM7G/) | $10.00 / 2 | [Aliexpress](https://www.aliexpress.us/item/3256813098676278.html) | $9.70 | [Amazon EU](https://www.amazon.fr/Performance-75mm-Adjustable-Stainless-Metalworking/dp/B0GSQL9BCN/) | €17.40 / 2 | $20.00 |
-| Junta tórica de goma | 8 × 2 mm | 10 | Se usan 6, una por servo del líder, entre el servo y su bocina. Se compran 10 con reserva. | [Amazon](https://www.amazon.com/uxcell-Rings-Nitrile-Rubber-Diameter/dp/B07F329SW1/) | $6.0 / 50 | [Aliexpress](https://www.aliexpress.us/item/3256812453064283.html) | $2.3 / 30 | [Amazon EU] | € | $2.3 |
+| Junta tórica de goma | 8 × 2 mm | 10 | Se usan 6, una por servo del líder, entre el servo y su bocina. El folleto indica 6 más piezas de repuesto. Se compran 10 con reserva. | [Amazon](https://www.amazon.com/uxcell-Rings-Nitrile-Rubber-Diameter/dp/B07F329SW1/) | $6.0 / 50 | [Aliexpress](https://www.aliexpress.us/item/3256812453064283.html) | $2.3 / 30 | [Amazon EU] | € | $2.3 |
 | **Total** |  |  |  |  |  |  |  |  |  | **$40.0** |
 
 <a id="fasteners"></a>

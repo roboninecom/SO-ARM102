@@ -61,6 +61,15 @@
 - **领导机器人臂,5V。** 领导机器人臂的伺服电机只读取,不会加载。 您可以使用无电机和齿轮箱的被动 ST-3215-C066 ** 仅适用于领导机器人臂。
 - 伺服电机配有伺服喇叭和 M3 × 6 喇叭螺杆。
 
+<a id="servo-cables"></a>
+## 舵机线
+
+装配手册包含 4 根长舵机线和 8 根短舵机线。请使用单独包装中的黑色线，不要使用舵机包装里的彩色线。STS3250 舵机附带 22 cm 线，STS3215 舵机附带 17 cm 线；这些包装线不用于装配。长线用于连接舵机 ID1 与 ID2、ID3 与 ID4（[assembly-guide.md](assembly-guide.md)）。
+
+5264 3p Wire Double Head Reverse 300 mm [Aliexpress](https://www.aliexpress.us/item/3256809219214030.html) [Amazon](https://www.amazon.com/waveshare-5264-3PIN-Servo-Compatible-servos/dp/B0GVDPPF72/)
+
+![线缆长度](../../../../assets/images/assembly/cables-length.jpg)
+
 <a id="electronics"></a>
 ## 电子元件
 
@@ -84,7 +93,7 @@
 | 铝制导向管, 替代方案 | Ø6 × 4 × 125 mm; 将 1 × 300 mm 切成 2 × 125 mm；去除毛刺 | 2 | 钢制夹具导向杆的替代品 | [Amazon](https://www.amazon.com/dp/B0DRG94GJB/) | $9.99 / 3 根 | [Aliexpress](https://www.aliexpress.us/item/3256804988048256.html) | $4.05 / 1 根 | [Amazon EU](https://www.amazon.de/dp/B0D266J2NF/) | €14.89 / 3 根 | $3.33 (替代方案) |
 | 碳管（碳管，6mm x4mm x125mm），替代品 | Ø6 × 4 × 125 mm | 2 | 钢制夹具导向杆的替代品 | [Amazon](https://www.amazon.com/MECCANIXITY-Carbon-Pultruded-Airplane-Quadcopter/dp/B0CZDCW2NL/) | $5.60 / 2 | [Aliexpress](https://www.aliexpress.us/item/3256812851232051.html) | $5.90 / 2 | [Amazon EU](https://www.amazon.fr/-/en/QUARKZMAN-Carbon-Fiber-Tubes-Aircraft/dp/B0CZQVN7JB/) | €8.10 / 2 | $5.60(备选) |
 | C型夹具 | 3英寸，0-75 mm开口 | 4 | 每个机器人手臂两个,用于将底座固定在桌子上 | [Amazon](https://www.amazon.com/Inch-Clamp-Woodworking-Precision-Carpentry/dp/B0FLHZVM7G/) | $10.00 / 2 | [Aliexpress](https://www.aliexpress.us/item/3256813098676278.html) | $9.70 | [Amazon EU](https://www.amazon.fr/Performance-75mm-Adjustable-Stainless-Metalworking/dp/B0GSQL9BCN/) | €17.40 / 2 | $20.00 |
-| 橡胶 O 形圈 | 8 × 2 mm | 10 | 使用 6 个，每个主臂舵机一个，装在舵机与舵盘之间。采购 10 个，含备用。 | [Amazon](https://www.amazon.com/uxcell-Rings-Nitrile-Rubber-Diameter/dp/B07F329SW1/) | $6.0 / 50 | [Aliexpress](https://www.aliexpress.us/item/3256812453064283.html) | $2.3 / 30 | [Amazon EU] | € | $2.3 |
+| 橡胶 O 形圈 | 8 × 2 mm | 10 | 使用 6 个，每个主臂舵机一个，装在舵机与舵盘之间。手册列出 6 个另加备用件。采购 10 个，含备用。 | [Amazon](https://www.amazon.com/uxcell-Rings-Nitrile-Rubber-Diameter/dp/B07F329SW1/) | $6.0 / 50 | [Aliexpress](https://www.aliexpress.us/item/3256812453064283.html) | $2.3 / 30 | [Amazon EU] | € | $2.3 |
 | **总计** |  |  |  |  |  |  |  |  |  | **$40.0** |
 
 <a id="fasteners"></a>

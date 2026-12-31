@@ -127,8 +127,9 @@ Obtenga los componentes del [resumen de la lista de materiales](#bill-of-materia
 <a id="3-assemble"></a>
 ### 3. Ensamblar
 
-- Folleto imprimible, 48 páginas A5: [docs/SO-ARM102_assembly_A5_v0.11.pdf](../../SO-ARM102_assembly_A5_v0.11.pdf)
+- Folleto imprimible, 48 páginas A5: [docs/SO-ARM102_assembly_A5_v0.12.pdf](../../SO-ARM102_assembly_A5_v0.12.pdf)
 - Folleto de montaje del brazo seguidor, 31 páginas A5: [docs/SO-ARM102_Follower_assembly_A5_v0.1.pdf](../../SO-ARM102_Follower_assembly_A5_v0.1.pdf)
+- Aclaraciones de montaje y problemas de calidad conocidos, 5 páginas: [docs/SO-ARM102_Known_issues_v0.1.pdf](../../SO-ARM102_Known_issues_v0.1.pdf)
 - Lista de pasos con piezas y sujetadores: [docs/assembly-guide.md](docs/assembly-guide.md)
 
 Herramientas: llaves hexagonales 1.5 mm (M2 tornillos) y 2 mm (M3 tornillos), y un destornillador Phillips PH1 para los tornillos de las bocinas.
@@ -190,8 +191,9 @@ La exportación independiente actual está en [`simulation/urdf/`](../../../simu
 │   ├── bom.md               # Lista de materiales
 │   ├── assembly-guide.md    # Lista de pasos con piezas y sujetadores
 │   ├── specifications.md    # Geometría, servomotores, resultados medidos vs SO-ARM 101
-│   ├── SO-ARM102_assembly_A5_v0.11.pdf
-│   └── SO-ARM102_Follower_assembly_A5_v0.1.pdf
+│   ├── SO-ARM102_assembly_A5_v0.12.pdf
+│   ├── SO-ARM102_Follower_assembly_A5_v0.1.pdf
+│   └── SO-ARM102_Known_issues_v0.1.pdf
 ├── assets/
 │   ├── images/              # Fotos, renders, páginas de folletos, fotos de prueba
 │   └── video/               # Vista previa de vídeo y GIF
@@ -206,10 +208,10 @@ La exportación independiente actual está en [`simulation/urdf/`](../../../simu
 
 Notas de montaje de pruebas independientes; revíselas al montar.
 
-1. **Use el folleto v0.11.** Los anteriores muestran el controlador HAT y piezas antiguas de la pinza. La v0.11 instala un Bus Servo Adapter en ambos brazos.
+1. **Use el folleto v0.12.** Los anteriores muestran el controlador HAT y piezas antiguas de la pinza. La v0.12 instala un Bus Servo Adapter en ambos brazos. Las aclaraciones de montaje están en [docs/SO-ARM102_Known_issues_v0.1.pdf](../../SO-ARM102_Known_issues_v0.1.pdf).
 2. **M2 tornillos son difíciles de alcanzar en varios lugares.** Espere luchar contra algunos de ellos.
 3. **Las abrazaderas de la pinza pueden ir justas en varillas de carbono.** Imprima la [placa de prueba de las varillas](../../../models/stl/test/Gripper%20rods%20test%20plate%20D6.0-D6.2.STL) y elija el juego de mordazas D6.0, D6.1 o D6.2. Los diámetros de las varillas varían entre proveedores, así que compruebe el ajuste antes del montaje.
-4. **Compruebe las longitudes de cable del servomotor** antes de cerrar cada junta, especialmente desde la base hasta el hombro.
+4. **Use los cables negros de servo** del paquete separado, no los cables multicolores que vienen con los servos. Compruebe las longitudes de cable antes de cerrar cada junta, especialmente desde la base hasta el hombro.
 5. **El orden de montaje es incómodo en dos lugares** del folleto.Lea dos pasos antes de fijar.
 6. **Las juntas del brazo líder pueden sentirse sueltas.** El folleto coloca una junta tórica de goma de 8 × 2 mm entre cada servo del líder y su bocina.
 
