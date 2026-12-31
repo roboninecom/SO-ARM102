@@ -128,7 +128,7 @@ SO-ARM 100 と 101 を基に、より剛性の高い PET-CF フレームと平�
 ### 3. 組み立てる
 
 - 印刷可能なブックレット、48ページA5：[docs/SO-ARM102_assembly_A5_v0.12.pdf](../../SO-ARM102_assembly_A5_v0.12.pdf)
-- フォロワーアームの組立冊子、A5・31ページ: [docs/SO-ARM102_Follower_assembly_A5_v0.1.pdf](../../SO-ARM102_Follower_assembly_A5_v0.1.pdf)
+- フォロワーアームの組立冊子、A5・31ページ: [docs/SO-ARM102_Follower_assembly_A5_v0.2.pdf](../../SO-ARM102_Follower_assembly_A5_v0.2.pdf)
 - 組立の補足と既知の品質問題、5ページ: [docs/SO-ARM102_Known_issues_v0.1.pdf](../../SO-ARM102_Known_issues_v0.1.pdf)
 - 各工程で使用する部品と締結部品の一覧：[docs/assembly-guide.md](docs/assembly-guide.md)
 
@@ -192,7 +192,7 @@ SO-ARM 102 フォロワープラグインと標準の `so101_leader` 型を使�
 │   ├── assembly-guide.md    # 各工程の部品と締結部品の一覧
 │   ├── specifications.md    # 寸法・形状、サーボ、SO-ARM 101 との実測比較
 │   ├── SO-ARM102_assembly_A5_v0.12.pdf
-│   ├── SO-ARM102_Follower_assembly_A5_v0.1.pdf
+│   ├── SO-ARM102_Follower_assembly_A5_v0.2.pdf
 │   └── SO-ARM102_Known_issues_v0.1.pdf
 ├── assets/
 │   ├── images/              # 写真、レンダリング、ブックレットページ、テスト写真

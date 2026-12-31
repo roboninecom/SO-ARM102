@@ -128,7 +128,7 @@ Beziehen Sie die Komponenten aus der [BOM-Zusammenfassung](#bill-of-materials) u
 ### 3
 
 - Druckbares Heft, 48 Seiten A5: [docs/SO-ARM102_assembly_A5_v0.12.pdf](../../SO-ARM102_assembly_A5_v0.12.pdf)
-- Montageheft des Folgearms, 31 Seiten A5: [docs/SO-ARM102_Follower_assembly_A5_v0.1.pdf](../../SO-ARM102_Follower_assembly_A5_v0.1.pdf)
+- Montageheft des Folgearms, 31 Seiten A5: [docs/SO-ARM102_Follower_assembly_A5_v0.2.pdf](../../SO-ARM102_Follower_assembly_A5_v0.2.pdf)
 - Montagehinweise und bekannte Qualitätsprobleme, 5 Seiten: [docs/SO-ARM102_Known_issues_v0.1.pdf](../../SO-ARM102_Known_issues_v0.1.pdf)
 - Schrittliste mit Teilen und Befestigungen: [docs/assembly-guide.md](docs/assembly-guide.md)
 
@@ -192,7 +192,7 @@ Der aktuelle Standalone-Export befindet sich in [`simulation/urdf/`](../../../si
 │   ├── assembly-guide.md    # Schrittliste mit Teilen und Befestigungselementen
 │   ├── specifications.md    # Geometrie, Servomotoren, Messergebnisse vs SO-ARM 101
 │   ├── SO-ARM102_assembly_A5_v0.12.pdf
-│   ├── SO-ARM102_Follower_assembly_A5_v0.1.pdf
+│   ├── SO-ARM102_Follower_assembly_A5_v0.2.pdf
 │   └── SO-ARM102_Known_issues_v0.1.pdf
 ├── assets/
 │   ├── images/              # Fotos, Renderings, Booklet-Seiten, Testfotos

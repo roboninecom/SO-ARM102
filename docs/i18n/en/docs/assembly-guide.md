@@ -15,7 +15,7 @@
 This guide follows the printed booklet
 [SO-ARM102_assembly_A5_v0.12.pdf](../../../SO-ARM102_assembly_A5_v0.12.pdf) page by page.
 Print the booklet on A5 landscape if you prefer paper.
-The follower arm has its own booklet, [SO-ARM102_Follower_assembly_A5_v0.1.pdf](../../../SO-ARM102_Follower_assembly_A5_v0.1.pdf).
+The follower arm has its own booklet, [SO-ARM102_Follower_assembly_A5_v0.2.pdf](../../../SO-ARM102_Follower_assembly_A5_v0.2.pdf).
 Assembly clarifications and known quality issues: [SO-ARM102_Known_issues_v0.1.pdf](../../../SO-ARM102_Known_issues_v0.1.pdf).
 
 Before you start:

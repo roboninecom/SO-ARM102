@@ -128,7 +128,7 @@
 ### 3. Соберите комплект
 
 - Буклет для печати, 48 страниц A5: [docs/SO-ARM102_assembly_A5_v0.12.pdf](../../SO-ARM102_assembly_A5_v0.12.pdf)
-- Буклет сборки ведомой руки, 31 страница A5: [docs/SO-ARM102_Follower_assembly_A5_v0.1.pdf](../../SO-ARM102_Follower_assembly_A5_v0.1.pdf)
+- Буклет сборки ведомой руки, 31 страница A5: [docs/SO-ARM102_Follower_assembly_A5_v0.2.pdf](../../SO-ARM102_Follower_assembly_A5_v0.2.pdf)
 - Пояснения по сборке и известные проблемы качества, 5 страниц: [docs/SO-ARM102_Known_issues_v0.1.pdf](../../SO-ARM102_Known_issues_v0.1.pdf)
 - Этапы сборки с деталями и крепежом: [docs/assembly-guide.md](docs/assembly-guide.md)
 
@@ -192,7 +192,7 @@
 │   ├── assembly-guide.md    # Этапы сборки с деталями и крепежом
 │   ├── specifications.md    # Геометрия, сервоприводы, измерения в сравнении с SO-ARM 101
 │   ├── SO-ARM102_assembly_A5_v0.12.pdf
-│   ├── SO-ARM102_Follower_assembly_A5_v0.1.pdf
+│   ├── SO-ARM102_Follower_assembly_A5_v0.2.pdf
 │   └── SO-ARM102_Known_issues_v0.1.pdf
 ├── assets/
 │   ├── images/              # Фото, рендеры, страницы буклета, фото испытаний

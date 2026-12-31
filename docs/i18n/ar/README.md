@@ -130,7 +130,7 @@
 ### 3. جمع
 
 - كتيب قابل للطباعة، 48 صفحة A5: [docs/SO-ARM102_assembly_A5_v0.12.pdf](../../SO-ARM102_assembly_A5_v0.12.pdf)
-- كتيب تجميع الذراع التابعة، 31 صفحة A5: [docs/SO-ARM102_Follower_assembly_A5_v0.1.pdf](../../SO-ARM102_Follower_assembly_A5_v0.1.pdf)
+- كتيب تجميع الذراع التابعة، 31 صفحة A5: [docs/SO-ARM102_Follower_assembly_A5_v0.2.pdf](../../SO-ARM102_Follower_assembly_A5_v0.2.pdf)
 - توضيحات التجميع ومشكلات الجودة المعروفة، 5 صفحات: [docs/SO-ARM102_Known_issues_v0.1.pdf](../../SO-ARM102_Known_issues_v0.1.pdf)
 - قائمة الخطوات مع الأجزاء ووسائل التثبيت: [docs/assembly-guide.md](docs/assembly-guide.md)
 
@@ -194,7 +194,7 @@
 │   ├── assembly-guide.md    # قائمة الخطوات مع الأجزاء والملحقات
 │   ├── specifications.md    # الهندسة، محركات الخدمة، نتائج القياسات مقابل SO-ARM 101
 │   ├── SO-ARM102_assembly_A5_v0.12.pdf
-│   ├── SO-ARM102_Follower_assembly_A5_v0.1.pdf
+│   ├── SO-ARM102_Follower_assembly_A5_v0.2.pdf
 │   └── SO-ARM102_Known_issues_v0.1.pdf
 ├── assets/
 │   ├── images/              # صور فوتوغرافية، ورسوم بيانية، وصفحات كتيب، وصور اختبار

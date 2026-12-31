@@ -19,52 +19,52 @@
       "translations": {
         "en": {
           "path": "docs/i18n/en/README.md",
-          "source_sha256": "e6da688591598b83999cec2aa2a67a7642e8869b0cbcbf66b59d01589b22bb35",
+          "source_sha256": "5c9364295756171fd8d6a6cf8d89780494b76f1960af3e19c338fd6f103f4787",
           "review": "source-copy"
         },
         "ru": {
           "path": "docs/i18n/ru/README.md",
-          "source_sha256": "e6da688591598b83999cec2aa2a67a7642e8869b0cbcbf66b59d01589b22bb35",
+          "source_sha256": "5c9364295756171fd8d6a6cf8d89780494b76f1960af3e19c338fd6f103f4787",
           "review": "structural-checks-only"
         },
         "es": {
           "path": "docs/i18n/es/README.md",
-          "source_sha256": "e6da688591598b83999cec2aa2a67a7642e8869b0cbcbf66b59d01589b22bb35",
+          "source_sha256": "5c9364295756171fd8d6a6cf8d89780494b76f1960af3e19c338fd6f103f4787",
           "review": "structural-checks-only"
         },
         "fr": {
           "path": "docs/i18n/fr/README.md",
-          "source_sha256": "e6da688591598b83999cec2aa2a67a7642e8869b0cbcbf66b59d01589b22bb35",
+          "source_sha256": "5c9364295756171fd8d6a6cf8d89780494b76f1960af3e19c338fd6f103f4787",
           "review": "structural-checks-only"
         },
         "de": {
           "path": "docs/i18n/de/README.md",
-          "source_sha256": "e6da688591598b83999cec2aa2a67a7642e8869b0cbcbf66b59d01589b22bb35",
+          "source_sha256": "5c9364295756171fd8d6a6cf8d89780494b76f1960af3e19c338fd6f103f4787",
           "review": "structural-checks-only"
         },
         "pt-BR": {
           "path": "docs/i18n/pt-BR/README.md",
-          "source_sha256": "e6da688591598b83999cec2aa2a67a7642e8869b0cbcbf66b59d01589b22bb35",
+          "source_sha256": "5c9364295756171fd8d6a6cf8d89780494b76f1960af3e19c338fd6f103f4787",
           "review": "structural-checks-only"
         },
         "zh-CN": {
           "path": "docs/i18n/zh-CN/README.md",
-          "source_sha256": "e6da688591598b83999cec2aa2a67a7642e8869b0cbcbf66b59d01589b22bb35",
+          "source_sha256": "5c9364295756171fd8d6a6cf8d89780494b76f1960af3e19c338fd6f103f4787",
           "review": "structural-checks-only"
         },
         "ja": {
           "path": "docs/i18n/ja/README.md",
-          "source_sha256": "e6da688591598b83999cec2aa2a67a7642e8869b0cbcbf66b59d01589b22bb35",
+          "source_sha256": "5c9364295756171fd8d6a6cf8d89780494b76f1960af3e19c338fd6f103f4787",
           "review": "structural-checks-only"
         },
         "hi": {
           "path": "docs/i18n/hi/README.md",
-          "source_sha256": "e6da688591598b83999cec2aa2a67a7642e8869b0cbcbf66b59d01589b22bb35",
+          "source_sha256": "5c9364295756171fd8d6a6cf8d89780494b76f1960af3e19c338fd6f103f4787",
           "review": "structural-checks-only"
         },
         "ar": {
           "path": "docs/i18n/ar/README.md",
-          "source_sha256": "e6da688591598b83999cec2aa2a67a7642e8869b0cbcbf66b59d01589b22bb35",
+          "source_sha256": "5c9364295756171fd8d6a6cf8d89780494b76f1960af3e19c338fd6f103f4787",
           "review": "structural-checks-only"
         }
       }
@@ -184,52 +184,52 @@
       "translations": {
         "en": {
           "path": "docs/i18n/en/docs/assembly-guide.md",
-          "source_sha256": "6bc0b938f888c31e08d9673f635c5a08d9de06ad372300a9cc93e5ea072436bd",
+          "source_sha256": "987304b77b59b6c7517d501d040ffcd6dcb8660b82f7aaea89262308bcf1796b",
           "review": "source-copy"
         },
         "ru": {
           "path": "docs/i18n/ru/docs/assembly-guide.md",
-          "source_sha256": "6bc0b938f888c31e08d9673f635c5a08d9de06ad372300a9cc93e5ea072436bd",
+          "source_sha256": "987304b77b59b6c7517d501d040ffcd6dcb8660b82f7aaea89262308bcf1796b",
           "review": "structural-checks-only"
         },
         "es": {
           "path": "docs/i18n/es/docs/assembly-guide.md",
-          "source_sha256": "6bc0b938f888c31e08d9673f635c5a08d9de06ad372300a9cc93e5ea072436bd",
+          "source_sha256": "987304b77b59b6c7517d501d040ffcd6dcb8660b82f7aaea89262308bcf1796b",
           "review": "structural-checks-only"
         },
         "fr": {
           "path": "docs/i18n/fr/docs/assembly-guide.md",
-          "source_sha256": "6bc0b938f888c31e08d9673f635c5a08d9de06ad372300a9cc93e5ea072436bd",
+          "source_sha256": "987304b77b59b6c7517d501d040ffcd6dcb8660b82f7aaea89262308bcf1796b",
           "review": "structural-checks-only"
         },
         "de": {
           "path": "docs/i18n/de/docs/assembly-guide.md",
-          "source_sha256": "6bc0b938f888c31e08d9673f635c5a08d9de06ad372300a9cc93e5ea072436bd",
+          "source_sha256": "987304b77b59b6c7517d501d040ffcd6dcb8660b82f7aaea89262308bcf1796b",
           "review": "structural-checks-only"
         },
         "pt-BR": {
           "path": "docs/i18n/pt-BR/docs/assembly-guide.md",
-          "source_sha256": "6bc0b938f888c31e08d9673f635c5a08d9de06ad372300a9cc93e5ea072436bd",
+          "source_sha256": "987304b77b59b6c7517d501d040ffcd6dcb8660b82f7aaea89262308bcf1796b",
           "review": "structural-checks-only"
         },
         "zh-CN": {
           "path": "docs/i18n/zh-CN/docs/assembly-guide.md",
-          "source_sha256": "6bc0b938f888c31e08d9673f635c5a08d9de06ad372300a9cc93e5ea072436bd",
+          "source_sha256": "987304b77b59b6c7517d501d040ffcd6dcb8660b82f7aaea89262308bcf1796b",
           "review": "structural-checks-only"
         },
         "ja": {
           "path": "docs/i18n/ja/docs/assembly-guide.md",
-          "source_sha256": "6bc0b938f888c31e08d9673f635c5a08d9de06ad372300a9cc93e5ea072436bd",
+          "source_sha256": "987304b77b59b6c7517d501d040ffcd6dcb8660b82f7aaea89262308bcf1796b",
           "review": "structural-checks-only"
         },
         "hi": {
           "path": "docs/i18n/hi/docs/assembly-guide.md",
-          "source_sha256": "6bc0b938f888c31e08d9673f635c5a08d9de06ad372300a9cc93e5ea072436bd",
+          "source_sha256": "987304b77b59b6c7517d501d040ffcd6dcb8660b82f7aaea89262308bcf1796b",
           "review": "structural-checks-only"
         },
         "ar": {
           "path": "docs/i18n/ar/docs/assembly-guide.md",
-          "source_sha256": "6bc0b938f888c31e08d9673f635c5a08d9de06ad372300a9cc93e5ea072436bd",
+          "source_sha256": "987304b77b59b6c7517d501d040ffcd6dcb8660b82f7aaea89262308bcf1796b",
           "review": "structural-checks-only"
         }
       }

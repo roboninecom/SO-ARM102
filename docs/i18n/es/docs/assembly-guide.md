@@ -13,7 +13,7 @@
 # Guía de montaje
 
 Esta guía sigue el folleto impreso [SO-ARM102_assembly_A5_v0.12.pdf](../../../SO-ARM102_assembly_A5_v0.12.pdf) página por página, imprimiéndolo en A5 horizontal si prefiere papel.
-El brazo seguidor tiene su propio folleto, [SO-ARM102_Follower_assembly_A5_v0.1.pdf](../../../SO-ARM102_Follower_assembly_A5_v0.1.pdf).
+El brazo seguidor tiene su propio folleto, [SO-ARM102_Follower_assembly_A5_v0.2.pdf](../../../SO-ARM102_Follower_assembly_A5_v0.2.pdf).
 Aclaraciones de montaje y problemas de calidad conocidos: [SO-ARM102_Known_issues_v0.1.pdf](../../../SO-ARM102_Known_issues_v0.1.pdf).
 
 Antes de empezar:

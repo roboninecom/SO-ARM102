@@ -13,7 +13,7 @@
 # 装配指南
 
 本指南按照印刷的小册子[SO-ARM102_assembly_A5_v0.12.pdf ](../../../SO-ARM102_assembly_A5_v0.12.pdf)逐页进行说明。 如果您喜欢纸张,可以将小册子以横向 A5 格式打印出来。
-从动手臂有单独的手册 [SO-ARM102_Follower_assembly_A5_v0.1.pdf](../../../SO-ARM102_Follower_assembly_A5_v0.1.pdf)。
+从动手臂有单独的手册 [SO-ARM102_Follower_assembly_A5_v0.2.pdf](../../../SO-ARM102_Follower_assembly_A5_v0.2.pdf)。
 装配说明和已知质量问题：[SO-ARM102_Known_issues_v0.1.pdf](../../../SO-ARM102_Known_issues_v0.1.pdf)。
 
 开始之前：

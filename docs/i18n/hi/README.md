@@ -128,7 +128,7 @@ SO-ARM 100 और 101 पर आधारित यह किट अधिक �
 ### 3. इकट्ठा करें
 
 - मुद्रण योग्य पुस्तिका, 48 पृष्ठ A5: [docs/SO-ARM102_assembly_A5_v0.12.pdf](../../SO-ARM102_assembly_A5_v0.12.pdf)
-- फॉलोअर आर्म असेंबली पुस्तिका, 31 पृष्ठ A5: [docs/SO-ARM102_Follower_assembly_A5_v0.1.pdf](../../SO-ARM102_Follower_assembly_A5_v0.1.pdf)
+- फॉलोअर आर्म असेंबली पुस्तिका, 31 पृष्ठ A5: [docs/SO-ARM102_Follower_assembly_A5_v0.2.pdf](../../SO-ARM102_Follower_assembly_A5_v0.2.pdf)
 - असेंबली स्पष्टीकरण और ज्ञात गुणवत्ता समस्याएँ, 5 पृष्ठ: [docs/SO-ARM102_Known_issues_v0.1.pdf](../../SO-ARM102_Known_issues_v0.1.pdf)
 - भागों और फास्टनर के साथ चरण सूची: [docs/assembly-guide.md](docs/assembly-guide.md)
 
@@ -192,7 +192,7 @@ SO-ARM 102 फॉलोअर प्लगइन का उपयोग मा�
 │   ├── assembly-guide.md    # भागों और फास्टनर के साथ चरण सूची
 │   ├── specifications.md    # ज्यामिति, सर्वोमोटर, मापा परिणाम vs SO-ARM 101
 │   ├── SO-ARM102_assembly_A5_v0.12.pdf
-│   ├── SO-ARM102_Follower_assembly_A5_v0.1.pdf
+│   ├── SO-ARM102_Follower_assembly_A5_v0.2.pdf
 │   └── SO-ARM102_Known_issues_v0.1.pdf
 ├── assets/
 │   ├── images/              # फोटो, रेंडर, पुस्तिका पृष्ठ, परीक्षण फोटो

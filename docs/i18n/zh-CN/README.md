@@ -128,7 +128,7 @@
 ### 3. 组装
 
 - 可打印的小册子，48页 A5：[docs/SO-ARM102_assembly_A5_v0.12.pdf](../../SO-ARM102_assembly_A5_v0.12.pdf)
-- 从动手臂装配手册，A5 共 31 页: [docs/SO-ARM102_Follower_assembly_A5_v0.1.pdf](../../SO-ARM102_Follower_assembly_A5_v0.1.pdf)
+- 从动手臂装配手册，A5 共 31 页: [docs/SO-ARM102_Follower_assembly_A5_v0.2.pdf](../../SO-ARM102_Follower_assembly_A5_v0.2.pdf)
 - 装配说明和已知质量问题，共 5 页: [docs/SO-ARM102_Known_issues_v0.1.pdf](../../SO-ARM102_Known_issues_v0.1.pdf)
 - 带有零件和紧固件的步骤列表: [docs/assembly-guide.md ](docs/assembly-guide.md)
 
@@ -192,7 +192,7 @@
 │   ├── assembly-guide.md    # 带有零件和紧固件的步骤列表
 │   ├── specifications.md    # 几何形状、伺服电机、测量结果 vs SO-ARM 101
 │   ├── SO-ARM102_assembly_A5_v0.12.pdf
-│   ├── SO-ARM102_Follower_assembly_A5_v0.1.pdf
+│   ├── SO-ARM102_Follower_assembly_A5_v0.2.pdf
 │   └── SO-ARM102_Known_issues_v0.1.pdf
 ├── assets/
 │   ├── images/              # 照片,渲染,小册子页面,测试照片

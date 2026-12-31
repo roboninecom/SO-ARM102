@@ -13,7 +13,7 @@
 # 組立ガイド
 
 このガイドは、印刷されたブックレット [SO-ARM102_assembly_A5_v0.12.pdf](../../../SO-ARM102_assembly_A5_v0.12.pdf) をページごとに追従します。紙が好きな場合は、ブックレットを A5横長で印刷してください。
-フォロワーアームには専用の冊子 [SO-ARM102_Follower_assembly_A5_v0.1.pdf](../../../SO-ARM102_Follower_assembly_A5_v0.1.pdf) があります。
+フォロワーアームには専用の冊子 [SO-ARM102_Follower_assembly_A5_v0.2.pdf](../../../SO-ARM102_Follower_assembly_A5_v0.2.pdf) があります。
 組立の補足と既知の品質問題: [SO-ARM102_Known_issues_v0.1.pdf](../../../SO-ARM102_Known_issues_v0.1.pdf)。
 
 作業を始める前に：

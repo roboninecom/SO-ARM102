@@ -13,7 +13,7 @@
 # Guide de montage
 
 Ce guide suit le livret imprimé [SO-ARM102_assembly_A5_v0.12.pdf](../../../SO-ARM102_assembly_A5_v0.12.pdf) page par page, imprimé sur A5 paysage si vous préférez du papier.
-Le bras suiveur a son propre livret, [SO-ARM102_Follower_assembly_A5_v0.1.pdf](../../../SO-ARM102_Follower_assembly_A5_v0.1.pdf).
+Le bras suiveur a son propre livret, [SO-ARM102_Follower_assembly_A5_v0.2.pdf](../../../SO-ARM102_Follower_assembly_A5_v0.2.pdf).
 Précisions d'assemblage et problèmes de qualité connus : [SO-ARM102_Known_issues_v0.1.pdf](../../../SO-ARM102_Known_issues_v0.1.pdf).
 
 Avant de commencer :

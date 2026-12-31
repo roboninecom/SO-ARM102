@@ -128,7 +128,7 @@ Obtenha os componentes do [resumo da lista de materiais](#bill-of-materials) e [
 ### 3. Assemble
 
 - Livro imprimível, 48 páginas A5: [docs/SO-ARM102_assembly_A5_v0.12.pdf](../../SO-ARM102_assembly_A5_v0.12.pdf)
-- Livreto de montagem do braço seguidor, 31 páginas A5: [docs/SO-ARM102_Follower_assembly_A5_v0.1.pdf](../../SO-ARM102_Follower_assembly_A5_v0.1.pdf)
+- Livreto de montagem do braço seguidor, 31 páginas A5: [docs/SO-ARM102_Follower_assembly_A5_v0.2.pdf](../../SO-ARM102_Follower_assembly_A5_v0.2.pdf)
 - Esclarecimentos de montagem e problemas de qualidade conhecidos, 5 páginas: [docs/SO-ARM102_Known_issues_v0.1.pdf](../../SO-ARM102_Known_issues_v0.1.pdf)
 - Lista de passos com peças e fixadores: [docs/assembly-guide.md](docs/assembly-guide.md)
 
@@ -192,7 +192,7 @@ A exportação autônoma atual está em [`simulation/urdf/`](../../../simulation
 │   ├── assembly-guide.md    # Lista de passos com peças e fixadores
 │   ├── specifications.md    # Geometria, servomotores, resultados medidos vs SO-ARM 101
 │   ├── SO-ARM102_assembly_A5_v0.12.pdf
-│   ├── SO-ARM102_Follower_assembly_A5_v0.1.pdf
+│   ├── SO-ARM102_Follower_assembly_A5_v0.2.pdf
 │   └── SO-ARM102_Known_issues_v0.1.pdf
 ├── assets/
 │   ├── images/              # Fotos, renderizações, páginas de livreto, fotos de teste

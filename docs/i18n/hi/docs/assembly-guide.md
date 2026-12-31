@@ -13,7 +13,7 @@
 # असेंबली मार्गदर्शिका
 
 यह मार्गदर्शक मुद्रित पुस्तिका [SO-ARM102_assembly_A5_v0.12.pdf](../../../SO-ARM102_assembly_A5_v0.12.pdf) के पृष्ठ से पृष्ठ का अनुसरण करता है. यदि आप कागज पसंद करते हैं तो पुस्तक को A5 लैंडस्केप पर छापें.
-फॉलोअर आर्म की अलग पुस्तिका है: [SO-ARM102_Follower_assembly_A5_v0.1.pdf](../../../SO-ARM102_Follower_assembly_A5_v0.1.pdf).
+फॉलोअर आर्म की अलग पुस्तिका है: [SO-ARM102_Follower_assembly_A5_v0.2.pdf](../../../SO-ARM102_Follower_assembly_A5_v0.2.pdf).
 असेंबली स्पष्टीकरण और ज्ञात गुणवत्ता समस्याएँ: [SO-ARM102_Known_issues_v0.1.pdf](../../../SO-ARM102_Known_issues_v0.1.pdf).
 
 शुरू करने से पहले:

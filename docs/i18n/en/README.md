@@ -138,7 +138,7 @@ or **$373.97** including printing material, before shipping and taxes.
 ### 3. Assemble
 
 - Printable booklet, 48 pages A5: [docs/SO-ARM102_assembly_A5_v0.12.pdf](../../SO-ARM102_assembly_A5_v0.12.pdf)
-- Follower assembly booklet, 31 pages A5: [docs/SO-ARM102_Follower_assembly_A5_v0.1.pdf](../../SO-ARM102_Follower_assembly_A5_v0.1.pdf)
+- Follower assembly booklet, 31 pages A5: [docs/SO-ARM102_Follower_assembly_A5_v0.2.pdf](../../SO-ARM102_Follower_assembly_A5_v0.2.pdf)
 - Assembly clarifications and known quality issues, 5 pages: [docs/SO-ARM102_Known_issues_v0.1.pdf](../../SO-ARM102_Known_issues_v0.1.pdf)
 - Step list with parts and fasteners: [docs/assembly-guide.md](docs/assembly-guide.md)
 
@@ -211,7 +211,7 @@ The [standalone export](../../../simulation/urdf/) includes [URDF](../../../simu
 │   ├── assembly-guide.md    # Step list with parts and fasteners
 │   ├── specifications.md    # Geometry, servos, measured results vs SO-ARM 101
 │   ├── SO-ARM102_assembly_A5_v0.12.pdf
-│   ├── SO-ARM102_Follower_assembly_A5_v0.1.pdf
+│   ├── SO-ARM102_Follower_assembly_A5_v0.2.pdf
 │   └── SO-ARM102_Known_issues_v0.1.pdf
 ├── assets/
 │   ├── images/              # Photos, renders, booklet pages, test photos

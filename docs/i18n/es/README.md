@@ -128,7 +128,7 @@ Obtenga los componentes del [resumen de la lista de materiales](#bill-of-materia
 ### 3. Ensamblar
 
 - Folleto imprimible, 48 páginas A5: [docs/SO-ARM102_assembly_A5_v0.12.pdf](../../SO-ARM102_assembly_A5_v0.12.pdf)
-- Folleto de montaje del brazo seguidor, 31 páginas A5: [docs/SO-ARM102_Follower_assembly_A5_v0.1.pdf](../../SO-ARM102_Follower_assembly_A5_v0.1.pdf)
+- Folleto de montaje del brazo seguidor, 31 páginas A5: [docs/SO-ARM102_Follower_assembly_A5_v0.2.pdf](../../SO-ARM102_Follower_assembly_A5_v0.2.pdf)
 - Aclaraciones de montaje y problemas de calidad conocidos, 5 páginas: [docs/SO-ARM102_Known_issues_v0.1.pdf](../../SO-ARM102_Known_issues_v0.1.pdf)
 - Lista de pasos con piezas y sujetadores: [docs/assembly-guide.md](docs/assembly-guide.md)
 
@@ -192,7 +192,7 @@ La exportación independiente actual está en [`simulation/urdf/`](../../../simu
 │   ├── assembly-guide.md    # Lista de pasos con piezas y sujetadores
 │   ├── specifications.md    # Geometría, servomotores, resultados medidos vs SO-ARM 101
 │   ├── SO-ARM102_assembly_A5_v0.12.pdf
-│   ├── SO-ARM102_Follower_assembly_A5_v0.1.pdf
+│   ├── SO-ARM102_Follower_assembly_A5_v0.2.pdf
 │   └── SO-ARM102_Known_issues_v0.1.pdf
 ├── assets/
 │   ├── images/              # Fotos, renders, páginas de folletos, fotos de prueba
