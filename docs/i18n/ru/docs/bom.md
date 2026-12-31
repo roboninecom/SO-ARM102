@@ -61,6 +61,15 @@
 - **Ведущая рука, 5V.**С её сервоприводов только считываются показания; нагрузка не прикладывается. Пассивный ST-3215-C066 без мотора и редуктора подходит**только** для ведущей руки.
 - Качалки и винты их крепления M3 × 6 входят в комплект сервоприводов.
 
+<a id="servo-cables"></a>
+## Кабели сервоприводов
+
+В буклете сборки указаны 4 длинных кабеля сервоприводов и 8 коротких. Используйте чёрные кабели из отдельного пакета, а не разноцветные кабели из комплекта сервоприводов. Сервоприводы STS3250 комплектуются кабелями 22 cm, а STS3215 — кабелями 17 cm; эти кабели из упаковки для сборки не используются. Длинные кабели соединяют сервоприводы ID1 с ID2 и ID3 с ID4 ([assembly-guide.md](assembly-guide.md)).
+
+5264 3p Wire Double Head Reverse 300 mm [Aliexpress](https://www.aliexpress.us/item/3256809219214030.html) [Amazon](https://www.amazon.com/waveshare-5264-3PIN-Servo-Compatible-servos/dp/B0GVDPPF72/)
+
+![Длина кабелей](../../../../assets/images/assembly/cables-length.jpg)
+
 <a id="electronics"></a>
 ## Электроника
 
@@ -84,7 +93,7 @@
 | Алюминиевая направляющая трубка, альтернатива | Ø6 × 4 × 125 mm; из 1 × 300 mm отрезать 2 × 125 mm; снять заусенцы | 2 | Альтернатива стальным направляющим захвата | [Amazon](https://www.amazon.com/dp/B0DRG94GJB/) | $9.99 / 3 шт. | [Aliexpress](https://www.aliexpress.us/item/3256804988048256.html) | $4.05 / 1 шт. | [Amazon EU](https://www.amazon.de/dp/B0D266J2NF/) | €14.89 / 3 шт. | $3.33 (альтернатива) |
 | Карбоновая трубка (6mm x 4mm x 125mm), альтернатива | Ø6 × 4 × 125 mm | 2 | Альтернатива стальным направляющим захвата | [Amazon](https://www.amazon.com/MECCANIXITY-Carbon-Pultruded-Airplane-Quadcopter/dp/B0CZDCW2NL/) | $5.60 / 2 | [Aliexpress](https://www.aliexpress.us/item/3256812851232051.html) | $5.90 / 2 | [Amazon EU](https://www.amazon.fr/-/en/QUARKZMAN-Carbon-Fiber-Tubes-Aircraft/dp/B0CZQVN7JB/) | €8.10 / 2 | $5.60 (альтернатива) |
 | Струбцина | 3 дюйма, раскрытие 0–75 mm | 4 | По две на руку для крепления основания к столу | [Amazon](https://www.amazon.com/Inch-Clamp-Woodworking-Precision-Carpentry/dp/B0FLHZVM7G/) | $10.00 / 2 | [Aliexpress](https://www.aliexpress.us/item/3256813098676278.html) | $9.70 | [Amazon EU](https://www.amazon.fr/Performance-75mm-Adjustable-Stainless-Metalworking/dp/B0GSQL9BCN/) | €17.40 / 2 | $20.00 |
-| Резиновое кольцо | 8 × 2 mm | 10 | Используются 6, по одному на сервопривод ведущей руки, между сервоприводом и качалкой. Закупается 10 с запасом. | [Amazon](https://www.amazon.com/uxcell-Rings-Nitrile-Rubber-Diameter/dp/B07F329SW1/) | $6.0 / 50 | [Aliexpress](https://www.aliexpress.us/item/3256812453064283.html) | $2.3 / 30 | [Amazon EU] | € | $2.3 |
+| Резиновое кольцо | 8 × 2 mm | 10 | Используются 6, по одному на сервопривод ведущей руки, между сервоприводом и качалкой. В буклете указано 6 плюс запасные детали. Закупается 10 с запасом. | [Amazon](https://www.amazon.com/uxcell-Rings-Nitrile-Rubber-Diameter/dp/B07F329SW1/) | $6.0 / 50 | [Aliexpress](https://www.aliexpress.us/item/3256812453064283.html) | $2.3 / 30 | [Amazon EU] | € | $2.3 |
 | **Итого** |  |  |  |  |  |  |  |  |  | **$40.0** |
 
 <a id="fasteners"></a>

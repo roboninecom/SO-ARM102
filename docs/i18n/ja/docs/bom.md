@@ -61,6 +61,15 @@
 - **リーダー、5V。** サーボは位置の読み取り専用で、負荷をかけません。モーターとギアボックスのないパッシブ型 ST-3215-C066 は、リーダーアームにのみ使用できます。
 - サーボホーンと M3 × 6 ホーンネジは サーボモーターに付属してる
 
+<a id="servo-cables"></a>
+## サーボケーブル
+
+組立冊子には長いサーボケーブルが4本、短いサーボケーブルが8本あります。サーボ付属の色付きケーブルではなく、別包装の黒いケーブルを使ってください。STS3250 サーボには 22 cm のケーブル、STS3215 サーボには 17 cm のケーブルが付属しますが、これらの付属ケーブルは組立に使いません。長いケーブルはサーボ ID1 と ID2、ID3 と ID4 をつなぎます（[assembly-guide.md](assembly-guide.md)）。
+
+5264 3p Wire Double Head Reverse 300 mm [Aliexpress](https://www.aliexpress.us/item/3256809219214030.html) [Amazon](https://www.amazon.com/waveshare-5264-3PIN-Servo-Compatible-servos/dp/B0GVDPPF72/)
+
+![ケーブル長](../../../../assets/images/assembly/cables-length.jpg)
+
 <a id="electronics"></a>
 ## 電子部品
 
@@ -84,7 +93,7 @@
 | アルミ製ガイドチューブ, 代替品 | Ø6 × 4 × 125 mm; 1 × 300 mm から 2 × 125 mm に切断し、バリを除去 | 2 | 鋼製グリップガイドロッドの代替品 | [Amazon](https://www.amazon.com/dp/B0DRG94GJB/) | $9.99 / 3 本 | [Aliexpress](https://www.aliexpress.us/item/3256804988048256.html) | $4.05 / 1 本 | [Amazon EU](https://www.amazon.de/dp/B0D266J2NF/) | €14.89 / 3 本 | $3.33 (代替品) |
 | カーボンチューブ (カーボンチューブ, 6mm x 4mm x 125mm), 代替 | Ø6 × 4 × 125 mm | 2 | 鋼製グリップガイドロッドの代替品 | [Amazon](https://www.amazon.com/MECCANIXITY-Carbon-Pultruded-Airplane-Quadcopter/dp/B0CZDCW2NL/) | $5.60 / 2 | [Aliexpress](https://www.aliexpress.us/item/3256812851232051.html) | $5.90 / 2 | [Amazon EU](https://www.amazon.fr/-/en/QUARKZMAN-Carbon-Fiber-Tubes-Aircraft/dp/B0CZQVN7JB/) | €8.10 / 2 | $5.60 (代替) |
 | Cクランプ | 3インチ、0-75 mm開口 | 4 | ロボットアームごとに２つ テーブルの基礎を固定する | [Amazon](https://www.amazon.com/Inch-Clamp-Woodworking-Precision-Carpentry/dp/B0FLHZVM7G/) | $10.00 / 2 | [Aliexpress](https://www.aliexpress.us/item/3256813098676278.html) | $9.70 | [Amazon EU](https://www.amazon.fr/Performance-75mm-Adjustable-Stainless-Metalworking/dp/B0GSQL9BCN/) | €17.40 / 2 | $20.00 |
-| ゴム製 O リング | 8 × 2 mm | 10 | 使用は6個、リーダーの各サーボに1個、サーボとホーンの間。予備を含めて10個購入。 | [Amazon](https://www.amazon.com/uxcell-Rings-Nitrile-Rubber-Diameter/dp/B07F329SW1/) | $6.0 / 50 | [Aliexpress](https://www.aliexpress.us/item/3256812453064283.html) | $2.3 / 30 | [Amazon EU] | € | $2.3 |
+| ゴム製 O リング | 8 × 2 mm | 10 | 使用は6個、リーダーの各サーボに1個、サーボとホーンの間。冊子では6個と予備部品が記載されています。予備を含めて10個購入。 | [Amazon](https://www.amazon.com/uxcell-Rings-Nitrile-Rubber-Diameter/dp/B07F329SW1/) | $6.0 / 50 | [Aliexpress](https://www.aliexpress.us/item/3256812453064283.html) | $2.3 / 30 | [Amazon EU] | € | $2.3 |
 | **合計** |  |  |  |  |  |  |  |  |  | **$40.0** |
 
 <a id="fasteners"></a>

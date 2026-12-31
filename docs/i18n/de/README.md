@@ -127,8 +127,9 @@ Beziehen Sie die Komponenten aus der [BOM-Zusammenfassung](#bill-of-materials) u
 <a id="3-assemble"></a>
 ### 3
 
-- Druckbares Heft, 48 Seiten A5: [docs/SO-ARM102_assembly_A5_v0.11.pdf](../../SO-ARM102_assembly_A5_v0.11.pdf)
-- Montageheft des Folgearms, 31 Seiten A5: [docs/SO-ARM102_Follower_assembly_A5_v0.1.pdf](../../SO-ARM102_Follower_assembly_A5_v0.1.pdf)
+- Druckbares Heft, 48 Seiten A5: [docs/SO-ARM102_assembly_A5_v0.12.pdf](../../SO-ARM102_assembly_A5_v0.12.pdf)
+- Montageheft des Folgearms, 31 Seiten A5: [docs/SO-ARM102_Follower_assembly_A5_v0.2.pdf](../../SO-ARM102_Follower_assembly_A5_v0.2.pdf)
+- Montagehinweise und bekannte Qualitätsprobleme, 5 Seiten: [docs/SO-ARM102_Known_issues_v0.1.pdf](../../SO-ARM102_Known_issues_v0.1.pdf)
 - Schrittliste mit Teilen und Befestigungen: [docs/assembly-guide.md](docs/assembly-guide.md)
 
 Werkzeuge: Sechskantschlüssel 1.5 mm (M2 Schrauben) und 2 mm (M3 Schrauben) sowie ein Phillips-PH1-Schraubendreher für die Hornschrauben.
@@ -190,8 +191,9 @@ Der aktuelle Standalone-Export befindet sich in [`simulation/urdf/`](../../../si
 │   ├── bom.md               # Stückliste
 │   ├── assembly-guide.md    # Schrittliste mit Teilen und Befestigungselementen
 │   ├── specifications.md    # Geometrie, Servomotoren, Messergebnisse vs SO-ARM 101
-│   ├── SO-ARM102_assembly_A5_v0.11.pdf
-│   └── SO-ARM102_Follower_assembly_A5_v0.1.pdf
+│   ├── SO-ARM102_assembly_A5_v0.12.pdf
+│   ├── SO-ARM102_Follower_assembly_A5_v0.2.pdf
+│   └── SO-ARM102_Known_issues_v0.1.pdf
 ├── assets/
 │   ├── images/              # Fotos, Renderings, Booklet-Seiten, Testfotos
 │   └── video/               # Vorschau Video und GIF
@@ -206,10 +208,10 @@ Der aktuelle Standalone-Export befindet sich in [`simulation/urdf/`](../../../si
 
 Hinweise aus unabhängigen Testaufbauten; beim Zusammenbau beachten.
 
-1. **Verwenden Sie Heft v0.11.** Frühere Hefte zeigen den HAT-Controller und alte Greiferteile. In v0.11 wird an beiden Armen ein Bus Servo Adapter montiert.
+1. **Verwenden Sie Heft v0.12.** Frühere Hefte zeigen den HAT-Controller und alte Greiferteile. In v0.12 wird an beiden Armen ein Bus Servo Adapter montiert. Montagehinweise stehen in [docs/SO-ARM102_Known_issues_v0.1.pdf](../../SO-ARM102_Known_issues_v0.1.pdf).
 2. **M2 Schrauben sind an mehreren Stellen schwer zu erreichen.** Erwarte, dass du gegen einige von ihnen kämpfen musst.
 3. **Die Greiferklemmen laufen fest auf Carbonstäben.** Drucken Sie die [Prüfplatte für die Stangen](../../../models/stl/test/Gripper%20rods%20test%20plate%20D6.0-D6.2.STL) und wählen Sie den Klemmbackensatz D6.0, D6.1 oder D6.2. Stangendurchmesser variieren je nach Hersteller, überprüfen Sie daher vor der Montage die Passform.
-4. **Überprüfen Sie die Kabellängen der Servomotoren**, bevor Sie jede Verbindung schließen, insbesondere von der Basis bis zur Schulter.
+4. **Verwenden Sie die schwarzen Servokabel** aus dem separaten Paket, nicht die bunten Kabel aus den Servopaketen. Prüfen Sie die Kabellängen, bevor Sie jede Verbindung schließen, insbesondere von der Basis bis zur Schulter.
 5. **Die Montagereihenfolge ist an zwei Stellen unübersichtlich** Lesen Sie vor dem Befestigen zwei Schritte voraus.
 6. **Die Gelenke des Leader-Arms können sich locker anfühlen.** Das Heft setzt einen 8 × 2 mm Gummi-O-Ring zwischen jeden Leader-Servo und sein Horn.
 

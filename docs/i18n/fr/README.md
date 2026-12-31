@@ -127,8 +127,9 @@ Recherchez les composants dans [résumé de la nomenclature](#bill-of-materials)
 <a id="3-assemble"></a>
 ### 3. Assembler
 
-- Livret imprimable, 48 pages A5: [docs/SO-ARM102_assembly_A5_v0.11.pdf](../../SO-ARM102_assembly_A5_v0.11.pdf)
-- Livret d'assemblage du bras suiveur, 31 pages A5: [docs/SO-ARM102_Follower_assembly_A5_v0.1.pdf](../../SO-ARM102_Follower_assembly_A5_v0.1.pdf)
+- Livret imprimable, 48 pages A5: [docs/SO-ARM102_assembly_A5_v0.12.pdf](../../SO-ARM102_assembly_A5_v0.12.pdf)
+- Livret d'assemblage du bras suiveur, 31 pages A5: [docs/SO-ARM102_Follower_assembly_A5_v0.2.pdf](../../SO-ARM102_Follower_assembly_A5_v0.2.pdf)
+- Précisions d'assemblage et problèmes de qualité connus, 5 pages: [docs/SO-ARM102_Known_issues_v0.1.pdf](../../SO-ARM102_Known_issues_v0.1.pdf)
 - Liste des étapes avec pièces et fixations: [docs/assembly-guide.md](docs/assembly-guide.md)
 
 Outils: clés hexagonales 1.5 mm (M2 vis) et 2 mm (M3 vis), et un tournevis Phillips PH1 pour les vis des palonniers.
@@ -190,8 +191,9 @@ L'exportation autonome actuelle est dans [`simulation/urdf/`](../../../simulatio
 │   ├── bom.md               # Nomenclature
 │   ├── assembly-guide.md    # Liste étape par étape avec pièces et fixations
 │   ├── specifications.md    # Géométrie, servomoteurs, résultats de mesure vs SO-ARM 101
-│   ├── SO-ARM102_assembly_A5_v0.11.pdf
-│   └── SO-ARM102_Follower_assembly_A5_v0.1.pdf
+│   ├── SO-ARM102_assembly_A5_v0.12.pdf
+│   ├── SO-ARM102_Follower_assembly_A5_v0.2.pdf
+│   └── SO-ARM102_Known_issues_v0.1.pdf
 ├── assets/
 │   ├── images/              # Photos, rendus, pages de livret, photos de test
 │   └── video/               # Aperçu vidéo et GIF
@@ -206,10 +208,10 @@ L'exportation autonome actuelle est dans [`simulation/urdf/`](../../../simulatio
 
 Remarques issues de tests indépendants ; vérifiez-les au montage.
 
-1. **Utilisez le livret v0.11.** Les anciens livrets montrent le contrôleur HAT et les anciennes pièces de pince. La v0.11 installe un Bus Servo Adapter sur les deux bras.
+1. **Utilisez le livret v0.12.** Les anciens livrets montrent le contrôleur HAT et les anciennes pièces de pince. La v0.12 installe un Bus Servo Adapter sur les deux bras. Les précisions d'assemblage sont dans [docs/SO-ARM102_Known_issues_v0.1.pdf](../../SO-ARM102_Known_issues_v0.1.pdf).
 2. **M2 vis sont difficiles à atteindre dans plusieurs endroits.** Attendez-vous à combattre quelques-uns d'entre eux.
 3. **Les pinces de préhension sont serrées sur les tiges en carbone.** Imprimez la [plaque d'essai des tiges](../../../models/stl/test/Gripper%20rods%20test%20plate%20D6.0-D6.2.STL) et choisissez le jeu de mâchoires D6.0, D6.1 ou D6.2. Le diamètre des tiges varie selon les fournisseurs, vérifiez donc l'ajustement avant le montage.
-4. **Vérifiez les longueurs de câble du servomoteur** avant de fermer chaque joint, en particulier de la base à l'épaule.
+4. **Utilisez les câbles noirs de servomoteur** du sachet séparé, pas les câbles multicolores fournis avec les servomoteurs. Vérifiez les longueurs de câble avant de fermer chaque joint, en particulier de la base à l'épaule.
 5. **L'ordre de montage est maladroit à deux endroits** du livret.Lire deux étapes avant la fixation.
 6. **Les articulations du bras leader peuvent sembler lâches.** Le livret place un joint torique en caoutchouc de 8 × 2 mm entre chaque servomoteur du leader et son palonnier.
 

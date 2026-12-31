@@ -63,6 +63,15 @@
 - **ذراع الروبوت القيادي، 5V.**محركات سيرفو ذراع الروبوت القيادي تقرأ فقط، ولا تحمل أبدا. يمكنك استخدام ST-3215-C066 سلبي بدون محرك وعجلة نقل** فقط** لذرع الروبوت القيادي.
 - تتوفر مع محركات السيرفو قرون سيرفو و M3 × 6 مسمار سيرفو.
 
+<a id="servo-cables"></a>
+## كابلات السيرفو
+
+يتضمن كتيب التجميع 4 كابلات سيرفو طويلة و8 كابلات قصيرة. استخدم الكابلات السوداء من العبوة المنفصلة، وليس الكابلات الملونة المرفقة مع السيرفو. تأتي سيرفوهات STS3250 بكابلات طولها 22 cm وسيرفوهات STS3215 بكابلات طولها 17 cm؛ ولا تُستخدم كابلات العبوة هذه في التجميع. تصل الكابلات الطويلة السيرفو ID1 بـ ID2 والسيرفو ID3 بـ ID4 ([assembly-guide.md](assembly-guide.md)).
+
+5264 3p Wire Double Head Reverse 300 mm [Aliexpress](https://www.aliexpress.us/item/3256809219214030.html) [Amazon](https://www.amazon.com/waveshare-5264-3PIN-Servo-Compatible-servos/dp/B0GVDPPF72/)
+
+![طول الكابلات](../../../../assets/images/assembly/cables-length.jpg)
+
 <a id="electronics"></a>
 ## الإلكترونيات
 
@@ -86,7 +95,7 @@
 | أنبوب توجيه من الألومنيوم, بديل | Ø6 × 4 × 125 mm; قص 1 × 300 mm إلى 2 × 125 mm؛ أزل النتوءات | 2 | بديل عن قضبان التوجيه الممسك الصلب | [Amazon](https://www.amazon.com/dp/B0DRG94GJB/) | $9.99 / 3 قطع | [Aliexpress](https://www.aliexpress.us/item/3256804988048256.html) | $4.05 / 1 قطعة | [Amazon EU](https://www.amazon.de/dp/B0D266J2NF/) | €14.89 / 3 قطع | $3.33 (بديل) |
 | أنبوب كربوني (أنبوب كربوني، 6mm x 4mm x 125mm)، بديل | Ø6 × 4 × 125 mm | 2 | بديل عن قضبان التوجيه الممسك الصلب | [Amazon](https://www.amazon.com/MECCANIXITY-Carbon-Pultruded-Airplane-Quadcopter/dp/B0CZDCW2NL/) | $5.60 / 2 | [Aliexpress](https://www.aliexpress.us/item/3256812851232051.html) | $5.90 / 2 | [Amazon EU](https://www.amazon.fr/-/en/QUARKZMAN-Carbon-Fiber-Tubes-Aircraft/dp/B0CZQVN7JB/) | €8.10 / 2 | $5.60 (بديل) |
 | مشبك على شكل C | 3 بوصة، فتحة 0-75 mm | 4 | اثنان لكل ذراع آلي، لتثبيت القاعدة على الطاولة | [Amazon](https://www.amazon.com/Inch-Clamp-Woodworking-Precision-Carpentry/dp/B0FLHZVM7G/) | $10.00 / 2 | [Aliexpress](https://www.aliexpress.us/item/3256813098676278.html) | $9.70 | [Amazon EU](https://www.amazon.fr/Performance-75mm-Adjustable-Stainless-Metalworking/dp/B0GSQL9BCN/) | €17.40 / 2 | $20.00 |
-| حلقة مطاطية | 8 × 2 mm | 10 | تُستخدم 6، واحدة لكل سيرفو في الذراع القائدة، بين السيرفو وذراعه. يُشترى 10 مع احتياطي. | [Amazon](https://www.amazon.com/uxcell-Rings-Nitrile-Rubber-Diameter/dp/B07F329SW1/) | $6.0 / 50 | [Aliexpress](https://www.aliexpress.us/item/3256812453064283.html) | $2.3 / 30 | [Amazon EU] | € | $2.3 |
+| حلقة مطاطية | 8 × 2 mm | 10 | تُستخدم 6، واحدة لكل سيرفو في الذراع القائدة، بين السيرفو وذراعه. يذكر الكتيب 6 إضافة إلى قطع الغيار. يُشترى 10 مع احتياطي. | [Amazon](https://www.amazon.com/uxcell-Rings-Nitrile-Rubber-Diameter/dp/B07F329SW1/) | $6.0 / 50 | [Aliexpress](https://www.aliexpress.us/item/3256812453064283.html) | $2.3 / 30 | [Amazon EU] | € | $2.3 |
 | **الإجمالي** |  |  |  |  |  |  |  |  |  | **$40.0** |
 
 <a id="fasteners"></a>

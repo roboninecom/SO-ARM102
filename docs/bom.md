@@ -62,7 +62,7 @@ Totals: 6 × STS3215 7.4V, 2 × STS3215 12V, 2 × STS3235 12V, 2 × STS3250 12V.
 
 ## Servo cables
 
-The STS3250 servos come with 22 cm long cables, while the STS3215 servos come with 17 cm long cables. Assembling follower + leader requires 4 long cables and 8 standard ones, meaning you'll need to purchase two additional cables that are 22 cm or longer. You will need them to join servos ID1 to ID2 and ID3 to ID4 ([assembly-guide.md](assembly-guide.md)).
+The assembly booklet packs 4 long servo cables and 8 short servo cables. Use the black cables from the separate package, not the multicoloured cables that come with the servos. STS3250 servos come with 22 cm cables and STS3215 servos come with 17 cm cables; those pack cables are not used for assembly. The long cables join servos ID1 to ID2 and ID3 to ID4 ([assembly-guide.md](assembly-guide.md)).
 
 5264 3p Wire Double Head Reverse 300 mm [Aliexpress](https://www.aliexpress.us/item/3256809219214030.html) [Amazon](https://www.amazon.com/waveshare-5264-3PIN-Servo-Compatible-servos/dp/B0GVDPPF72/)
 
@@ -90,7 +90,7 @@ The STS3250 servos come with 22 cm long cables, while the STS3215 servos come wi
 | Aluminium guide tube, alternative | Ø6 × 4 × 125 mm; cut 1 × 300 mm into 2 × 125 mm; deburr | 2 | Alternative to steel gripper guide rods | [Amazon](https://www.amazon.com/dp/B0DRG94GJB/) | $10.0 / 3 pcs | [Aliexpress](https://www.aliexpress.us/item/3256804988048256.html) | $4.1 / 1 pc | [Amazon EU](https://www.amazon.de/dp/B0D266J2NF/) | €14.9 / 3 pcs | $3.3 (alternative) |
 | Carbon tube (Carbon tube, 6mm x 4mm x 125mm), alternative | Ø6 × 4 × 125 mm | 2 | Alternative to steel gripper guide rods | [Amazon](https://www.amazon.com/MECCANIXITY-Carbon-Pultruded-Airplane-Quadcopter/dp/B0CZDCW2NL/) | $5.6 / 2 | [Aliexpress](https://www.aliexpress.us/item/3256812851232051.html) | $5.9 / 2 | [Amazon EU](https://www.amazon.fr/-/en/QUARKZMAN-Carbon-Fiber-Tubes-Aircraft/dp/B0CZQVN7JB/) | €8.1 / 2 | $5.6 (alternative) |
 | C-clamp | 3 inch, 0–75 mm opening | 4 | Two per arm, to fix the base to the table | [Amazon](https://www.amazon.com/Inch-Clamp-Woodworking-Precision-Carpentry/dp/B0FLHZVM7G/) | $10.0 / 2 | [Aliexpress](https://www.aliexpress.us/item/3256813098676278.html) | $9.7 | [Amazon EU](https://www.amazon.fr/Performance-75mm-Adjustable-Stainless-Metalworking/dp/B0GSQL9BCN/) | €17.4 / 2 | $20.0 |
-| Rubber O-ring | 8 × 2 mm | 10 | Six used, one per leader servo, between the servo and its horn. Buy 10 with spare. | [Amazon](https://www.amazon.com/uxcell-Rings-Nitrile-Rubber-Diameter/dp/B07F329SW1/) | $6.0 / 50 | [Aliexpress](https://www.aliexpress.us/item/3256812453064283.html) | $2.3 / 30 | [Amazon EU] | € | $2.3 |
+| Rubber O-ring | 8 × 2 mm | 10 | Six used, one per leader servo, between the servo and its horn. The booklet lists 6 plus spare parts. Buy 10 with spare. | [Amazon](https://www.amazon.com/uxcell-Rings-Nitrile-Rubber-Diameter/dp/B07F329SW1/) | $6.0 / 50 | [Aliexpress](https://www.aliexpress.us/item/3256812453064283.html) | $2.3 / 30 | [Amazon EU] | € | $2.3 |
 | **Total** | | | | | | | | | | **$40.0** |
 
 ## Fasteners

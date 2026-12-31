@@ -61,6 +61,15 @@ Summen: 6 × STS3215 7.4V, 2 × STS3215 12V, 2 × STS3235 12V, 2 × STS3250 12V.
 - **Leader Roboterarm, 5V.**Die Servomotoren des Leader Roboterarms werden nur gelesen, nie belastet. Sie können einen passiven ST-3215-C066 ohne Motor und Getriebe**nur** für den Leader Roboterarm verwenden.
 - Servohörner und die M3 × 6 Hornschrauben werden mit den Servomotoren geliefert.
 
+<a id="servo-cables"></a>
+## Servokabel
+
+Das Montageheft enthält 4 lange Servokabel und 8 kurze Servokabel. Verwenden Sie die schwarzen Kabel aus dem separaten Paket, nicht die bunten Kabel aus den Servopaketen. STS3250-Servos werden mit 22 cm langen Kabeln geliefert und STS3215-Servos mit 17 cm langen Kabeln; diese Packungskabel werden für die Montage nicht verwendet. Die langen Kabel verbinden die Servos ID1 mit ID2 und ID3 mit ID4 ([assembly-guide.md](assembly-guide.md)).
+
+5264 3p Wire Double Head Reverse 300 mm [Aliexpress](https://www.aliexpress.us/item/3256809219214030.html) [Amazon](https://www.amazon.com/waveshare-5264-3PIN-Servo-Compatible-servos/dp/B0GVDPPF72/)
+
+![Kabellänge](../../../../assets/images/assembly/cables-length.jpg)
+
 <a id="electronics"></a>
 ## Elektronik
 
@@ -84,7 +93,7 @@ Summen: 6 × STS3215 7.4V, 2 × STS3215 12V, 2 × STS3235 12V, 2 × STS3250 12V.
 | Aluminium-Führungsrohr, Alternative | Ø6 × 4 × 125 mm; 1 × 300 mm auf 2 × 125 mm zuschneiden; entgraten | 2 | Alternative zu Greiferführungsstangen aus Stahl | [Amazon](https://www.amazon.com/dp/B0DRG94GJB/) | $9.99 / 3 Stk. | [Aliexpress](https://www.aliexpress.us/item/3256804988048256.html) | $4.05 / 1 Stk. | [Amazon EU](https://www.amazon.de/dp/B0D266J2NF/) | €14.89 / 3 Stk. | $3.33 (Alternative) |
 | Kohlenstoffrohr (Kohlenstoffrohr, 6mm x 4mm x 125mm), alternative | Ø6 × 4 × 125 mm | 2 | Alternative zu Greiferführungsstangen aus Stahl | [Amazon](https://www.amazon.com/MECCANIXITY-Carbon-Pultruded-Airplane-Quadcopter/dp/B0CZDCW2NL/) | $5.60 / 2 | [Aliexpress](https://www.aliexpress.us/item/3256812851232051.html) | $5.90 / 2 | [Amazon EU](https://www.amazon.fr/-/en/QUARKZMAN-Carbon-Fiber-Tubes-Aircraft/dp/B0CZQVN7JB/) | €8.10 / 2 | $5.60 (alternativ) |
 | C-Schraubzwinge | 3 Zoll, 0–75 mm Öffnung | 4 | Zwei pro Roboterarm, um die Basis am Tisch zu befestigen | [Amazon](https://www.amazon.com/Inch-Clamp-Woodworking-Precision-Carpentry/dp/B0FLHZVM7G/) | $10.00 / 2 | [Aliexpress](https://www.aliexpress.us/item/3256813098676278.html) | $9.70 | [Amazon EU](https://www.amazon.fr/Performance-75mm-Adjustable-Stainless-Metalworking/dp/B0GSQL9BCN/) | €17.40 / 2 | $20.00 |
-| Gummi-O-Ring | 8 × 2 mm | 10 | 6 werden verwendet, einer pro Leader-Servo, zwischen Servo und Horn. 10 mit Reserve kaufen. | [Amazon](https://www.amazon.com/uxcell-Rings-Nitrile-Rubber-Diameter/dp/B07F329SW1/) | $6.0 / 50 | [Aliexpress](https://www.aliexpress.us/item/3256812453064283.html) | $2.3 / 30 | [Amazon EU] | € | $2.3 |
+| Gummi-O-Ring | 8 × 2 mm | 10 | 6 werden verwendet, einer pro Leader-Servo, zwischen Servo und Horn. Das Heft nennt 6 plus Ersatzteile. 10 mit Reserve kaufen. | [Amazon](https://www.amazon.com/uxcell-Rings-Nitrile-Rubber-Diameter/dp/B07F329SW1/) | $6.0 / 50 | [Aliexpress](https://www.aliexpress.us/item/3256812453064283.html) | $2.3 / 30 | [Amazon EU] | € | $2.3 |
 | **Gesamt** |  |  |  |  |  |  |  |  |  | **$40.0** |
 
 <a id="fasteners"></a>
