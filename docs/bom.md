@@ -9,7 +9,7 @@ Printed parts are listed separately in [printing.md](printing.md).
 
 ## Estimated kit cost
 
-**One leader + one follower: $342.4 in components, or $388.4 including printing material.**
+**One leader + one follower: $342.4 in components, or $375.1 including printing material.**
 
 | Category | Cost of quantities used (USD) | Buy full packs / spools (USD) |
 |---|---:|---:|
@@ -18,8 +18,8 @@ Printed parts are listed separately in [printing.md](printing.md).
 | Bearings, steel guide rods and table clamps | $40.0 | $52.0 |
 | Fasteners | $11.2 | $28.6 |
 | **Components subtotal** | **$342.4** | **$371.8** |
-| Printing material: 0.4 kg PET-CF17 + 0.3 kg PETG-CF + 0.5 kg PLA+ | $46.0 | $58.0 |
-| **Total with printing material** | **$388.4** | **$429.8** |
+| Printing material: 0.4 kg PET-CF17 + 0.3 kg PETG-CF + 0.5 kg PLA+ | $32.7 | $58.0 |
+| **Total with printing material** | **$375.1** | **$429.8** |
 
 The **Total (USD)** column is the cost of the quantity needed for one kit,
 using the reference offer behind each existing line total (not the sum of supplier offers).
@@ -121,7 +121,7 @@ Black fasteners match the look of the renders but are not required.
 | Fiberon PET-CF17 | Arm links and servo holders | [Polymaker](https://shop.polymaker.com/products/fiberon-pet-cf17) | $25.0 / 0.5 kg | $20.0 (0.4 kg) |
 | PETG-CF | Gripper and base parts | [Amazon](https://www.amazon.com/ELEGOO-Filament-Strength-Resistance-Functional/dp/B0F37YCK6K/) | PETG-CF: $19.0 / 1 kg | $5.7 (0.3 kg) |
 | PLA+ | Leader | [Amazon](https://www.amazon.com/ELEGOO-Filament-Printing-Dimensional-Cardboard/dp/B0C6XG88RG/) | PLA+: $14.0 / 1 kg | $7.0 (0.5 kg) |
-| **Total** | | | | **$46.00** |
+| **Total** | | | | **$32.70** |
 
 Use the [printing guide](printing.md) and re-slice the supplied 3MF projects to determine
 the filament quantity for your printer and settings.
