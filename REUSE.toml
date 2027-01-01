@@ -31,9 +31,11 @@ path = "simulation/**"
 SPDX-FileCopyrightText = "Copyright (c) 2026 Robonine"
 SPDX-License-Identifier = "CC-BY-4.0"
 
-# ROS 2 package software and configuration.
+# Isaac Lab and ROS 2 software and configuration.
 [[annotations]]
 path = [
+    "simulation/isaaclab/*.py",
+    "simulation/isaaclab/.gitignore",
     "simulation/ros2/so_arm_102_description/CMakeLists.txt",
     "simulation/ros2/so_arm_102_description/package.xml",
     "simulation/ros2/so_arm_102_description/launch/**",

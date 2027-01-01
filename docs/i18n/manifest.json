@@ -838,6 +838,61 @@
           "review": "structural-checks-only"
         }
       }
+    },
+    "simulation/isaaclab/README.md": {
+      "source_sha256": "c8cbc1bb32dae3d81dc65e4cf45b68f16e9831de43e0b2dc23d0db87fdc5a950",
+      "translations": {
+        "en": {
+          "path": "docs/i18n/en/simulation/isaaclab/README.md",
+          "source_sha256": "c8cbc1bb32dae3d81dc65e4cf45b68f16e9831de43e0b2dc23d0db87fdc5a950",
+          "review": "source-copy"
+        },
+        "ru": {
+          "path": "docs/i18n/ru/simulation/isaaclab/README.md",
+          "source_sha256": "c8cbc1bb32dae3d81dc65e4cf45b68f16e9831de43e0b2dc23d0db87fdc5a950",
+          "review": "structural-checks-only"
+        },
+        "es": {
+          "path": "docs/i18n/es/simulation/isaaclab/README.md",
+          "source_sha256": "c8cbc1bb32dae3d81dc65e4cf45b68f16e9831de43e0b2dc23d0db87fdc5a950",
+          "review": "structural-checks-only"
+        },
+        "fr": {
+          "path": "docs/i18n/fr/simulation/isaaclab/README.md",
+          "source_sha256": "c8cbc1bb32dae3d81dc65e4cf45b68f16e9831de43e0b2dc23d0db87fdc5a950",
+          "review": "structural-checks-only"
+        },
+        "de": {
+          "path": "docs/i18n/de/simulation/isaaclab/README.md",
+          "source_sha256": "c8cbc1bb32dae3d81dc65e4cf45b68f16e9831de43e0b2dc23d0db87fdc5a950",
+          "review": "structural-checks-only"
+        },
+        "pt-BR": {
+          "path": "docs/i18n/pt-BR/simulation/isaaclab/README.md",
+          "source_sha256": "c8cbc1bb32dae3d81dc65e4cf45b68f16e9831de43e0b2dc23d0db87fdc5a950",
+          "review": "structural-checks-only"
+        },
+        "zh-CN": {
+          "path": "docs/i18n/zh-CN/simulation/isaaclab/README.md",
+          "source_sha256": "c8cbc1bb32dae3d81dc65e4cf45b68f16e9831de43e0b2dc23d0db87fdc5a950",
+          "review": "structural-checks-only"
+        },
+        "ja": {
+          "path": "docs/i18n/ja/simulation/isaaclab/README.md",
+          "source_sha256": "c8cbc1bb32dae3d81dc65e4cf45b68f16e9831de43e0b2dc23d0db87fdc5a950",
+          "review": "structural-checks-only"
+        },
+        "hi": {
+          "path": "docs/i18n/hi/simulation/isaaclab/README.md",
+          "source_sha256": "c8cbc1bb32dae3d81dc65e4cf45b68f16e9831de43e0b2dc23d0db87fdc5a950",
+          "review": "structural-checks-only"
+        },
+        "ar": {
+          "path": "docs/i18n/ar/simulation/isaaclab/README.md",
+          "source_sha256": "c8cbc1bb32dae3d81dc65e4cf45b68f16e9831de43e0b2dc23d0db87fdc5a950",
+          "review": "structural-checks-only"
+        }
+      }
     }
   }
 }
